@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **5** | Dikerjakan: **0** | Belum mulai: **68**
+Selesai: **6** | Dikerjakan: **0** | Belum mulai: **67**
 
 ## Dokumentasi
 
@@ -24,7 +24,9 @@ Selesai: **5** | Dikerjakan: **0** | Belum mulai: **68**
 - [✅] **BASE-03** Buat Sela.sln dan src/Sela.App/Sela.App.csproj untuk Windows x64.
   - **2026-12-21** WinGet memasang .NET SDK 10.0.405 x64. Sela.sln memuat src/Sela.App/Sela.App.csproj dengan WPF, platform x64, TFM net10.0-windows10.0.19041.0, dan batas OS 10.0.17763.0. dotnet build Sela.sln --nologo berhasil dengan 0 peringatan dan 0 error. .gitignore mengecualikan output build dan metadata IDE.
   - Langkah berikutnya: BASE-04 melengkapi manifest dan struktur folder. Startup aplikasi belum diuji.
-- [ ] **BASE-04** Siapkan App.xaml, App.xaml.cs, app.manifest, dan folder Shell, Features, Platform, Storage, serta Resources sesuai rancangan.
+- [✅] **BASE-04** Siapkan App.xaml, App.xaml.cs, app.manifest, dan folder Shell, Features, Platform, Storage, serta Resources sesuai rancangan.
+  - **2026-12-21** App.xaml memuat resource tema dan jendela Shell. App.xaml.cs tetap menjadi entry point WPF. Manifest x64 ditautkan ke proyek dengan asInvoker dan PerMonitorV2. Folder Shell, Features, Platform, Storage, dan Resources disiapkan. dotnet build Sela.sln --nologo berhasil dengan 0 peringatan dan 0 error.
+  - Langkah berikutnya: BASE-05 menguji startup sebagai pengguna biasa.
 - [ ] **BASE-05** Verifikasi build awal dan startup sebagai pengguna biasa. Catat SDK, OS, perintah, serta hasilnya.
 - [ ] **BASE-06** Tetapkan lifecycle App untuk membuat layanan, menghentikan pekerjaan latar belakang, dan melepas event saat keluar.
 - [ ] **BASE-07** Pisahkan layanan fitur dari Shell dan kirim pembaruan visual melalui dispatcher WPF.
