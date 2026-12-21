@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **39** | Dikerjakan: **1** | Belum mulai: **33**
+Selesai: **40** | Dikerjakan: **1** | Belum mulai: **32**
 
 ## Dokumentasi
 
@@ -138,7 +138,9 @@ Selesai: **39** | Dikerjakan: **1** | Belum mulai: **33**
 - [✅] **MEDIA-04** Hubungkan play/pause, sebelumnya, dan berikutnya. Nonaktifkan aksi yang tidak didukung sesi.
   - **2026-12-21** Tombol Putar/Jeda, Sebelumnya, dan Berikutnya memakai kemampuan sesi Windows. Aksi yang tidak didukung dinonaktifkan dan sesi dicek sebelum perintah dikirim. Build 0 warning/error. Uji tombol WPF pada playlist hening berhasil menjeda, memutar kembali, maju dan kembali lagu.
   - Langkah berikutnya: Lanjut MEDIA-05 untuk pembersihan sesi dan pemulihan saat sumber hilang.
-- [ ] **MEDIA-05** Lepaskan handler saat sumber berganti atau ditutup. Pulihkan tampilan jika sesi aktif hilang.
+- [✅] **MEDIA-05** Lepaskan handler saat sumber berganti atau ditutup. Pulihkan tampilan jika sesi aktif hilang.
+  - **2026-12-21** Handler metadata dan playback dilepas saat sesi diganti atau aplikasi keluar. Pembaruan lama ditolak, opsi manual direset saat sumber hilang, dan kontrol kembali ke mode otomatis. Perintah terikat pada sesi aktif dan dibatalkan saat shutdown. Build 0 warning/error. Uji Windows lulus untuk pindah sumber, event sumber lama, kembali ke sumber uji, penutupan sumber, fallback, dan penolakan perintah lama.
+  - Langkah berikutnya: Lanjut MEDIA-06 untuk uji integrasi Media.
 - [ ] **MEDIA-06** Uji kontrol lewat satu sesi yang mendukungnya, perpindahan antarsumber, sampul kosong, dan penutupan sumber.
 
 ## Pomodoro

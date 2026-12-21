@@ -26,7 +26,7 @@ internal sealed record MediaDetails(string Title, string Artist, byte[]? Artwork
     GlobalSystemMediaTransportControlsSessionPlaybackStatus? Playback, MediaActions Actions);
 
 internal sealed record MediaState(MediaAvailability Availability, IReadOnlyList<MediaSource> Sources,
-    long PreferredId, MediaSource? Active, MediaDetails? Details = null, Session? Target = null)
+    long PreferredId, MediaSource? Active, MediaDetails? Details = null, Session? Target = null, long Generation = 0)
 {
     internal static MediaState Empty(MediaAvailability availability) => new(availability, [], 0, null);
 }
@@ -40,6 +40,11 @@ internal sealed class MediaSessionService
     });
     private MediaState state = MediaState.Empty(MediaAvailability.Connecting);
     private long preferredId;
+    private long sourceGeneration;
+    private readonly object commandGate = new();
+    private Task<bool>? pendingCommand;
+    private CancellationToken shutdownToken;
+    private bool acceptingCommands;
 
     internal MediaState State => Volatile.Read(ref state);
 
@@ -48,8 +53,14 @@ internal sealed class MediaSessionService
         if (id == 0 || State.Sources.Any(source => source.Id == id))
         {
             Interlocked.Exchange(ref preferredId, id);
-            changes.Writer.TryWrite(true);
+            SignalSourceChange();
         }
+    }
+
+    private void SignalSourceChange()
+    {
+        Interlocked.Increment(ref sourceGeneration);
+        changes.Writer.TryWrite(true);
     }
 
     internal async Task RunAsync(CancellationToken cancellationToken)
@@ -58,11 +69,33 @@ internal sealed class MediaSessionService
         {
             var manager = await GlobalSystemMediaTransportControlsSessionManager.RequestAsync()
                 .AsTask(cancellationToken).ConfigureAwait(false);
+            lock (commandGate)
+            {
+                shutdownToken = cancellationToken;
+                acceptingCommands = true;
+            }
+
             await ObserveAsync(manager, cancellationToken).ConfigureAwait(false);
         }
         catch (Exception error) when (IsMediaAccessError(error))
         {
             SetUnavailable(error);
+        }
+        finally
+        {
+            Task<bool>? command;
+            lock (commandGate)
+            {
+                acceptingCommands = false;
+                command = pendingCommand;
+            }
+
+            if (command is not null)
+            {
+                await command.ConfigureAwait(false);
+            }
+
+            Volatile.Write(ref state, MediaState.Empty(MediaAvailability.Unavailable));
         }
     }
 
@@ -72,10 +105,14 @@ internal sealed class MediaSessionService
         long nextId = 0;
         Session? observed = null;
 
-        void OnSessionsChanged(GlobalSystemMediaTransportControlsSessionManager sender, SessionsChangedEventArgs args) =>
-            changes.Writer.TryWrite(true);
-        void OnCurrentSessionChanged(GlobalSystemMediaTransportControlsSessionManager sender, CurrentSessionChangedEventArgs args) =>
-            changes.Writer.TryWrite(true);
+        void OnSessionsChanged(GlobalSystemMediaTransportControlsSessionManager sender, SessionsChangedEventArgs args) => SignalSourceChange();
+        void OnCurrentSessionChanged(GlobalSystemMediaTransportControlsSessionManager sender, CurrentSessionChangedEventArgs args)
+        {
+            if (Interlocked.Read(ref preferredId) == 0)
+            {
+                SignalSourceChange();
+            }
+        }
 
         void OnMediaPropertiesChanged(Session sender, MediaPropertiesChangedEventArgs args) =>
             changes.Writer.TryWrite(true);
@@ -113,7 +150,12 @@ internal sealed class MediaSessionService
                 {
                     try
                     {
+                        var generation = Interlocked.Read(ref sourceGeneration);
                         var sessions = manager.GetSessions();
+                        var counts = sessions.GroupBy(session => session.SourceAppUserModelId)
+                            .ToDictionary(group => group.Key, group => group.Count());
+                        var oldCounts = known.Keys.GroupBy(key => key.AppId)
+                            .ToDictionary(group => group.Key, group => group.Count());
                         var occurrences = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
                         var live = new Dictionary<(string AppId, int Occurrence), MediaSource>();
                         var sources = new MediaSource[sessions.Count];
@@ -123,7 +165,11 @@ internal sealed class MediaSessionService
                             var occurrence = occurrences.GetValueOrDefault(appId) + 1;
                             occurrences[appId] = occurrence;
                             var key = (appId, occurrence);
-                            if (!known.TryGetValue(key, out var source))
+                            var previousCount = oldCounts.GetValueOrDefault(appId);
+                            // Duplicate app IDs lack a public session ID. Do not carry a manual selection
+                            // over to another instance when the duplicate group changes size.
+                            var groupChanged = previousCount != counts[appId] && Math.Max(previousCount, counts[appId]) > 1;
+                            if (groupChanged || !known.TryGetValue(key, out var source))
                             {
                                 var label = string.IsNullOrWhiteSpace(appId) ? "Pemutar Windows" : appId;
                                 if (occurrence > 1)
@@ -155,11 +201,27 @@ internal sealed class MediaSessionService
                         var session = selected is null && currentSource is not null && current is not null
                             ? current : activeIndex >= 0 ? sessions[activeIndex] : null;
                         ObserveSession(session);
+                        var next = new MediaState(
+                            sources.Length == 0 ? MediaAvailability.NoSessions : MediaAvailability.Available,
+                            Array.AsReadOnly(sources), selected?.Id ?? 0, active, Generation: generation);
+
+                        if (generation != Interlocked.Read(ref sourceGeneration))
+                        {
+                            continue;
+                        }
+
+                        if (State.Active?.Id != active?.Id)
+                        {
+                            // Remove old metadata and disable its commands before reading the replacement.
+                            Volatile.Write(ref state, next);
+                        }
+
                         var details = session is null
                             ? null : await ReadDetailsAsync(session, cancellationToken).ConfigureAwait(false);
-                        Volatile.Write(ref state, new MediaState(
-                            sources.Length == 0 ? MediaAvailability.NoSessions : MediaAvailability.Available,
-                            Array.AsReadOnly(sources), selected?.Id ?? 0, active, details, session));
+                        if (generation == Interlocked.Read(ref sourceGeneration))
+                        {
+                            Volatile.Write(ref state, next with { Details = details, Target = session });
+                        }
                     }
                     catch (Exception error) when (IsMediaAccessError(error))
                     {
@@ -184,7 +246,16 @@ internal sealed class MediaSessionService
     private static async Task<MediaDetails> ReadDetailsAsync(Session session, CancellationToken cancellationToken)
     {
         var playback = session.GetPlaybackInfo();
-        var properties = await session.TryGetMediaPropertiesAsync().AsTask(cancellationToken).ConfigureAwait(false);
+        GlobalSystemMediaTransportControlsSessionMediaProperties? properties;
+        try
+        {
+            properties = await session.TryGetMediaPropertiesAsync().AsTask(cancellationToken).ConfigureAwait(false);
+        }
+        catch (Exception error) when (IsMediaAccessError(error))
+        {
+            Trace.TraceWarning("Could not read media metadata: {0}", error.Message);
+            properties = null;
+        }
         byte[]? artwork = null;
         if (properties?.Thumbnail is { } thumbnail)
         {
@@ -211,11 +282,24 @@ internal sealed class MediaSessionService
         return new MediaDetails(properties?.Title ?? "", properties?.Artist ?? "", artwork, playback?.PlaybackStatus, GetActions(playback));
     }
 
-    internal async Task<bool> ExecuteAsync(long sourceId, MediaCommand command)
+    internal Task<bool> ExecuteAsync(long sourceId, MediaCommand command)
+    {
+        lock (commandGate)
+        {
+            if (!acceptingCommands || shutdownToken.IsCancellationRequested || pendingCommand is { IsCompleted: false })
+            {
+                return Task.FromResult(false);
+            }
+
+            return pendingCommand = ExecuteCommandAsync(sourceId, command, shutdownToken);
+        }
+    }
+
+    private async Task<bool> ExecuteCommandAsync(long sourceId, MediaCommand command, CancellationToken cancellationToken)
     {
         var current = State;
         if (current.Active?.Id != sourceId || current.Target is not { } session ||
-            current.PreferredId != Interlocked.Read(ref preferredId))
+            current.PreferredId != Interlocked.Read(ref preferredId) || current.Generation != Interlocked.Read(ref sourceGeneration))
         {
             return false;
         }
@@ -235,7 +319,8 @@ internal sealed class MediaSessionService
                 return false;
             }
 
-            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(4));
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            timeout.CancelAfter(TimeSpan.FromSeconds(4));
             var operation = command switch
             {
                 MediaCommand.Previous => session.TrySkipPreviousAsync(),
