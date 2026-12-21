@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **29** | Dikerjakan: **0** | Belum mulai: **44**
+Selesai: **30** | Dikerjakan: **0** | Belum mulai: **43**
 
 ## Dokumentasi
 
@@ -102,7 +102,9 @@ Selesai: **29** | Dikerjakan: **0** | Belum mulai: **44**
 - [✅] **PERF-06** Gabungkan kontribusi proses per engine fisik dan tampilkan penggunaan engine tersibuk.
   - **2026-12-21** GpuUtilization menyaring LUID, menjumlahkan kontribusi per adapter fisik dan engine, membatasi total pada 100 persen, lalu mengambil engine tersibuk. Sampel invalid diabaikan dan 0 persen tetap valid. Build 0 warning/error. Uji sintetis lulus untuk agregasi, pemisahan engine/adapter, pembatasan, status kosong dan invalid. Sampel aktual GPU Engine dari Windows juga berhasil diagregasi. Koneksi penghitung runtime dan tampilan overlay belum tersedia.
   - Langkah berikutnya: Lanjut PERF-07 untuk query GPU Engine dan perubahan instance.
-- [ ] **PERF-07** Perbarui instance penghitung saat proses atau sesi berubah. Tangani penghitung yang hilang atau tidak tersedia.
+- [✅] **PERF-07** Perbarui instance penghitung saat proses atau sesi berubah. Tangani penghitung yang hilang atau tidak tersedia.
+  - **2026-12-21** GpuReader memakai query wildcard PDH untuk mengumpulkan instance terbaru, membuat baseline, menangani penghitung hilang dan adapter tanpa instance, serta melepas query saat disposal. Build 0 warning/error. Uji Windows memverifikasi pembacaan langsung, penghitung palsu tidak tersedia, LUID tanpa kecocokan, disposal, dan instance GPU proses Direct3D muncul serta hilang tanpa membuat ulang query. Pembaca belum dihubungkan ke loop aplikasi.
+  - Langkah berikutnya: Lanjut PERF-08 untuk identitas adapter dan reset riwayat GPU saat pilihan berganti.
 - [ ] **PERF-08** Bersihkan hanya riwayat GPU saat adapter berganti. Uji sistem dengan GPU terintegrasi dan diskret.
 - [ ] **PERF-09** Jalankan satu siklus sampling per detik di latar belakang dengan pembatalan dan tanpa siklus tumpang tindih.
 - [ ] **PERF-10** Isolasi kegagalan tiap metrik. Bedakan nilai 0% dari data yang tidak tersedia.
