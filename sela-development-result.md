@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **9** | Dikerjakan: **0** | Belum mulai: **64**
+Selesai: **10** | Dikerjakan: **0** | Belum mulai: **63**
 
 ## Dokumentasi
 
@@ -39,7 +39,9 @@ Selesai: **9** | Dikerjakan: **0** | Belum mulai: **64**
 
 ## Pengaturan, overlay, dan tray
 
-- [ ] **UI-01** Tentukan skema pengaturan berversi untuk monitor, posisi horizontal, GPU, dan preferensi tiap fitur.
+- [✅] **UI-01** Tentukan skema pengaturan berversi untuk monitor, posisi horizontal, GPU, dan preferensi tiap fitur.
+  - **2026-12-21** sela-mvp.md mendefinisikan settings.json v1 dengan contoh JSON, nilai awal, validasi, fallback monitor dan GPU, serta preferensi Pomodoro dan Prayer. Contoh JSON diperiksa dengan ConvertFrom-Json. Penyimpanan dan pengujian restart belum dikerjakan.
+  - Langkah berikutnya: Lanjut UI-02 untuk lokasi data lokal per pengguna.
 - [ ] **UI-02** Simpan data per pengguna di folder aplikasi lokal di luar checkout OneDrive.
 - [ ] **UI-03** Buat penyimpanan JSON dengan file sementara dan penggantian atomik. Pastikan penyimpanan gagal tidak merusak salinan terakhir.
 - [ ] **UI-04** Tangani startup pertama, JSON rusak, dan versi skema yang tidak didukung. Verifikasi hasil restart.
