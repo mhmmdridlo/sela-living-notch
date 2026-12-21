@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **23** | Dikerjakan: **0** | Belum mulai: **50**
+Selesai: **24** | Dikerjakan: **0** | Belum mulai: **49**
 
 ## Dokumentasi
 
@@ -84,7 +84,9 @@ Selesai: **23** | Dikerjakan: **0** | Belum mulai: **50**
 
 ## Performance — CPU, GPU, RAM
 
-- [ ] **PERF-01** Definisikan satu snapshot berisi waktu sampel, nilai, dan status per metrik.
+- [✅] **PERF-01** Definisikan satu snapshot berisi waktu sampel, nilai, dan status per metrik.
+  - **2026-12-21** PerformanceSnapshot mendefinisikan waktu sampel dan pembacaan CPU, GPU, serta RAM dengan status independen. Nilai 0 persen sah dan berbeda dari nilai kosong. RAM menyertakan byte terpakai dan total serta persentase dari kapasitas yang sama. Build 0 warning/error. Uji model lulus untuk timestamp, nilai idle, pemanasan, kegagalan, kapasitas RAM, dan penolakan masukan tidak valid.
+  - Langkah berikutnya: Lanjut PERF-02 untuk pembacaan CPU melalui GetSystemTimes.
 - [ ] **PERF-02** Implementasikan CPU via GetSystemTimes. Hitung 100 × (Δkernel + Δuser − Δidle) / (Δkernel + Δuser).
 - [ ] **PERF-03** Uji baseline awal, pembagi nol, hasil tidak valid, dan baseline ulang saat resume.
 - [ ] **PERF-04** Implementasikan RAM via GlobalMemoryStatusEx. Hitung total fisik dikurangi tersedia, persentase, dan GiB.
