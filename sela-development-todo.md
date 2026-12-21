@@ -11,6 +11,8 @@
 6. Saat melanjutkan sesi, baca log dan periksa kembali pekerjaan 🚧 sebelum memilih tugas baru. Jika hasil lama gagal diverifikasi atau terjadi regresi, buka kembali item dan catat alasannya.
 7. Catat keputusan teknis dan asumsi yang belum terverifikasi di log. Dapatkan arahan pengguna untuk perubahan lingkup, lalu selaraskan rancangan dan checklist. Jangan menganggap fitur referensi Nusa otomatis masuk MVP.
 
+8. Setelah memperbarui status atau log, jalankan scripts/Sync-DevelopmentResult.ps1 dan sertakan laporan. Hook pre-commit menyinkronkan laporan untuk perubahan checklist yang di-stage.
+
 ## Status
 
 | Format Markdown | Makna |
@@ -34,9 +36,9 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 
 ## Fondasi WPF
 
-- [ ] **BASE-01** Inventarisasi isi repo, baca AGENTS.md jika tersedia, dan catat SDK .NET yang benar-benar terpasang.
-- [ ] **BASE-02** Pilih target framework dan versi minimum Windows setelah memeriksa kompatibilitas WPF, DXGI, penghitung GPU, dan API sesi media.
-- [ ] **BASE-03** Buat Sela.sln dan src/Sela.App/Sela.App.csproj untuk Windows x64.
+- [✅] **BASE-01** Inventarisasi isi repo, baca AGENTS.md jika tersedia, dan catat SDK .NET yang benar-benar terpasang.
+- [✅] **BASE-02** Pilih target framework dan versi minimum Windows setelah memeriksa kompatibilitas WPF, DXGI, penghitung GPU, dan API sesi media.
+- [✅] **BASE-03** Buat Sela.sln dan src/Sela.App/Sela.App.csproj untuk Windows x64.
 - [ ] **BASE-04** Siapkan App.xaml, App.xaml.cs, app.manifest, dan folder Shell, Features, Platform, Storage, serta Resources sesuai rancangan.
 - [ ] **BASE-05** Verifikasi build awal dan startup sebagai pengguna biasa. Catat SDK, OS, perintah, serta hasilnya.
 - [ ] **BASE-06** Tetapkan lifecycle App untuk membuat layanan, menghentikan pekerjaan latar belakang, dan melepas event saat keluar.
@@ -134,4 +136,8 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 
 | Tanggal | ID | Bukti, hasil, atau penghambat | Langkah berikutnya |
 | --- | --- | --- | --- |
-| 2026-12-21 | DOC-01 | Checklist disusun dari rancangan MVP. Direktori hanya berisi rancangan saat diperiksa. | Mulai BASE-01 saat pengembangan disetujui. |
+| 2026-12-21 | DOC-01 | Checklist disusun dari rancangan MVP. Direktori hanya berisi rancangan saat diperiksa. | Lanjut ke inventarisasi BASE-01. |
+| 2026-12-21 | BASE-01 | git ls-files menemukan empat dokumen Markdown. Branch developer-1 bersih saat pemeriksaan. AGENTS.md tidak ditemukan di repo atau direktori induknya. dotnet --info dan dotnet --list-sdks tidak menemukan SDK. Host dan runtime yang terdeteksi adalah .NET Core 3.1.32. | BASE-02 menentukan target framework dan memverifikasi kompatibilitas Windows. SDK yang cocok diperlukan sebelum membuat dan build proyek. |
+| 2026-12-21 | DOC-02 | README menjelaskan status dan lingkup proyek. CONTRIBUTING menjelaskan alur kontribusi, Git, dan pembaruan checklist. | Gunakan panduan selama pengembangan. |
+| 2026-12-21 | BASE-02 | Dipilih .NET 10 LTS SDK x64, WPF, TFM net10.0-windows10.0.19041.0, dan batas OS build 17763. Dukungan edisi Windows, DXGI, dan minimum API media diverifikasi dari dokumentasi Microsoft di sela-mvp.md. Get-Counter -ListSet 'GPU Engine' menemukan kategori lokal. SDK belum terdeteksi dan pengujian aplikasi belum dilakukan. | Pasang SDK x64 yang sesuai sebelum menjalankan BASE-03, lalu uji build dan startup pada BASE-05. |
+| 2026-12-21 | BASE-03 | WinGet memasang .NET SDK 10.0.405 x64. Sela.sln memuat src/Sela.App/Sela.App.csproj dengan WPF, platform x64, TFM net10.0-windows10.0.19041.0, dan batas OS 10.0.17763.0. dotnet build Sela.sln --nologo berhasil dengan 0 peringatan dan 0 error. .gitignore mengecualikan output build dan metadata IDE. | BASE-04 melengkapi manifest dan struktur folder. Startup aplikasi belum diuji. |

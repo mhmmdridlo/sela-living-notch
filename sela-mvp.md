@@ -12,6 +12,15 @@ Urutan pembangunan: (1) overlay, tray, pengaturan dan metrik; (2) Media Player, 
 
 Lirik sinkron, riwayat clipboard, Google Calendar, lokasi otomatis, jeda musik otomatis saat salat, AI, OCR, cuaca, lisensi, pembacaan suhu/daya/kipas, dan distribusi Store ditunda. Perubahan lingkup dicatat di dokumen ini sebelum dikerjakan.
 
+## Target platform dan SDK
+
+- .NET 10 LTS SDK x64 dan WPF. Target kompilasi direncanakan `net10.0-windows10.0.19041.0` dengan `SupportedOSPlatformVersion` bernilai `10.0.17763.0`. Versi SDK API untuk kompilasi dan batas OS aplikasi ditetapkan terpisah.
+- Batas API adalah Windows 10 1809 (build 17763) x64. Dukungan resmi mengikuti edisi Windows 10 LTSC/Enterprise yang masih didukung Microsoft dan rilis Windows 11 x64 yang masih didukung. Uji aplikasi pada build target masih diperlukan.
+- DXGI digunakan untuk enumerasi adapter. Penghitung GPU Engine tersedia di mesin pengembangan saat pemeriksaan. Ketersediaannya pada perangkat lain harus dideteksi saat runtime. Jika tidak tersedia, tampilkan status GPU tidak tersedia.
+- API sesi media Windows tersedia sejak build 17763. Akses sesi dan kontrol media dari aplikasi WPF masih perlu diuji saat modul Media dikerjakan.
+
+Referensi: [Dukungan .NET di Windows](https://learn.microsoft.com/dotnet/core/install/windows), [WPF di .NET](https://learn.microsoft.com/dotnet/desktop/wpf/migration/), [DXGI](https://learn.microsoft.com/en-us/windows/win32/direct3ddxgi/d3d10-graphics-programming-guide-dxgi), [telemetri GPU Windows](https://devblogs.microsoft.com/directx/gpus-in-the-task-manager/), dan [API sesi media](https://learn.microsoft.com/en-us/uwp/api/windows.media.control.globalsystemmediatransportcontrolssessionmanager).
+
 ## Overlay dan navigasi
 
 Panel ringkas di tengah atas area kerja monitor utama menampilkan CPU 34% · GPU 21% · RAM 58%. Target awal 340 × 36 DIP. Hover membuka panel detail sekitar 440 × 250 DIP dengan grafik 60 detik, tab Performance, Media, Focus, Shelf, Tasks, dan Prayer, serta tombol Sematkan dan Pengaturan. Performance menjadi halaman awal. Gunakan angka lebar tetap, label teks, dan grafik berskala 0–100%.
