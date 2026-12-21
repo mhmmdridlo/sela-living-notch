@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **13** | Dikerjakan: **0** | Belum mulai: **60**
+Selesai: **14** | Dikerjakan: **0** | Belum mulai: **59**
 
 ## Dokumentasi
 
@@ -51,7 +51,9 @@ Selesai: **13** | Dikerjakan: **0** | Belum mulai: **60**
 - [✅] **UI-04** Tangani startup pertama, JSON rusak, dan versi skema yang tidak didukung. Verifikasi hasil restart.
   - **2026-12-21** Startup membaca settings.json v1, memakai nilai awal untuk file yang belum ada dan field tidak valid, serta melindungi JSON rusak atau skema yang belum didukung dari penimpaan. Uji folder sementara lulus untuk startup pertama, buka ulang data v1, fallback per field, JSON rusak, versi hilang, versi tak didukung, dan perlindungan tulis. Dua startup WPF berakhir dengan exit code 0, tanpa mengubah pengaturan nyata. Build 0 warning/error.
   - Langkah berikutnya: Lanjut UI-05 untuk overlay ringkas.
-- [ ] **UI-05** Buat overlay ringkas sekitar 340 × 36 DIP dengan CPU, GPU, RAM, label terbaca, dan angka lebar tetap.
+- [✅] **UI-05** Buat overlay ringkas sekitar 340 × 36 DIP dengan CPU, GPU, RAM, label terbaca, dan angka lebar tetap.
+  - **2026-12-21** Shell menampilkan overlay ringkas 340 x 36 DIP, di tengah atas area kerja monitor utama. CPU, GPU, dan RAM memakai label teks dan kolom nilai lebar tetap. Nilai belum tersedia ditampilkan sebagai tanda pisah. Build 0 warning/error. UI Automation menemukan ketiga label dan status tidak tersedia, dengan ukuran 340 x 36 pada mesin uji. Aplikasi menutup dengan kode 0.
+  - Langkah berikutnya: Lanjut UI-06 untuk panel detail dan tab. Pembacaan metrik dikerjakan pada tahap Performance.
 - [ ] **UI-06** Buat panel detail sekitar 440 × 250 DIP dengan tab Performance, Media, Focus, Shelf, Tasks, Prayer, serta tombol Sematkan dan Pengaturan.
 - [ ] **UI-07** Jadikan Performance halaman awal. Tampilkan halaman fitur sesuai tahap implementasinya.
 - [ ] **UI-08** Buka panel lewat hover tanpa mengambil fokus. Berikan jeda tutup agar pointer bisa berpindah ke area detail.
