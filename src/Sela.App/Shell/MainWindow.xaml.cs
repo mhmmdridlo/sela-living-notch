@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Automation;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Threading;
 
@@ -16,6 +17,7 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer hoverCloseTimer = new() { Interval = TimeSpan.FromMilliseconds(350) };
     private bool settingsOpen;
     private bool openedByHover;
+    private bool keepOpenForKeyboard;
 
     public MainWindow()
     {
@@ -56,6 +58,11 @@ public partial class MainWindow : Window
     protected override void OnPreviewKeyDown(KeyEventArgs e)
     {
         base.OnPreviewKeyDown(e);
+        if (DetailsExpanded)
+        {
+            keepOpenForKeyboard = true;
+        }
+
         if (e.Key == Key.Escape && DetailsExpanded && PinButton.IsChecked != true)
         {
             CloseDetailsAndFocusSummary();
@@ -85,9 +92,16 @@ public partial class MainWindow : Window
     private void OnHoverClose(object? sender, EventArgs e)
     {
         hoverCloseTimer.Stop();
-        if (!IsMouseOver && !IsKeyboardFocusWithin && PinButton.IsChecked != true && !settingsOpen)
+        if (!IsMouseOver && !(keepOpenForKeyboard && IsKeyboardFocusWithin) && PinButton.IsChecked != true && !settingsOpen)
         {
-            SetDetailsExpanded(false);
+            if (DetailsPanel.IsKeyboardFocusWithin)
+            {
+                CloseDetailsAndFocusSummary();
+            }
+            else
+            {
+                SetDetailsExpanded(false);
+            }
         }
     }
 
@@ -108,6 +122,7 @@ public partial class MainWindow : Window
         if (!DetailsExpanded || openedByHover)
         {
             openedByHover = false;
+            keepOpenForKeyboard = true;
             SetDetailsExpanded(true);
             Keyboard.Focus(SummaryButton);
         }
@@ -135,6 +150,7 @@ public partial class MainWindow : Window
         if (!expand)
         {
             openedByHover = false;
+            keepOpenForKeyboard = false;
         }
 
         DetailsPanel.Visibility = expand ? Visibility.Visible : Visibility.Collapsed;
@@ -142,6 +158,23 @@ public partial class MainWindow : Window
         Height = expand ? ExpandedHeight : CompactHeight;
         AutomationProperties.SetName(SummaryButton, expand ? "Tutup panel detail" : "Buka panel detail");
         PositionAtTop();
+    }
+
+    private void OnPinChanged(object sender, RoutedEventArgs e)
+    {
+        var button = (ToggleButton)sender;
+        var pinned = button.IsChecked == true;
+        button.Content = pinned ? "Lepas sematan" : "Sematkan";
+        hoverCloseTimer.Stop();
+
+        if (!pinned)
+        {
+            keepOpenForKeyboard = false;
+            if (!IsMouseOver)
+            {
+                ScheduleHoverClose();
+            }
+        }
     }
 
     private void OpenSettings(object sender, RoutedEventArgs e)

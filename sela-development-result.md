@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **18** | Dikerjakan: **0** | Belum mulai: **55**
+Selesai: **19** | Dikerjakan: **0** | Belum mulai: **54**
 
 ## Dokumentasi
 
@@ -66,7 +66,9 @@ Selesai: **18** | Dikerjakan: **0** | Belum mulai: **55**
 - [✅] **UI-09** Aktifkan kontrol melalui klik atau keyboard. Uji perpindahan fokus dan akses tombol.
   - **2026-12-21** Klik panel yang dibuka melalui hover mempertahankan detail dan memberi fokus ke ringkasan. Panel tetap terbuka saat fokus keyboard berada di sana. Uji input pada build terpisah memverifikasi klik, Tab ke Sematkan dan Pengaturan, Escape menutup panel dan memulihkan fokus, Space membuka kembali, serta shutdown kode 0. Build terpisah lulus tanpa warning/error karena instance pengguna mengunci output Debug.
   - Langkah berikutnya: Lanjut UI-10 untuk siklus semat dan lepas semat.
-- [ ] **UI-10** Pastikan Sematkan menjaga panel terbuka dan melepas sematan mengembalikan perilaku hover.
+- [✅] **UI-10** Pastikan Sematkan menjaga panel terbuka dan melepas sematan mengembalikan perilaku hover.
+  - **2026-12-21** Sematkan menghentikan timer penutupan dan mengubah label menjadi Lepas sematan. Lepas sematan mengaktifkan lagi penutupan berdasarkan posisi pointer; jika kontrol detail masih punya fokus saat menutup, fokus kembali ke ringkasan. Build terpisah 0 warning/error. Uji memverifikasi panel bertahan setelah pointer keluar, Space melepas sematan saat pointer di luar, fokus kembali, siklus hover berikutnya berfungsi, dan shutdown kode 0.
+  - Langkah berikutnya: Lanjut UI-11 untuk menu system tray.
 - [ ] **UI-11** Tambahkan menu tray Tampilkan/Sembunyikan, Pengaturan, dan Keluar.
 - [ ] **UI-12** Tambahkan pemilihan monitor, posisi horizontal, dan GPU. Pulihkan pilihan setelah restart.
 - [ ] **UI-13** Posisikan panel terhadap area kerja monitor. Hitung ulang pada perubahan DPI, resolusi, dan area kerja.
