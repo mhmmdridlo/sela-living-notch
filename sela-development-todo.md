@@ -48,7 +48,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 
 - [✅] **UI-01** Tentukan skema pengaturan berversi untuk monitor, posisi horizontal, GPU, dan preferensi tiap fitur.
 - [✅] **UI-02** Simpan data per pengguna di folder aplikasi lokal di luar checkout OneDrive.
-- [ ] **UI-03** Buat penyimpanan JSON dengan file sementara dan penggantian atomik. Pastikan penyimpanan gagal tidak merusak salinan terakhir.
+- [✅] **UI-03** Buat penyimpanan JSON dengan file sementara dan penggantian atomik. Pastikan penyimpanan gagal tidak merusak salinan terakhir.
 - [ ] **UI-04** Tangani startup pertama, JSON rusak, dan versi skema yang tidak didukung. Verifikasi hasil restart.
 - [ ] **UI-05** Buat overlay ringkas sekitar 340 × 36 DIP dengan CPU, GPU, RAM, label terbaca, dan angka lebar tetap.
 - [ ] **UI-06** Buat panel detail sekitar 440 × 250 DIP dengan tab Performance, Media, Focus, Shelf, Tasks, Prayer, serta tombol Sematkan dan Pengaturan.
@@ -147,3 +147,4 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-21 | BASE-07 | Pengelolaan pekerja dan layanan dipindahkan ke Platform/ApplicationLifetime tanpa dependensi WPF atau Shell. App merutekan permintaan shutdown lintas thread melalui dispatcher dan perubahan status jendela saat shutdown terjadi di thread UI. Build berhasil dengan 0 peringatan dan 0 error; jendela membuka dan menutup dengan exit code 0. Pengujian data fitur ke UI tetap dilakukan saat modul terkait tersedia. | Lanjut ke UI-01 untuk skema pengaturan berversi. |
 | 2026-12-21 | UI-01 | sela-mvp.md mendefinisikan settings.json v1 dengan contoh JSON, nilai awal, validasi, fallback monitor dan GPU, serta preferensi Pomodoro dan Prayer. Contoh JSON diperiksa dengan ConvertFrom-Json. Penyimpanan dan pengujian restart belum dikerjakan. | Lanjut UI-02 untuk lokasi data lokal per pengguna. |
 | 2026-12-21 | UI-02 | Startup Sela menyiapkan %LOCALAPPDATA%\Sela melalui LocalDataDirectory, di luar checkout OneDrive. Aplikasi mencatat kegagalan akses tanpa beralih ke folder proyek. Build bersih dan uji startup membuat folder pada startup pertama, membuka jendela Sela, lalu keluar dengan kode 0. Berkas pengaturan belum ditulis. | Lanjut UI-03 untuk penulisan JSON atomik. |
+| 2026-12-21 | UI-03 | SettingsStore menulis JSON ke file sementara unik di folder tujuan, flush ke disk, lalu File.Move untuk simpan pertama atau File.Replace untuk mengganti file lama. Uji sementara lulus untuk simpan pertama, penggantian, tujuan terkunci, pembatalan, dan pembersihan file sementara. Build 0 warning/error. Startup belum memanggil penyimpanan pengaturan. | Lanjut UI-04 untuk pembacaan pengaturan, pemulihan, dan restart. |

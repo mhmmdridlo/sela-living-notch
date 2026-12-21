@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **11** | Dikerjakan: **0** | Belum mulai: **62**
+Selesai: **12** | Dikerjakan: **0** | Belum mulai: **61**
 
 ## Dokumentasi
 
@@ -45,7 +45,9 @@ Selesai: **11** | Dikerjakan: **0** | Belum mulai: **62**
 - [✅] **UI-02** Simpan data per pengguna di folder aplikasi lokal di luar checkout OneDrive.
   - **2026-12-21** Startup Sela menyiapkan %LOCALAPPDATA%\Sela melalui LocalDataDirectory, di luar checkout OneDrive. Aplikasi mencatat kegagalan akses tanpa beralih ke folder proyek. Build bersih dan uji startup membuat folder pada startup pertama, membuka jendela Sela, lalu keluar dengan kode 0. Berkas pengaturan belum ditulis.
   - Langkah berikutnya: Lanjut UI-03 untuk penulisan JSON atomik.
-- [ ] **UI-03** Buat penyimpanan JSON dengan file sementara dan penggantian atomik. Pastikan penyimpanan gagal tidak merusak salinan terakhir.
+- [✅] **UI-03** Buat penyimpanan JSON dengan file sementara dan penggantian atomik. Pastikan penyimpanan gagal tidak merusak salinan terakhir.
+  - **2026-12-21** SettingsStore menulis JSON ke file sementara unik di folder tujuan, flush ke disk, lalu File.Move untuk simpan pertama atau File.Replace untuk mengganti file lama. Uji sementara lulus untuk simpan pertama, penggantian, tujuan terkunci, pembatalan, dan pembersihan file sementara. Build 0 warning/error. Startup belum memanggil penyimpanan pengaturan.
+  - Langkah berikutnya: Lanjut UI-04 untuk pembacaan pengaturan, pemulihan, dan restart.
 - [ ] **UI-04** Tangani startup pertama, JSON rusak, dan versi skema yang tidak didukung. Verifikasi hasil restart.
 - [ ] **UI-05** Buat overlay ringkas sekitar 340 × 36 DIP dengan CPU, GPU, RAM, label terbaca, dan angka lebar tetap.
 - [ ] **UI-06** Buat panel detail sekitar 440 × 250 DIP dengan tab Performance, Media, Focus, Shelf, Tasks, Prayer, serta tombol Sematkan dan Pengaturan.
