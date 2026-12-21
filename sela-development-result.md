@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **34** | Dikerjakan: **1** | Belum mulai: **38**
+Selesai: **35** | Dikerjakan: **1** | Belum mulai: **37**
 
 ## Dokumentasi
 
@@ -120,7 +120,9 @@ Selesai: **34** | Dikerjakan: **1** | Belum mulai: **38**
 - [✅] **PERF-12** Uji perubahan beban CPU, RAM, dan GPU. Bandingkan tren GPU dengan Task Manager dan catat selisih yang terlihat.
   - **2026-12-21** Build 0 warning/error dan uji beban pada instance Sela terisolasi lulus. Median sebelum, saat, sesudah: CPU 21,39 / 86,03 / 12,01 persen dengan 12 worker sementara; RAM 11,96 / 12,33 / 11,97 GiB dengan alokasi 384 MiB; GPU GTX 1060 16,87 / 36,19 / 12,55 persen saat penyalinan tekstur Direct3D singkat. Semua beban dihentikan dan Sela keluar dengan kode 0. Pengguna kemudian membandingkan pembacaan dengan Task Manager secara manual dan mengonfirmasi hasilnya sesuai. Selisih numerik tidak dilaporkan.
   - Langkah berikutnya: Lanjut PERF-13 untuk verifikasi shutdown sampler dari system tray.
-- [ ] **PERF-13** Verifikasi Keluar dari tray menghentikan sampler dan melepaskan penghitung serta event.
+- [✅] **PERF-13** Verifikasi Keluar dari tray menghentikan sampler dan melepaskan penghitung serta event.
+  - **2026-12-21** Uji WPF menjalankan aksi Keluar dari menu tray saat overlay tersembunyi dan GPU sedang terbaca. Exit code 0. Worker dibatalkan dan tidak menerbitkan snapshot lagi. Handle PDH tertutup, handler PowerModeChanged dilepas, ikon disembunyikan dan menu dibuang. Build 0 warning/error.
+  - Langkah berikutnya: Lanjut MEDIA-01 untuk koneksi sesi media Windows. Verifikasi perpindahan iGPU dan GPU diskret pada PERF-08 tetap terbuka.
 
 ## Media Player
 
