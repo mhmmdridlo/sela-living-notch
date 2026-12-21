@@ -37,7 +37,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 ## Fondasi WPF
 
 - [✅] **BASE-01** Inventarisasi isi repo, baca AGENTS.md jika tersedia, dan catat SDK .NET yang benar-benar terpasang.
-- [ ] **BASE-02** Pilih target framework dan versi minimum Windows setelah memeriksa kompatibilitas WPF, DXGI, penghitung GPU, dan API sesi media.
+- [✅] **BASE-02** Pilih target framework dan versi minimum Windows setelah memeriksa kompatibilitas WPF, DXGI, penghitung GPU, dan API sesi media.
 - [ ] **BASE-03** Buat Sela.sln dan src/Sela.App/Sela.App.csproj untuk Windows x64.
 - [ ] **BASE-04** Siapkan App.xaml, App.xaml.cs, app.manifest, dan folder Shell, Features, Platform, Storage, serta Resources sesuai rancangan.
 - [ ] **BASE-05** Verifikasi build awal dan startup sebagai pengguna biasa. Catat SDK, OS, perintah, serta hasilnya.
@@ -139,3 +139,4 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-21 | DOC-01 | Checklist disusun dari rancangan MVP. Direktori hanya berisi rancangan saat diperiksa. | Lanjut ke inventarisasi BASE-01. |
 | 2026-12-21 | BASE-01 | git ls-files menemukan empat dokumen Markdown. Branch developer-1 bersih saat pemeriksaan. AGENTS.md tidak ditemukan di repo atau direktori induknya. dotnet --info dan dotnet --list-sdks tidak menemukan SDK. Host dan runtime yang terdeteksi adalah .NET Core 3.1.32. | BASE-02 menentukan target framework dan memverifikasi kompatibilitas Windows. SDK yang cocok diperlukan sebelum membuat dan build proyek. |
 | 2026-12-21 | DOC-02 | README menjelaskan status dan lingkup proyek. CONTRIBUTING menjelaskan alur kontribusi, Git, dan pembaruan checklist. | Gunakan panduan selama pengembangan. |
+| 2026-12-21 | BASE-02 | Dipilih .NET 10 LTS SDK x64, WPF, TFM net10.0-windows10.0.19041.0, dan batas OS build 17763. Dukungan edisi Windows, DXGI, dan minimum API media diverifikasi dari dokumentasi Microsoft di sela-mvp.md. Get-Counter -ListSet 'GPU Engine' menemukan kategori lokal. SDK belum terdeteksi dan pengujian aplikasi belum dilakukan. | Pasang SDK x64 yang sesuai sebelum menjalankan BASE-03, lalu uji build dan startup pada BASE-05. |

@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **3** | Dikerjakan: **0** | Belum mulai: **70**
+Selesai: **4** | Dikerjakan: **0** | Belum mulai: **69**
 
 ## Dokumentasi
 
@@ -18,7 +18,9 @@ Selesai: **3** | Dikerjakan: **0** | Belum mulai: **70**
 - [✅] **BASE-01** Inventarisasi isi repo, baca AGENTS.md jika tersedia, dan catat SDK .NET yang benar-benar terpasang.
   - **2026-12-21** git ls-files menemukan empat dokumen Markdown. Branch developer-1 bersih saat pemeriksaan. AGENTS.md tidak ditemukan di repo atau direktori induknya. dotnet --info dan dotnet --list-sdks tidak menemukan SDK. Host dan runtime yang terdeteksi adalah .NET Core 3.1.32.
   - Langkah berikutnya: BASE-02 menentukan target framework dan memverifikasi kompatibilitas Windows. SDK yang cocok diperlukan sebelum membuat dan build proyek.
-- [ ] **BASE-02** Pilih target framework dan versi minimum Windows setelah memeriksa kompatibilitas WPF, DXGI, penghitung GPU, dan API sesi media.
+- [✅] **BASE-02** Pilih target framework dan versi minimum Windows setelah memeriksa kompatibilitas WPF, DXGI, penghitung GPU, dan API sesi media.
+  - **2026-12-21** Dipilih .NET 10 LTS SDK x64, WPF, TFM net10.0-windows10.0.19041.0, dan batas OS build 17763. Dukungan edisi Windows, DXGI, dan minimum API media diverifikasi dari dokumentasi Microsoft di sela-mvp.md. Get-Counter -ListSet 'GPU Engine' menemukan kategori lokal. SDK belum terdeteksi dan pengujian aplikasi belum dilakukan.
+  - Langkah berikutnya: Pasang SDK x64 yang sesuai sebelum menjalankan BASE-03, lalu uji build dan startup pada BASE-05.
 - [ ] **BASE-03** Buat Sela.sln dan src/Sela.App/Sela.App.csproj untuk Windows x64.
 - [ ] **BASE-04** Siapkan App.xaml, App.xaml.cs, app.manifest, dan folder Shell, Features, Platform, Storage, serta Resources sesuai rancangan.
 - [ ] **BASE-05** Verifikasi build awal dan startup sebagai pengguna biasa. Catat SDK, OS, perintah, serta hasilnya.
