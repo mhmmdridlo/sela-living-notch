@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **14** | Dikerjakan: **0** | Belum mulai: **59**
+Selesai: **15** | Dikerjakan: **0** | Belum mulai: **58**
 
 ## Dokumentasi
 
@@ -54,7 +54,9 @@ Selesai: **14** | Dikerjakan: **0** | Belum mulai: **59**
 - [✅] **UI-05** Buat overlay ringkas sekitar 340 × 36 DIP dengan CPU, GPU, RAM, label terbaca, dan angka lebar tetap.
   - **2026-12-21** Shell menampilkan overlay ringkas 340 x 36 DIP, di tengah atas area kerja monitor utama. CPU, GPU, dan RAM memakai label teks dan kolom nilai lebar tetap. Nilai belum tersedia ditampilkan sebagai tanda pisah. Build 0 warning/error. UI Automation menemukan ketiga label dan status tidak tersedia, dengan ukuran 340 x 36 pada mesin uji. Aplikasi menutup dengan kode 0.
   - Langkah berikutnya: Lanjut UI-06 untuk panel detail dan tab. Pembacaan metrik dikerjakan pada tahap Performance.
-- [ ] **UI-06** Buat panel detail sekitar 440 × 250 DIP dengan tab Performance, Media, Focus, Shelf, Tasks, Prayer, serta tombol Sematkan dan Pengaturan.
+- [✅] **UI-06** Buat panel detail sekitar 440 × 250 DIP dengan tab Performance, Media, Focus, Shelf, Tasks, Prayer, serta tombol Sematkan dan Pengaturan.
+  - **2026-12-21** Klik ringkasan membuka panel 440 x 250 DIP dengan Performance, Media, Focus, Shelf, Tasks, Prayer, Sematkan, dan Pengaturan. Dialog Pengaturan menampilkan preferensi saat ini dalam mode baca-saja. Build 0 warning/error. UI Automation memverifikasi ukuran, tab, sematan mencegah penutupan manual, dialog buka-tutup, kembali ke ukuran ringkas, dan shutdown kode 0. Hover, pengeditan pengaturan, dan isi modul belum diuji atau tersedia di langkah ini.
+  - Langkah berikutnya: Lanjut UI-07 untuk menetapkan halaman awal dan visibilitas fitur.
 - [ ] **UI-07** Jadikan Performance halaman awal. Tampilkan halaman fitur sesuai tahap implementasinya.
 - [ ] **UI-08** Buka panel lewat hover tanpa mengambil fokus. Berikan jeda tutup agar pointer bisa berpindah ke area detail.
 - [ ] **UI-09** Aktifkan kontrol melalui klik atau keyboard. Uji perpindahan fokus dan akses tombol.
