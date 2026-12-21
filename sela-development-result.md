@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **21** | Dikerjakan: **0** | Belum mulai: **52**
+Selesai: **22** | Dikerjakan: **0** | Belum mulai: **51**
 
 ## Dokumentasi
 
@@ -75,7 +75,9 @@ Selesai: **21** | Dikerjakan: **0** | Belum mulai: **52**
 - [✅] **UI-12** Tambahkan pemilihan monitor, posisi horizontal, dan GPU. Pulihkan pilihan setelah restart.
   - **2026-12-21** Dialog menyimpan monitor, posisi horizontal dan GPU secara atomik, mempertahankan preferensi fitur lain, lalu menerapkan posisi overlay. Monitor dan GPU ditemukan melalui Windows/DXGI. Build 0 warning/error. Uji dialog dengan folder settings terisolasi memverifikasi enumerasi, Simpan, pembacaan kembali dari store baru dan pengisian ulang ketiga kontrol, penempatan di area kerja, dan shutdown kode 0. Hot-plug, DPI campuran, dan pemakaian GPU untuk metrik belum diuji pada tahap ini.
   - Langkah berikutnya: Lanjut UI-13 untuk reposisi saat DPI, resolusi, atau area kerja berubah.
-- [ ] **UI-13** Posisikan panel terhadap area kerja monitor. Hitung ulang pada perubahan DPI, resolusi, dan area kerja.
+- [✅] **UI-13** Posisikan panel terhadap area kerja monitor. Hitung ulang pada perubahan DPI, resolusi, dan area kerja.
+  - **2026-12-21** Perubahan resolusi, pengaturan Windows, dan DPI WPF menjadwalkan reposisi tanpa aktivasi. Pekerjaan duplikat digabung di dispatcher dan hook dilepas saat tutup. Area kerja dibaca langsung dari Win32. Build 0 warning/error. Uji jendela terisolasi menggeser overlay, lalu memverifikasi pemulihan posisi dari pesan display serta simulasi callback pengaturan dan DPI. Shutdown kode 0. Perubahan konfigurasi fisik dan DPI campuran belum diuji.
+  - Langkah berikutnya: Lanjut UI-14 untuk fallback saat monitor terpilih dilepas.
 - [ ] **UI-14** Pulihkan overlay ke monitor utama jika monitor terpilih dilepas. Uji posisi dan visibilitas setelah dipasang kembali.
 
 ## Performance — CPU, GPU, RAM

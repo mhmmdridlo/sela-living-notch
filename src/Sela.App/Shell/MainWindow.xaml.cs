@@ -10,6 +10,8 @@ namespace Sela.App.Shell;
 
 public partial class MainWindow : Window
 {
+    private const int WmDisplayChange = 0x007E;
+    private const int WmSettingChange = 0x001A;
     private const double CompactWidth = 340;
     private const double CompactHeight = 36;
     private const double ExpandedWidth = 440;
@@ -17,6 +19,8 @@ public partial class MainWindow : Window
 
     private readonly DispatcherTimer hoverOpenTimer = new() { Interval = TimeSpan.FromMilliseconds(180) };
     private readonly DispatcherTimer hoverCloseTimer = new() { Interval = TimeSpan.FromMilliseconds(350) };
+    private HwndSource? windowSource;
+    private DispatcherOperation? pendingPosition;
     private bool settingsOpen;
     private bool openedByHover;
     private bool keepOpenForKeyboard;
@@ -25,11 +29,48 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         Loaded += (_, _) => PositionAtTop();
+        DpiChanged += OnWindowDpiChanged;
         hoverOpenTimer.Tick += OnHoverOpen;
         hoverCloseTimer.Tick += OnHoverClose;
     }
 
     private bool DetailsExpanded => DetailsPanel.Visibility == Visibility.Visible;
+
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+        windowSource = PresentationSource.FromVisual(this) as HwndSource;
+        windowSource?.AddHook(OnDisplayConfigurationMessage);
+    }
+
+    private nint OnDisplayConfigurationMessage(nint window, int message, nint wParam, nint lParam, ref bool handled)
+    {
+        if (message is WmDisplayChange or WmSettingChange)
+        {
+            QueuePositionUpdate();
+        }
+
+        return 0;
+    }
+
+    private void OnWindowDpiChanged(object sender, DpiChangedEventArgs e) => QueuePositionUpdate();
+
+    private void QueuePositionUpdate()
+    {
+        if (pendingPosition?.Status == DispatcherOperationStatus.Pending)
+        {
+            return;
+        }
+
+        pendingPosition = Dispatcher.InvokeAsync(() =>
+        {
+            pendingPosition = null;
+            if (IsVisible)
+            {
+                PositionAtTop();
+            }
+        }, DispatcherPriority.Background);
+    }
 
     protected override void OnMouseEnter(MouseEventArgs e)
     {
@@ -78,6 +119,9 @@ public partial class MainWindow : Window
         hoverCloseTimer.Stop();
         hoverOpenTimer.Tick -= OnHoverOpen;
         hoverCloseTimer.Tick -= OnHoverClose;
+        DpiChanged -= OnWindowDpiChanged;
+        windowSource?.RemoveHook(OnDisplayConfigurationMessage);
+        pendingPosition?.Abort();
         base.OnClosed(e);
     }
 

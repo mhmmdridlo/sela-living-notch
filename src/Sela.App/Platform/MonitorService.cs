@@ -23,7 +23,7 @@ internal static class MonitorService
             return;
         }
 
-        var work = target.WorkingArea;
+        var work = ReadWorkingArea(target);
         if (Screen.FromHandle(window).DeviceName != target.DeviceName)
         {
             // Move first so WPF gets the destination monitor's DPI.
@@ -37,6 +37,45 @@ internal static class MonitorService
         var top = work.Top + (int)Math.Round(8 * scale);
         SetWindowPos(window, 0, left, top, 0, 0, MoveWithoutActivation);
     }
+
+    private static System.Drawing.Rectangle ReadWorkingArea(Screen screen)
+    {
+        var bounds = screen.Bounds;
+        var center = new MonitorPoint(bounds.Left + bounds.Width / 2, bounds.Top + bounds.Height / 2);
+        var handle = MonitorFromPoint(center, 2); // MONITOR_DEFAULTTONEAREST
+        var info = new MonitorInfo { Size = (uint)Marshal.SizeOf<MonitorInfo>() };
+        return handle != 0 && GetMonitorInfo(handle, ref info)
+            ? System.Drawing.Rectangle.FromLTRB(info.Work.Left, info.Work.Top, info.Work.Right, info.Work.Bottom)
+            : screen.WorkingArea;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private readonly record struct MonitorPoint(int X, int Y);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MonitorRectangle
+    {
+        public int Left;
+        public int Top;
+        public int Right;
+        public int Bottom;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MonitorInfo
+    {
+        public uint Size;
+        public MonitorRectangle Bounds;
+        public MonitorRectangle Work;
+        public uint Flags;
+    }
+
+    [DllImport("user32.dll", ExactSpelling = true)]
+    private static extern nint MonitorFromPoint(MonitorPoint point, uint flags);
+
+    [DllImport("user32.dll", EntryPoint = "GetMonitorInfoW", ExactSpelling = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetMonitorInfo(nint monitor, ref MonitorInfo info);
 
     private static MonitorChoice Describe(Screen screen)
     {
