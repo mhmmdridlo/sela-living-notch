@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **16** | Dikerjakan: **0** | Belum mulai: **57**
+Selesai: **17** | Dikerjakan: **0** | Belum mulai: **56**
 
 ## Dokumentasi
 
@@ -60,7 +60,9 @@ Selesai: **16** | Dikerjakan: **0** | Belum mulai: **57**
 - [✅] **UI-07** Jadikan Performance halaman awal. Tampilkan halaman fitur sesuai tahap implementasinya.
   - **2026-12-21** Performance menjadi tab awal yang aktif. Tab Media, Focus, Shelf, Tasks, dan Prayer tetap terlihat tetapi dinonaktifkan sampai modul tersedia, dengan tooltip dan keterangan aksesibilitas. UI Automation memverifikasi pilihan awal, status kelima tab, pesan data Performance, dan shutdown kode 0. Build 0 warning/error.
   - Langkah berikutnya: Lanjut UI-08 untuk membuka panel dengan hover tanpa merebut fokus.
-- [ ] **UI-08** Buka panel lewat hover tanpa mengambil fokus. Berikan jeda tutup agar pointer bisa berpindah ke area detail.
+- [✅] **UI-08** Buka panel lewat hover tanpa mengambil fokus. Berikan jeda tutup agar pointer bisa berpindah ke area detail.
+  - **2026-12-21** Panel membuka setelah hover 180 ms dan menutup setelah pointer keluar 350 ms. Pointer yang masuk kembali membatalkan penutupan. Timer dihentikan saat jendela ditutup. Build 0 warning/error. Uji pointer memverifikasi ekspansi tanpa perubahan foreground window, jeda, masuk kembali ke panel, kembali ke ukuran ringkas, dan shutdown kode 0.
+  - Langkah berikutnya: Lanjut UI-09 untuk fokus dan keyboard.
 - [ ] **UI-09** Aktifkan kontrol melalui klik atau keyboard. Uji perpindahan fokus dan akses tombol.
 - [ ] **UI-10** Pastikan Sematkan menjaga panel terbuka dan melepas sematan mengembalikan perilaku hover.
 - [ ] **UI-11** Tambahkan menu tray Tampilkan/Sembunyikan, Pengaturan, dan Keluar.
