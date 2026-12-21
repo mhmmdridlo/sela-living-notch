@@ -1,30 +1,62 @@
-﻿using System.Runtime.InteropServices;
-using System.Windows.Forms;
+﻿using System.Drawing;
+using System.Runtime.InteropServices;
 
 namespace Sela.App.Platform;
 
-internal sealed record MonitorChoice(string Id, string Label, Screen Screen);
+internal sealed record MonitorChoice(string Id, string Label, nint Handle, Rectangle WorkArea, bool IsPrimary);
 
 internal static class MonitorService
 {
     private const uint DeviceInterfaceName = 1;
     private const uint AttachedToDesktop = 1;
+    private const uint PrimaryMonitor = 1;
     private const uint MoveWithoutActivation = 0x0015; // NOSIZE | NOZORDER | NOACTIVATE
 
-    internal static MonitorChoice[] Enumerate() => Screen.AllScreens.Select(Describe).ToArray();
+    internal static MonitorChoice[] Enumerate()
+    {
+        var monitors = new List<MonitorChoice>();
+
+        EnumDisplayMonitors(0, 0, (monitor, _, _, _) =>
+        {
+            var info = new MonitorInfo { Size = (uint)Marshal.SizeOf<MonitorInfo>() };
+            if (GetMonitorInfo(monitor, ref info) && info.Work.Right > info.Work.Left &&
+                info.Work.Bottom > info.Work.Top)
+            {
+                monitors.Add(Describe(monitor, info));
+            }
+
+            return true;
+        }, 0);
+
+        return monitors.ToArray();
+    }
+
+    internal static MonitorChoice? SelectMonitor(IReadOnlyList<MonitorChoice> monitors, string? monitorId)
+    {
+        if (monitorId is not null)
+        {
+            var preferred = monitors.FirstOrDefault(monitor =>
+                string.Equals(monitor.Id, monitorId, StringComparison.OrdinalIgnoreCase));
+            if (preferred is not null)
+            {
+                return preferred;
+            }
+        }
+
+        // Fallback applies only to this placement. Never replace the saved preference.
+        return monitors.FirstOrDefault(monitor => monitor.IsPrimary) ?? monitors.FirstOrDefault();
+    }
 
     internal static void Position(nint window, string? monitorId, double horizontalPosition, double widthDip)
     {
-        var target = monitorId is null ? null : Enumerate().FirstOrDefault(
-            monitor => string.Equals(monitor.Id, monitorId, StringComparison.OrdinalIgnoreCase))?.Screen;
-        target ??= Screen.PrimaryScreen;
+        var target = SelectMonitor(Enumerate(), monitorId);
         if (target is null)
         {
             return;
         }
 
-        var work = ReadWorkingArea(target);
-        if (Screen.FromHandle(window).DeviceName != target.DeviceName)
+        var work = target.WorkArea;
+        if (MonitorFromWindow(window, 2) != target.Handle) // MONITOR_DEFAULTTONEAREST
         {
             // Move first so WPF gets the destination monitor's DPI.
             SetWindowPos(window, 0, work.Left, work.Top, 0, 0, MoveWithoutActivation);
@@ -38,19 +70,29 @@ internal static class MonitorService
         SetWindowPos(window, 0, left, top, 0, 0, MoveWithoutActivation);
     }
 
-    private static System.Drawing.Rectangle ReadWorkingArea(Screen screen)
+    private static MonitorChoice Describe(nint handle, MonitorInfo info)
     {
-        var bounds = screen.Bounds;
-        var center = new MonitorPoint(bounds.Left + bounds.Width / 2, bounds.Top + bounds.Height / 2);
-        var handle = MonitorFromPoint(center, 2); // MONITOR_DEFAULTTONEAREST
-        var info = new MonitorInfo { Size = (uint)Marshal.SizeOf<MonitorInfo>() };
-        return handle != 0 && GetMonitorInfo(handle, ref info)
-            ? System.Drawing.Rectangle.FromLTRB(info.Work.Left, info.Work.Top, info.Work.Right, info.Work.Bottom)
-            : screen.WorkingArea;
-    }
+        var work = Rectangle.FromLTRB(info.Work.Left, info.Work.Top, info.Work.Right, info.Work.Bottom);
+        var primary = (info.Flags & PrimaryMonitor) != 0;
+        var display = info.DeviceName.Split('\\').Last();
+        var primarySuffix = primary ? " - Utama" : "";
+        for (uint index = 0; ; index++)
+        {
+            var device = new DisplayDevice { Size = (uint)Marshal.SizeOf<DisplayDevice>() };
+            if (!EnumDisplayDevices(info.DeviceName, index, ref device, DeviceInterfaceName))
+            {
+                break;
+            }
 
-    [StructLayout(LayoutKind.Sequential)]
-    private readonly record struct MonitorPoint(int X, int Y);
+            if ((device.StateFlags & AttachedToDesktop) != 0 && !string.IsNullOrWhiteSpace(device.DeviceId))
+            {
+                var label = string.IsNullOrWhiteSpace(device.DeviceString) ? display : $"{device.DeviceString} ({display})";
+                return new MonitorChoice(device.DeviceId, label + primarySuffix, handle, work, primary);
+            }
+        }
+
+        return new MonitorChoice(info.DeviceName, display + primarySuffix, handle, work, primary);
+    }
 
     [StructLayout(LayoutKind.Sequential)]
     private struct MonitorRectangle
@@ -61,46 +103,14 @@ internal static class MonitorService
         public int Bottom;
     }
 
-    [StructLayout(LayoutKind.Sequential)]
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
     private struct MonitorInfo
     {
         public uint Size;
         public MonitorRectangle Bounds;
         public MonitorRectangle Work;
         public uint Flags;
-    }
-
-    [DllImport("user32.dll", ExactSpelling = true)]
-    private static extern nint MonitorFromPoint(MonitorPoint point, uint flags);
-
-    [DllImport("user32.dll", EntryPoint = "GetMonitorInfoW", ExactSpelling = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool GetMonitorInfo(nint monitor, ref MonitorInfo info);
-
-    private static MonitorChoice Describe(Screen screen)
-    {
-        for (uint index = 0; ; index++)
-        {
-            var device = new DisplayDevice { Size = (uint)Marshal.SizeOf<DisplayDevice>() };
-            if (!EnumDisplayDevices(screen.DeviceName, index, ref device, DeviceInterfaceName))
-            {
-                break;
-            }
-
-            if ((device.StateFlags & AttachedToDesktop) != 0 && !string.IsNullOrWhiteSpace(device.DeviceId))
-            {
-                return new MonitorChoice(device.DeviceId, Label(screen, device.DeviceString), screen);
-            }
-        }
-
-        return new MonitorChoice(screen.DeviceName, Label(screen, null), screen);
-    }
-
-    private static string Label(Screen screen, string? name)
-    {
-        var display = screen.DeviceName.Split('\\').Last();
-        var label = string.IsNullOrWhiteSpace(name) ? display : $"{name} ({display})";
-        return screen.Primary ? $"{label} - Utama" : label;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string DeviceName;
     }
 
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
@@ -113,6 +123,21 @@ internal static class MonitorService
         [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceId;
         [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceKey;
     }
+
+    [UnmanagedFunctionPointer(CallingConvention.Winapi)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private delegate bool MonitorCallback(nint monitor, nint deviceContext, nint bounds, nint data);
+
+    [DllImport("user32.dll", ExactSpelling = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool EnumDisplayMonitors(nint deviceContext, nint clip, MonitorCallback callback, nint data);
+
+    [DllImport("user32.dll", ExactSpelling = true)]
+    private static extern nint MonitorFromWindow(nint window, uint flags);
+
+    [DllImport("user32.dll", EntryPoint = "GetMonitorInfoW", ExactSpelling = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetMonitorInfo(nint monitor, ref MonitorInfo info);
 
     [DllImport("user32.dll", EntryPoint = "EnumDisplayDevicesW", CharSet = CharSet.Unicode, ExactSpelling = true)]
     [return: MarshalAs(UnmanagedType.Bool)]

@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **22** | Dikerjakan: **0** | Belum mulai: **51**
+Selesai: **23** | Dikerjakan: **0** | Belum mulai: **50**
 
 ## Dokumentasi
 
@@ -78,7 +78,9 @@ Selesai: **22** | Dikerjakan: **0** | Belum mulai: **51**
 - [✅] **UI-13** Posisikan panel terhadap area kerja monitor. Hitung ulang pada perubahan DPI, resolusi, dan area kerja.
   - **2026-12-21** Perubahan resolusi, pengaturan Windows, dan DPI WPF menjadwalkan reposisi tanpa aktivasi. Pekerjaan duplikat digabung di dispatcher dan hook dilepas saat tutup. Area kerja dibaca langsung dari Win32. Build 0 warning/error. Uji jendela terisolasi menggeser overlay, lalu memverifikasi pemulihan posisi dari pesan display serta simulasi callback pengaturan dan DPI. Shutdown kode 0. Perubahan konfigurasi fisik dan DPI campuran belum diuji.
   - Langkah berikutnya: Lanjut UI-14 untuk fallback saat monitor terpilih dilepas.
-- [ ] **UI-14** Pulihkan overlay ke monitor utama jika monitor terpilih dilepas. Uji posisi dan visibilitas setelah dipasang kembali.
+- [✅] **UI-14** Pulihkan overlay ke monitor utama jika monitor terpilih dilepas. Uji posisi dan visibilitas setelah dipasang kembali.
+  - **2026-12-21** Reposisi membaca daftar monitor aktif langsung dari EnumDisplayMonitors dan GetMonitorInfoW. Monitor yang hilang memakai monitor utama tanpa menimpa pilihan, sehingga monitor asal dipilih kembali jika muncul. Build 0 warning/error. Uji inventaris simulasi melepas dan memasang kembali monitor. Uji jendela dengan ID monitor palsu memverifikasi fallback dan posisi kiri di monitor utama, pengaturan utuh, serta overlay tersembunyi tetap tersembunyi. Cabut-pasang monitor fisik tetap masuk pengujian integrasi.
+  - Langkah berikutnya: Lanjut PERF-01 untuk model snapshot metrik.
 
 ## Performance — CPU, GPU, RAM
 
