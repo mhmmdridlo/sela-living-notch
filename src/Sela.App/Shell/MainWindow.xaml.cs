@@ -15,6 +15,7 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer hoverOpenTimer = new() { Interval = TimeSpan.FromMilliseconds(180) };
     private readonly DispatcherTimer hoverCloseTimer = new() { Interval = TimeSpan.FromMilliseconds(350) };
     private bool settingsOpen;
+    private bool openedByHover;
 
     public MainWindow()
     {
@@ -43,6 +44,25 @@ public partial class MainWindow : Window
         ScheduleHoverClose();
     }
 
+    protected override void OnDeactivated(EventArgs e)
+    {
+        base.OnDeactivated(e);
+        if (!IsMouseOver)
+        {
+            ScheduleHoverClose();
+        }
+    }
+
+    protected override void OnPreviewKeyDown(KeyEventArgs e)
+    {
+        base.OnPreviewKeyDown(e);
+        if (e.Key == Key.Escape && DetailsExpanded && PinButton.IsChecked != true)
+        {
+            CloseDetailsAndFocusSummary();
+            e.Handled = true;
+        }
+    }
+
     protected override void OnClosed(EventArgs e)
     {
         hoverOpenTimer.Stop();
@@ -57,6 +77,7 @@ public partial class MainWindow : Window
         hoverOpenTimer.Stop();
         if (IsMouseOver)
         {
+            openedByHover = true;
             SetDetailsExpanded(true);
         }
     }
@@ -64,7 +85,7 @@ public partial class MainWindow : Window
     private void OnHoverClose(object? sender, EventArgs e)
     {
         hoverCloseTimer.Stop();
-        if (!IsMouseOver && PinButton.IsChecked != true && !settingsOpen)
+        if (!IsMouseOver && !IsKeyboardFocusWithin && PinButton.IsChecked != true && !settingsOpen)
         {
             SetDetailsExpanded(false);
         }
@@ -84,10 +105,24 @@ public partial class MainWindow : Window
         hoverOpenTimer.Stop();
         hoverCloseTimer.Stop();
 
-        if (!DetailsExpanded || PinButton.IsChecked != true)
+        if (!DetailsExpanded || openedByHover)
         {
-            SetDetailsExpanded(!DetailsExpanded);
+            openedByHover = false;
+            SetDetailsExpanded(true);
+            Keyboard.Focus(SummaryButton);
         }
+        else if (PinButton.IsChecked != true)
+        {
+            CloseDetailsAndFocusSummary();
+        }
+    }
+
+    private void CloseDetailsAndFocusSummary()
+    {
+        hoverOpenTimer.Stop();
+        hoverCloseTimer.Stop();
+        SetDetailsExpanded(false);
+        Keyboard.Focus(SummaryButton);
     }
 
     private void SetDetailsExpanded(bool expand)
@@ -95,6 +130,11 @@ public partial class MainWindow : Window
         if (expand == DetailsExpanded)
         {
             return;
+        }
+
+        if (!expand)
+        {
+            openedByHover = false;
         }
 
         DetailsPanel.Visibility = expand ? Visibility.Visible : Visibility.Collapsed;

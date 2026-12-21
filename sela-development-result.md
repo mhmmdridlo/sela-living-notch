@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **17** | Dikerjakan: **0** | Belum mulai: **56**
+Selesai: **18** | Dikerjakan: **0** | Belum mulai: **55**
 
 ## Dokumentasi
 
@@ -63,7 +63,9 @@ Selesai: **17** | Dikerjakan: **0** | Belum mulai: **56**
 - [✅] **UI-08** Buka panel lewat hover tanpa mengambil fokus. Berikan jeda tutup agar pointer bisa berpindah ke area detail.
   - **2026-12-21** Panel membuka setelah hover 180 ms dan menutup setelah pointer keluar 350 ms. Pointer yang masuk kembali membatalkan penutupan. Timer dihentikan saat jendela ditutup. Build 0 warning/error. Uji pointer memverifikasi ekspansi tanpa perubahan foreground window, jeda, masuk kembali ke panel, kembali ke ukuran ringkas, dan shutdown kode 0.
   - Langkah berikutnya: Lanjut UI-09 untuk fokus dan keyboard.
-- [ ] **UI-09** Aktifkan kontrol melalui klik atau keyboard. Uji perpindahan fokus dan akses tombol.
+- [✅] **UI-09** Aktifkan kontrol melalui klik atau keyboard. Uji perpindahan fokus dan akses tombol.
+  - **2026-12-21** Klik panel yang dibuka melalui hover mempertahankan detail dan memberi fokus ke ringkasan. Panel tetap terbuka saat fokus keyboard berada di sana. Uji input pada build terpisah memverifikasi klik, Tab ke Sematkan dan Pengaturan, Escape menutup panel dan memulihkan fokus, Space membuka kembali, serta shutdown kode 0. Build terpisah lulus tanpa warning/error karena instance pengguna mengunci output Debug.
+  - Langkah berikutnya: Lanjut UI-10 untuk siklus semat dan lepas semat.
 - [ ] **UI-10** Pastikan Sematkan menjaga panel terbuka dan melepas sematan mengembalikan perilaku hover.
 - [ ] **UI-11** Tambahkan menu tray Tampilkan/Sembunyikan, Pengaturan, dan Keluar.
 - [ ] **UI-12** Tambahkan pemilihan monitor, posisi horizontal, dan GPU. Pulihkan pilihan setelah restart.
