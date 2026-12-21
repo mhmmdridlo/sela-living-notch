@@ -1,7 +1,10 @@
 ﻿using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
 using System.Windows;
 using Sela.App.Platform;
 using Sela.App.Shell;
+using Sela.App.Storage;
 
 namespace Sela.App;
 
@@ -13,6 +16,15 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+
+        try
+        {
+            LocalDataDirectory.EnsureExists();
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            Trace.TraceError("Could not initialize Sela's local data directory: {0}", exception.Message);
+        }
 
         // Compose application-owned services here as each feature is added.
         var window = new MainWindow();

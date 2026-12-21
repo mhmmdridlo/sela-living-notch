@@ -68,7 +68,7 @@ Setiap modul memiliki model, layanan, ViewModel, dan tampilan sesuai kebutuhan. 
 
 ## Skema pengaturan pengguna v1
 
-Simpan preferensi dalam settings.json. Data tugas, status pengingat tugas, dan daftar path Shelf memiliki skema serta penyimpanan terpisah. Posisi panel, konfigurasi timer, dan preferensi Prayer dapat dipulihkan tanpa menghidupkan kembali sesi runtime.
+Simpan preferensi dalam settings.json di folder Sela di bawah LocalApplicationData Windows, biasanya %LOCALAPPDATA%\Sela. Data tugas, status pengingat tugas, dan daftar path Shelf memiliki skema serta penyimpanan terpisah. Posisi panel, konfigurasi timer, dan preferensi Prayer dapat dipulihkan tanpa menghidupkan kembali sesi runtime.
 
 ```json
 {

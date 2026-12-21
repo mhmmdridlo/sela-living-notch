@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **10** | Dikerjakan: **0** | Belum mulai: **63**
+Selesai: **11** | Dikerjakan: **0** | Belum mulai: **62**
 
 ## Dokumentasi
 
@@ -42,7 +42,9 @@ Selesai: **10** | Dikerjakan: **0** | Belum mulai: **63**
 - [✅] **UI-01** Tentukan skema pengaturan berversi untuk monitor, posisi horizontal, GPU, dan preferensi tiap fitur.
   - **2026-12-21** sela-mvp.md mendefinisikan settings.json v1 dengan contoh JSON, nilai awal, validasi, fallback monitor dan GPU, serta preferensi Pomodoro dan Prayer. Contoh JSON diperiksa dengan ConvertFrom-Json. Penyimpanan dan pengujian restart belum dikerjakan.
   - Langkah berikutnya: Lanjut UI-02 untuk lokasi data lokal per pengguna.
-- [ ] **UI-02** Simpan data per pengguna di folder aplikasi lokal di luar checkout OneDrive.
+- [✅] **UI-02** Simpan data per pengguna di folder aplikasi lokal di luar checkout OneDrive.
+  - **2026-12-21** Startup Sela menyiapkan %LOCALAPPDATA%\Sela melalui LocalDataDirectory, di luar checkout OneDrive. Aplikasi mencatat kegagalan akses tanpa beralih ke folder proyek. Build bersih dan uji startup membuat folder pada startup pertama, membuka jendela Sela, lalu keluar dengan kode 0. Berkas pengaturan belum ditulis.
+  - Langkah berikutnya: Lanjut UI-03 untuk penulisan JSON atomik.
 - [ ] **UI-03** Buat penyimpanan JSON dengan file sementara dan penggantian atomik. Pastikan penyimpanan gagal tidak merusak salinan terakhir.
 - [ ] **UI-04** Tangani startup pertama, JSON rusak, dan versi skema yang tidak didukung. Verifikasi hasil restart.
 - [ ] **UI-05** Buat overlay ringkas sekitar 340 × 36 DIP dengan CPU, GPU, RAM, label terbaca, dan angka lebar tetap.
