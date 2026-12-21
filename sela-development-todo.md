@@ -80,7 +80,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 ## Media Player
 
 - [✅] **MEDIA-01** Hubungkan GlobalSystemMediaTransportControlsSessionManager dan tangani kondisi tanpa sesi.
-- [ ] **MEDIA-02** Ikuti sesi aktif dan sediakan pemilih sumber ketika lebih dari satu sesi tersedia.
+- [✅] **MEDIA-02** Ikuti sesi aktif dan sediakan pemilih sumber ketika lebih dari satu sesi tersedia.
 - [ ] **MEDIA-03** Tampilkan judul, artis, dan sampul jika tersedia. Perbarui saat sesi, metadata, atau playback berubah.
 - [ ] **MEDIA-04** Hubungkan play/pause, sebelumnya, dan berikutnya. Nonaktifkan aksi yang tidak didukung sesi.
 - [ ] **MEDIA-05** Lepaskan handler saat sumber berganti atau ditutup. Pulihkan tampilan jika sesi aktif hilang.
@@ -173,3 +173,4 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-21 | PERF-12 | Build 0 warning/error dan uji beban pada instance Sela terisolasi lulus. Median sebelum, saat, sesudah: CPU 21,39 / 86,03 / 12,01 persen dengan 12 worker sementara; RAM 11,96 / 12,33 / 11,97 GiB dengan alokasi 384 MiB; GPU GTX 1060 16,87 / 36,19 / 12,55 persen saat penyalinan tekstur Direct3D singkat. Semua beban dihentikan dan Sela keluar dengan kode 0. Pengguna kemudian membandingkan pembacaan dengan Task Manager secara manual dan mengonfirmasi hasilnya sesuai. Selisih numerik tidak dilaporkan. | Lanjut PERF-13 untuk verifikasi shutdown sampler dari system tray. |
 | 2026-12-21 | PERF-13 | Uji WPF menjalankan aksi Keluar dari menu tray saat overlay tersembunyi dan GPU sedang terbaca. Exit code 0. Worker dibatalkan dan tidak menerbitkan snapshot lagi. Handle PDH tertutup, handler PowerModeChanged dilepas, ikon disembunyikan dan menu dibuang. Build 0 warning/error. | Lanjut MEDIA-01 untuk koneksi sesi media Windows. Verifikasi perpindahan iGPU dan GPU diskret pada PERF-08 tetap terbuka. |
 | 2026-12-21 | MEDIA-01 | Sela terhubung ke GlobalSystemMediaTransportControlsSessionManager, mengamati SessionsChanged, dan menunjukkan status koneksi, sesi kosong, sesi tersedia, atau akses gagal pada tab Media. Build 0 warning/error. Uji Windows memverifikasi jumlah sesi yang terdeteksi, sesi hening sementara muncul dan dihapus, tampilan status kosong melalui simulasi, dan shutdown kode 0. | Lanjut MEDIA-02 untuk mengikuti sesi aktif dan memilih sumber. |
+| 2026-12-21 | MEDIA-02 | Sela mengikuti sesi aktif Windows dalam mode Otomatis. Jika beberapa sesi tersedia, pemilih membedakan sumber dan mempertahankan pilihan manual. Build 0 warning/error. Uji beberapa sesi Windows memverifikasi pilihan otomatis, manual, dan kembali ke Otomatis. | Lanjut MEDIA-03 untuk metadata dan sampul. |

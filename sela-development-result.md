@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **36** | Dikerjakan: **1** | Belum mulai: **36**
+Selesai: **37** | Dikerjakan: **1** | Belum mulai: **35**
 
 ## Dokumentasi
 
@@ -129,7 +129,9 @@ Selesai: **36** | Dikerjakan: **1** | Belum mulai: **36**
 - [✅] **MEDIA-01** Hubungkan GlobalSystemMediaTransportControlsSessionManager dan tangani kondisi tanpa sesi.
   - **2026-12-21** Sela terhubung ke GlobalSystemMediaTransportControlsSessionManager, mengamati SessionsChanged, dan menunjukkan status koneksi, sesi kosong, sesi tersedia, atau akses gagal pada tab Media. Build 0 warning/error. Uji Windows memverifikasi jumlah sesi yang terdeteksi, sesi hening sementara muncul dan dihapus, tampilan status kosong melalui simulasi, dan shutdown kode 0.
   - Langkah berikutnya: Lanjut MEDIA-02 untuk mengikuti sesi aktif dan memilih sumber.
-- [ ] **MEDIA-02** Ikuti sesi aktif dan sediakan pemilih sumber ketika lebih dari satu sesi tersedia.
+- [✅] **MEDIA-02** Ikuti sesi aktif dan sediakan pemilih sumber ketika lebih dari satu sesi tersedia.
+  - **2026-12-21** Sela mengikuti sesi aktif Windows dalam mode Otomatis. Jika beberapa sesi tersedia, pemilih membedakan sumber dan mempertahankan pilihan manual. Build 0 warning/error. Uji beberapa sesi Windows memverifikasi pilihan otomatis, manual, dan kembali ke Otomatis.
+  - Langkah berikutnya: Lanjut MEDIA-03 untuk metadata dan sampul.
 - [ ] **MEDIA-03** Tampilkan judul, artis, dan sampul jika tersedia. Perbarui saat sesi, metadata, atau playback berubah.
 - [ ] **MEDIA-04** Hubungkan play/pause, sebelumnya, dan berikutnya. Nonaktifkan aksi yang tidak didukung sesi.
 - [ ] **MEDIA-05** Lepaskan handler saat sumber berganti atau ditutup. Pulihkan tampilan jika sesi aktif hilang.

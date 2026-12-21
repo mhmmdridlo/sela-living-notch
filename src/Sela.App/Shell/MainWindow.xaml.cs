@@ -4,7 +4,6 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Threading;
-using Sela.App.Features.Media;
 using Sela.App.Features.Performance;
 using Sela.App.Platform;
 
@@ -63,13 +62,7 @@ public partial class MainWindow : Window
     private void UpdateOverlay()
     {
         var app = (App)Application.Current;
-        MediaStatus.Text = app.Media.Availability switch
-        {
-            MediaAvailability.NoSessions => "Belum ada sesi media. Putar media dari pemutar yang terhubung ke Windows.",
-            MediaAvailability.Available => "Pemutar media terdeteksi.",
-            MediaAvailability.Unavailable => "Sesi media Windows tidak tersedia.",
-            _ => "Menghubungkan sesi media Windows\u2026"
-        };
+        MediaDetails.Update(app.Media);
 
         UpdatePerformance();
     }
