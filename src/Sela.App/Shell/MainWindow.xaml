@@ -62,15 +62,23 @@
                     <Button Content="Pengaturan" Padding="9,3" Click="OpenSettings" />
                 </StackPanel>
 
-                <TabControl x:Name="FeatureTabs">
+                <TabControl SelectedIndex="0">
+                    <TabControl.Resources>
+                        <Style x:Key="UnavailableFeatureTab" TargetType="TabItem">
+                            <Setter Property="IsEnabled" Value="False" />
+                            <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+                            <Setter Property="ToolTip" Value="Modul belum tersedia." />
+                            <Setter Property="AutomationProperties.HelpText" Value="Modul belum tersedia." />
+                        </Style>
+                    </TabControl.Resources>
                     <TabItem Header="Performance">
                         <TextBlock Text="Data performa belum tersedia." Margin="12" TextWrapping="Wrap" />
                     </TabItem>
-                    <TabItem Header="Media" />
-                    <TabItem Header="Focus" />
-                    <TabItem Header="Shelf" />
-                    <TabItem Header="Tasks" />
-                    <TabItem Header="Prayer" />
+                    <TabItem Header="Media" Style="{StaticResource UnavailableFeatureTab}" />
+                    <TabItem Header="Focus" Style="{StaticResource UnavailableFeatureTab}" />
+                    <TabItem Header="Shelf" Style="{StaticResource UnavailableFeatureTab}" />
+                    <TabItem Header="Tasks" Style="{StaticResource UnavailableFeatureTab}" />
+                    <TabItem Header="Prayer" Style="{StaticResource UnavailableFeatureTab}" />
                 </TabControl>
             </DockPanel>
         </DockPanel>
