@@ -15,8 +15,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Features\" />
-    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Windows.Forms;System.Drawing" />
   </ItemGroup>
 
 </Project>

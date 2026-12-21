@@ -19,6 +19,10 @@ Target pengembangan adalah Windows 10 dan 11 64-bit dengan C# dan WPF.
 
 Di Windows x64 dengan .NET 10 SDK, jalankan `dotnet build Sela.sln` dari root repositori.
 
+## Mencoba Media
+
+Jalankan `dotnet run --project src/Sela.App/Sela.App.csproj`, lalu putar audio atau video di pemutar yang muncul di kontrol media Windows. Buka overlay Sela dan pilih tab **Media**. Gunakan **Otomatis** untuk mengikuti sesi aktif Windows atau pilih sumber ketika beberapa sesi tersedia. Tombol Putar/Jeda, Sebelumnya, dan Berikutnya mengikuti kemampuan pemutar. Jika pemutar pilihan ditutup, Sela kembali mengikuti Windows.
+
 ## Dokumentasi
 
 - [Rancangan MVP](sela-mvp.md) memuat arsitektur, struktur folder, dan batas lingkup.

@@ -70,6 +70,13 @@ internal static class GpuAdapterDiscovery
         return adapters;
     }
 
+    internal static GpuAdapterChoice? SelectAdapter(IReadOnlyList<GpuAdapterChoice> adapters, string? preferredId)
+    {
+        var preferred = preferredId is null ? null : adapters.FirstOrDefault(adapter =>
+            string.Equals(adapter.Id, preferredId, StringComparison.OrdinalIgnoreCase));
+        return preferred ?? adapters.FirstOrDefault();
+    }
+
     private static T Method<T>(nint instance, int slot) where T : Delegate =>
         Marshal.GetDelegateForFunctionPointer<T>(Marshal.ReadIntPtr(Marshal.ReadIntPtr(instance), slot * IntPtr.Size));
 

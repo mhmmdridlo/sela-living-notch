@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **23** | Dikerjakan: **0** | Belum mulai: **50**
+Selesai: **41** | Dikerjakan: **1** | Belum mulai: **31**
 
 ## Dokumentasi
 
@@ -84,28 +84,66 @@ Selesai: **23** | Dikerjakan: **0** | Belum mulai: **50**
 
 ## Performance — CPU, GPU, RAM
 
-- [ ] **PERF-01** Definisikan satu snapshot berisi waktu sampel, nilai, dan status per metrik.
-- [ ] **PERF-02** Implementasikan CPU via GetSystemTimes. Hitung 100 × (Δkernel + Δuser − Δidle) / (Δkernel + Δuser).
-- [ ] **PERF-03** Uji baseline awal, pembagi nol, hasil tidak valid, dan baseline ulang saat resume.
-- [ ] **PERF-04** Implementasikan RAM via GlobalMemoryStatusEx. Hitung total fisik dikurangi tersedia, persentase, dan GiB.
-- [ ] **PERF-05** Enumerasi adapter GPU melalui DXGI. Cocokkan LUID adapter pilihan dengan instance GPU Engine.
-- [ ] **PERF-06** Gabungkan kontribusi proses per engine fisik dan tampilkan penggunaan engine tersibuk.
-- [ ] **PERF-07** Perbarui instance penghitung saat proses atau sesi berubah. Tangani penghitung yang hilang atau tidak tersedia.
-- [ ] **PERF-08** Bersihkan hanya riwayat GPU saat adapter berganti. Uji sistem dengan GPU terintegrasi dan diskret.
-- [ ] **PERF-09** Jalankan satu siklus sampling per detik di latar belakang dengan pembatalan dan tanpa siklus tumpang tindih.
-- [ ] **PERF-10** Isolasi kegagalan tiap metrik. Bedakan nilai 0% dari data yang tidak tersedia.
-- [ ] **PERF-11** Simpan riwayat 60 detik di memori. Gambar grafik 0–100% dengan celah pada sampel gagal dan tampilkan — pada ringkasan.
-- [ ] **PERF-12** Uji perubahan beban CPU, RAM, dan GPU. Bandingkan tren GPU dengan Task Manager dan catat selisih yang terlihat.
-- [ ] **PERF-13** Verifikasi Keluar dari tray menghentikan sampler dan melepaskan penghitung serta event.
+- [✅] **PERF-01** Definisikan satu snapshot berisi waktu sampel, nilai, dan status per metrik.
+  - **2026-12-21** PerformanceSnapshot mendefinisikan waktu sampel dan pembacaan CPU, GPU, serta RAM dengan status independen. Nilai 0 persen sah dan berbeda dari nilai kosong. RAM menyertakan byte terpakai dan total serta persentase dari kapasitas yang sama. Build 0 warning/error. Uji model lulus untuk timestamp, nilai idle, pemanasan, kegagalan, kapasitas RAM, dan penolakan masukan tidak valid.
+  - Langkah berikutnya: Lanjut PERF-02 untuk pembacaan CPU melalui GetSystemTimes.
+- [✅] **PERF-02** Implementasikan CPU via GetSystemTimes. Hitung 100 × (Δkernel + Δuser − Δidle) / (Δkernel + Δuser).
+  - **2026-12-21** CpuReader mengambil baseline GetSystemTimes, lalu menghitung penggunaan dari delta kernel, user, dan idle. Pada sistem di atas 64 prosesor logis, metrik CPU ditandai tidak tersedia karena API hanya membaca grup pemanggil. Build 0 warning/error. Uji lulus untuk sampel sintetis dengan hasil 50 persen dan pembacaan CPU langsung di Windows setelah baseline.
+  - Langkah berikutnya: Lanjut PERF-03 untuk kasus tepi dan reset baseline setelah resume. Overlay belum terhubung ke pembaca.
+- [✅] **PERF-03** Uji baseline awal, pembagi nol, hasil tidak valid, dan baseline ulang saat resume.
+  - **2026-12-21** CpuReader membuang baseline ketika hasil invalid dan menyediakan reset untuk resume. Uji sintetis lulus untuk pembagi nol, masing-masing counter mundur, idle melebihi kernel, kegagalan baca, pemulihan, 0/100 persen, dan reset baseline saat resume disimulasikan. Build 0 warning/error.
+  - Langkah berikutnya: Lanjut PERF-04 untuk RAM. Sambungkan notifikasi resume Windows saat sampler berjalan di PERF-09 dan uji sleep/resume fisik di tahap integrasi.
+- [✅] **PERF-04** Implementasikan RAM via GlobalMemoryStatusEx. Hitung total fisik dikurangi tersedia, persentase, dan GiB.
+  - **2026-12-21** MemoryReader membaca RAM fisik melalui GlobalMemoryStatusEx. RAM terpakai adalah total dikurangi tersedia. Model mengembalikan persentase dan kapasitas GiB dari data yang sama. Kegagalan API dan kapasitas invalid tidak menghasilkan angka. Build 0 warning/error. Uji konversi, batas 0/100 persen, kegagalan, dan pembacaan Windows langsung lulus.
+  - Langkah berikutnya: Lanjut PERF-05 untuk pencocokan adapter GPU dengan instance GPU Engine.
+- [✅] **PERF-05** Enumerasi adapter GPU melalui DXGI. Cocokkan LUID adapter pilihan dengan instance GPU Engine.
+  - **2026-12-21** Adapter DXGI dipilih dari ID tersimpan, dengan fallback ke adapter hardware pertama jika perlu. Pencocokan GPU Engine memakai seluruh LUID 64 bit serta membaca PID, adapter fisik, dan indeks engine dari instance yang cocok. Build 0 warning/error. Uji sintetis memverifikasi dua adapter, fallback, urutan LUID, dan penolakan nama invalid. Uji langsung mencocokkan adapter DXGI mesin ini dengan instance GPU Engine dari Windows. Pembacaan persen GPU belum dihubungkan.
+  - Langkah berikutnya: Lanjut PERF-06 untuk agregasi engine tersibuk.
+- [✅] **PERF-06** Gabungkan kontribusi proses per engine fisik dan tampilkan penggunaan engine tersibuk.
+  - **2026-12-21** GpuUtilization menyaring LUID, menjumlahkan kontribusi per adapter fisik dan engine, membatasi total pada 100 persen, lalu mengambil engine tersibuk. Sampel invalid diabaikan dan 0 persen tetap valid. Build 0 warning/error. Uji sintetis lulus untuk agregasi, pemisahan engine/adapter, pembatasan, status kosong dan invalid. Sampel aktual GPU Engine dari Windows juga berhasil diagregasi. Koneksi penghitung runtime dan tampilan overlay belum tersedia.
+  - Langkah berikutnya: Lanjut PERF-07 untuk query GPU Engine dan perubahan instance.
+- [✅] **PERF-07** Perbarui instance penghitung saat proses atau sesi berubah. Tangani penghitung yang hilang atau tidak tersedia.
+  - **2026-12-21** GpuReader memakai query wildcard PDH untuk mengumpulkan instance terbaru, membuat baseline, menangani penghitung hilang dan adapter tanpa instance, serta melepas query saat disposal. Build 0 warning/error. Uji Windows memverifikasi pembacaan langsung, penghitung palsu tidak tersedia, LUID tanpa kecocokan, disposal, dan instance GPU proses Direct3D muncul serta hilang tanpa membuat ulang query. Pembaca belum dihubungkan ke loop aplikasi.
+  - Langkah berikutnya: Lanjut PERF-08 untuk identitas adapter dan reset riwayat GPU saat pilihan berganti.
+- [ ] 🚧 **PERF-08** Bersihkan hanya riwayat GPU saat adapter berganti. Uji sistem dengan GPU terintegrasi dan diskret.
+  - **2026-12-21** PerformanceHistory membawa LUID adapter aktual dan mengosongkan nilai GPU lama saat adapter berubah, sambil menjaga timestamp, CPU, dan RAM. Build 0 warning/error. Simulasi lulus untuk pindah dua GPU, kembali ke adapter pertama, hilangnya adapter, kegagalan pada adapter yang sama, salinan independen, dan retensi. DXGI mendeteksi satu adapter hardware, NVIDIA GeForce GTX 1060 6GB.
+  - Langkah berikutnya: Lanjut PERF-09 untuk sampler. PERF-08 tetap terbuka sampai perilaku diverifikasi pada mesin dengan GPU terintegrasi dan diskret.
+- [✅] **PERF-09** Jalankan satu siklus sampling per detik di latar belakang dengan pembatalan dan tanpa siklus tumpang tindih.
+  - **2026-12-21** App menjalankan satu sampler PeriodicTimer di latar belakang, menerbitkan snapshot CPU/GPU/RAM dan salinan riwayat, serta menghentikan worker lewat lifecycle. Notifikasi resume menjadwalkan reset baseline CPU dan GPU. Build 0 warning/error. Uji WPF lulus untuk data langsung, interval sekitar satu detik, penolakan worker kedua, simulasi resume dengan baseline baru, pemulihan, dan penghentian publikasi setelah keluar. Overlay belum membaca snapshot.
+  - Langkah berikutnya: Lanjut PERF-10 untuk isolasi kegagalan tiap metrik. Uji sleep fisik tetap pending di tahap integrasi.
+- [✅] **PERF-10** Isolasi kegagalan tiap metrik. Bedakan nilai 0% dari data yang tidak tersedia.
+  - **2026-12-21** Sampler menangani kegagalan pembacaan CPU, GPU termasuk pencarian adapter, dan RAM secara terpisah. Hasil gagal tidak memiliki nilai dan tidak menghambat metrik lain. Nilai 0 persen tetap sah. Build 0 warning/error. Uji injeksi pada jalur capture lulus untuk kegagalan ketiga pembaca, pemulihan sampel berikutnya, status kosong, dan pembatalan yang tetap diteruskan.
+  - Langkah berikutnya: Lanjut PERF-11 untuk nilai ringkas dan grafik riwayat 60 detik.
+- [✅] **PERF-11** Simpan riwayat 60 detik di memori. Gambar grafik 0–100% dengan celah pada sampel gagal dan tampilkan — pada ringkasan.
+  - **2026-12-21** Overlay menampilkan persen CPU/GPU/RAM dari snapshot terbaru dan tanda pisah saat data kosong. Panel Performance menampilkan tiga grafik 60 detik pada skala tetap 0 sampai 100 persen dan kapasitas RAM GiB. Sampel invalid dan jeda sampling memutus garis. Dispatcher memperbarui UI saat overlay terlihat. Build 0 warning/error. Uji WPF memverifikasi tiga angka langsung, detail GiB, ukuran grafik, celah, sumbu tetap, dan pembedaan 0 persen dari data kosong.
+  - Langkah berikutnya: Lanjut PERF-12 untuk uji perubahan beban dan pembandingan tren dengan Task Manager.
+- [✅] **PERF-12** Uji perubahan beban CPU, RAM, dan GPU. Bandingkan tren GPU dengan Task Manager dan catat selisih yang terlihat.
+  - **2026-12-21** Build 0 warning/error dan uji beban pada instance Sela terisolasi lulus. Median sebelum, saat, sesudah: CPU 21,39 / 86,03 / 12,01 persen dengan 12 worker sementara; RAM 11,96 / 12,33 / 11,97 GiB dengan alokasi 384 MiB; GPU GTX 1060 16,87 / 36,19 / 12,55 persen saat penyalinan tekstur Direct3D singkat. Semua beban dihentikan dan Sela keluar dengan kode 0. Pengguna kemudian membandingkan pembacaan dengan Task Manager secara manual dan mengonfirmasi hasilnya sesuai. Selisih numerik tidak dilaporkan.
+  - Langkah berikutnya: Lanjut PERF-13 untuk verifikasi shutdown sampler dari system tray.
+- [✅] **PERF-13** Verifikasi Keluar dari tray menghentikan sampler dan melepaskan penghitung serta event.
+  - **2026-12-21** Uji WPF menjalankan aksi Keluar dari menu tray saat overlay tersembunyi dan GPU sedang terbaca. Exit code 0. Worker dibatalkan dan tidak menerbitkan snapshot lagi. Handle PDH tertutup, handler PowerModeChanged dilepas, ikon disembunyikan dan menu dibuang. Build 0 warning/error.
+  - Langkah berikutnya: Lanjut MEDIA-01 untuk koneksi sesi media Windows. Verifikasi perpindahan iGPU dan GPU diskret pada PERF-08 tetap terbuka.
 
 ## Media Player
 
-- [ ] **MEDIA-01** Hubungkan GlobalSystemMediaTransportControlsSessionManager dan tangani kondisi tanpa sesi.
-- [ ] **MEDIA-02** Ikuti sesi aktif dan sediakan pemilih sumber ketika lebih dari satu sesi tersedia.
-- [ ] **MEDIA-03** Tampilkan judul, artis, dan sampul jika tersedia. Perbarui saat sesi, metadata, atau playback berubah.
-- [ ] **MEDIA-04** Hubungkan play/pause, sebelumnya, dan berikutnya. Nonaktifkan aksi yang tidak didukung sesi.
-- [ ] **MEDIA-05** Lepaskan handler saat sumber berganti atau ditutup. Pulihkan tampilan jika sesi aktif hilang.
-- [ ] **MEDIA-06** Uji kontrol lewat satu sesi yang mendukungnya, perpindahan antarsumber, sampul kosong, dan penutupan sumber.
+- [✅] **MEDIA-01** Hubungkan GlobalSystemMediaTransportControlsSessionManager dan tangani kondisi tanpa sesi.
+  - **2026-12-21** Sela terhubung ke GlobalSystemMediaTransportControlsSessionManager, mengamati SessionsChanged, dan menunjukkan status koneksi, sesi kosong, sesi tersedia, atau akses gagal pada tab Media. Build 0 warning/error. Uji Windows memverifikasi jumlah sesi yang terdeteksi, sesi hening sementara muncul dan dihapus, tampilan status kosong melalui simulasi, dan shutdown kode 0.
+  - Langkah berikutnya: Lanjut MEDIA-02 untuk mengikuti sesi aktif dan memilih sumber.
+- [✅] **MEDIA-02** Ikuti sesi aktif dan sediakan pemilih sumber ketika lebih dari satu sesi tersedia.
+  - **2026-12-21** Sela mengikuti sesi aktif Windows dalam mode Otomatis. Jika beberapa sesi tersedia, pemilih membedakan sumber dan mempertahankan pilihan manual. Build 0 warning/error. Uji beberapa sesi Windows memverifikasi pilihan otomatis, manual, dan kembali ke Otomatis.
+  - Langkah berikutnya: Lanjut MEDIA-03 untuk metadata dan sampul.
+- [✅] **MEDIA-03** Tampilkan judul, artis, dan sampul jika tersedia. Perbarui saat sesi, metadata, atau playback berubah.
+  - **2026-12-21** Tab Media menampilkan judul, artis, sampul jika tersedia, dan status playback. Metadata dan playback diperbarui lewat event sesi Windows. Build 0 warning/error. Uji playlist hening lulus untuk judul, artis, dekode sampul, perubahan playback, pergantian lagu, dan lagu tanpa sampul.
+  - Langkah berikutnya: Lanjut MEDIA-04 untuk kontrol playback.
+- [✅] **MEDIA-04** Hubungkan play/pause, sebelumnya, dan berikutnya. Nonaktifkan aksi yang tidak didukung sesi.
+  - **2026-12-21** Tombol Putar/Jeda, Sebelumnya, dan Berikutnya memakai kemampuan sesi Windows. Aksi yang tidak didukung dinonaktifkan dan sesi dicek sebelum perintah dikirim. Build 0 warning/error. Uji tombol WPF pada playlist hening berhasil menjeda, memutar kembali, maju dan kembali lagu.
+  - Langkah berikutnya: Lanjut MEDIA-05 untuk pembersihan sesi dan pemulihan saat sumber hilang.
+- [✅] **MEDIA-05** Lepaskan handler saat sumber berganti atau ditutup. Pulihkan tampilan jika sesi aktif hilang.
+  - **2026-12-21** Handler metadata dan playback dilepas saat sesi diganti atau aplikasi keluar. Pembaruan lama ditolak, opsi manual direset saat sumber hilang, dan kontrol kembali ke mode otomatis. Perintah terikat pada sesi aktif dan dibatalkan saat shutdown. Build 0 warning/error. Uji Windows lulus untuk pindah sumber, event sumber lama, kembali ke sumber uji, penutupan sumber, fallback, dan penolakan perintah lama.
+  - Langkah berikutnya: Lanjut MEDIA-06 untuk uji integrasi Media.
+- [✅] **MEDIA-06** Uji kontrol lewat satu sesi yang mendukungnya, perpindahan antarsumber, sampul kosong, dan penutupan sumber.
+  - **2026-12-21** Build 0 warning/error. Uji panel Media yang terlihat di WPF lulus pada playlist Windows hening: play/pause, next/previous, perpindahan sumber, pemutakhiran judul/artis/sampul, sampul kosong, sumber ditutup, fallback, dan perintah ke sumber lama ditolak. Simulasi memverifikasi kontrol nonaktif saat tidak didukung dan pesan tanpa sesi. Ketiga tombol muat pada panel detail. README memuat cara mencoba Media.
+  - Langkah berikutnya: Lanjut FOCUS-01 untuk pengaturan fase Pomodoro.
 
 ## Pomodoro
 
