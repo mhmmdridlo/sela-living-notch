@@ -4,6 +4,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Threading;
+using Sela.App.Features.Media;
 using Sela.App.Features.Performance;
 using Sela.App.Platform;
 
@@ -20,7 +21,7 @@ public partial class MainWindow : Window
 
     private readonly DispatcherTimer hoverOpenTimer = new() { Interval = TimeSpan.FromMilliseconds(180) };
     private readonly DispatcherTimer hoverCloseTimer = new() { Interval = TimeSpan.FromMilliseconds(350) };
-    private readonly DispatcherTimer performanceRefresh = new(DispatcherPriority.Background)
+    private readonly DispatcherTimer overlayRefresh = new(DispatcherPriority.Background)
     {
         Interval = TimeSpan.FromMilliseconds(250)
     };
@@ -37,7 +38,7 @@ public partial class MainWindow : Window
         Loaded += (_, _) => PositionAtTop();
         DpiChanged += OnWindowDpiChanged;
         IsVisibleChanged += OnVisibilityChanged;
-        performanceRefresh.Tick += OnPerformanceTick;
+        overlayRefresh.Tick += OnOverlayTick;
         hoverOpenTimer.Tick += OnHoverOpen;
         hoverCloseTimer.Tick += OnHoverClose;
     }
@@ -48,16 +49,30 @@ public partial class MainWindow : Window
     {
         if (IsVisible)
         {
-            UpdatePerformance();
-            performanceRefresh.Start();
+            UpdateOverlay();
+            overlayRefresh.Start();
         }
         else
         {
-            performanceRefresh.Stop();
+            overlayRefresh.Stop();
         }
     }
 
-    private void OnPerformanceTick(object? sender, EventArgs e) => UpdatePerformance();
+    private void OnOverlayTick(object? sender, EventArgs e) => UpdateOverlay();
+
+    private void UpdateOverlay()
+    {
+        var app = (App)Application.Current;
+        MediaStatus.Text = app.Media.Availability switch
+        {
+            MediaAvailability.NoSessions => "Belum ada sesi media. Putar media dari pemutar yang terhubung ke Windows.",
+            MediaAvailability.Available => "Pemutar media terdeteksi.",
+            MediaAvailability.Unavailable => "Sesi media Windows tidak tersedia.",
+            _ => "Menghubungkan sesi media Windows\u2026"
+        };
+
+        UpdatePerformance();
+    }
 
     private void UpdatePerformance()
     {
@@ -162,8 +177,8 @@ public partial class MainWindow : Window
         hoverCloseTimer.Tick -= OnHoverClose;
         DpiChanged -= OnWindowDpiChanged;
         IsVisibleChanged -= OnVisibilityChanged;
-        performanceRefresh.Stop();
-        performanceRefresh.Tick -= OnPerformanceTick;
+        overlayRefresh.Stop();
+        overlayRefresh.Tick -= OnOverlayTick;
         windowSource?.RemoveHook(OnDisplayConfigurationMessage);
         pendingPosition?.Abort();
         base.OnClosed(e);

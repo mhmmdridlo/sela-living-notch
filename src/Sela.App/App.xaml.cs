@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
 using System.Windows;
+using Sela.App.Features.Media;
 using Sela.App.Features.Performance;
 using Sela.App.Platform;
 using Sela.App.Shell;
@@ -17,6 +18,7 @@ public partial class App : Application
 
     internal SelaSettings Settings { get; private set; } = SelaSettings.Defaults;
     internal PerformanceSampler? Performance { get; private set; }
+    internal MediaSessionService Media { get; } = new();
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -39,6 +41,7 @@ public partial class App : Application
         var performance = OwnService(new PerformanceSampler(Settings.Performance.GpuAdapterId));
         Performance = performance;
         StartBackgroundWork(performance.RunAsync);
+        StartBackgroundWork(Media.RunAsync);
 
         var window = new MainWindow();
         MainWindow = window;

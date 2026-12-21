@@ -75,7 +75,10 @@
                     <TabItem Header="Performance">
                         <performance:PerformancePanel x:Name="PerformanceDetails" />
                     </TabItem>
-                    <TabItem Header="Media" Style="{StaticResource UnavailableFeatureTab}" />
+                    <TabItem Header="Media">
+                        <TextBlock x:Name="MediaStatus" Text="Menghubungkan sesi media Windows&#x2026;"
+                                   Margin="12" TextWrapping="Wrap" />
+                    </TabItem>
                     <TabItem Header="Focus" Style="{StaticResource UnavailableFeatureTab}" />
                     <TabItem Header="Shelf" Style="{StaticResource UnavailableFeatureTab}" />
                     <TabItem Header="Tasks" Style="{StaticResource UnavailableFeatureTab}" />
