@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **7** | Dikerjakan: **0** | Belum mulai: **66**
+Selesai: **8** | Dikerjakan: **0** | Belum mulai: **65**
 
 ## Dokumentasi
 
@@ -30,7 +30,9 @@ Selesai: **7** | Dikerjakan: **0** | Belum mulai: **66**
 - [✅] **BASE-05** Verifikasi build awal dan startup sebagai pengguna biasa. Catat SDK, OS, perintah, serta hasilnya.
   - **2026-12-21** Windows 26H2 x64 build 26300.10251 dan .NET SDK 10.0.405. dotnet build Sela.sln --nologo berhasil dengan 0 peringatan dan 0 error. Di bawah token non-elevated, Sela.App.exe menampilkan jendela berjudul Sela. CloseMainWindow menutup aplikasi dengan exit code 0. Windows 10 belum diuji pada tahap ini.
   - Langkah berikutnya: Lanjut BASE-06 untuk lifecycle layanan dan shutdown.
-- [ ] **BASE-06** Tetapkan lifecycle App untuk membuat layanan, menghentikan pekerjaan latar belakang, dan melepas event saat keluar.
+- [✅] **BASE-06** Tetapkan lifecycle App untuk membuat layanan, menghentikan pekerjaan latar belakang, dan melepas event saat keluar.
+  - **2026-12-21** App membuka Shell secara eksplisit dan menyediakan registrasi layanan disposable serta pekerja dengan token pembatalan. Saat Shell ditutup, App membatalkan pekerjaan, menunggu task selesai, melepas layanan berurutan terbalik dan mencopot handler Closing. Build berhasil tanpa warning/error; jendela Sela dibuka dan ditutup dengan exit code 0. Belum ada layanan fitur yang terdaftar sehingga smoke test hanya memverifikasi lifecycle Shell.
+  - Langkah berikutnya: Lanjut BASE-07 untuk pemisahan layanan fitur dan pembaruan UI melalui dispatcher.
 - [ ] **BASE-07** Pisahkan layanan fitur dari Shell dan kirim pembaruan visual melalui dispatcher WPF.
 
 ## Pengaturan, overlay, dan tray
