@@ -1,9 +1,8 @@
 ﻿# Sela — Rancangan MVP
 
-Folder proyek saat ini masih bernama nusa-rework. Nama folder yang dituju adalah sela.
 
 Status: rancangan untuk pengembangan berikutnya. Belum ada implementasi.
-Direktori pengembangan: `C:\Users\dodow\OneDrive\Laboratory\nusa-rework`.
+Direktori pengembangan: `C:\Users\dodow\OneDrive\Laboratory\sela-living notch`.
 
 ## Tujuan dan batas lingkup
 
