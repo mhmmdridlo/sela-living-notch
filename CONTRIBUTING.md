@@ -14,3 +14,19 @@
 4. Gunakan pesan commit yang menjelaskan perubahan, misalnya `docs: clarify GPU acceptance criteria`. Push branch melalui Sourcetree ketika perubahan siap dibagikan.
 
 Jika memakai AI, berikan dokumen rancangan dan checklist sebagai konteks. Status implementasi harus didukung isi repositori dan hasil verifikasi. Catat bagian yang belum dapat diverifikasi.
+
+## Sinkronisasi laporan hasil
+
+Checklist dan log progres adalah sumber laporan. Tambahkan baris log bertanggal untuk ID yang selesai. Jika ID punya beberapa baris, laporan memakai baris terakhir. Segarkan laporan sesudah mengubah checklist.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Sync-DevelopmentResult.ps1
+```
+
+Aktifkan hook sekali pada setiap clone melalui Terminal Sourcetree.
+
+```powershell
+git config --local core.hooksPath .githooks
+```
+
+Hook membuat ulang dan men-stage laporan saat checklist, laporan, atau generator disertakan dalam commit. Stage perubahan terkait sepenuhnya agar laporan mencerminkan isi commit. Gunakan argumen `-Check` setelah perintah generator untuk memeriksa sinkronisasi tanpa menulis file.

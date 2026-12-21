@@ -1,0 +1,114 @@
+# Sela - Hasil Pengembangan MVP
+
+> Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
+
+Selesai: **3** | Dikerjakan: **0** | Belum mulai: **70**
+
+## Dokumentasi
+
+- [✅] **DOC-01** Rancangan MVP dan checklist tersedia. Bukti ada di `sela-mvp.md` dan dokumen ini.
+  - **2026-12-21** Checklist disusun dari rancangan MVP. Direktori hanya berisi rancangan saat diperiksa.
+  - Langkah berikutnya: Lanjut ke inventarisasi BASE-01.
+- [✅] **DOC-02** README dan panduan kontribusi tersedia. Bukti ada di README.md dan CONTRIBUTING.md.
+  - **2026-12-21** README menjelaskan status dan lingkup proyek. CONTRIBUTING menjelaskan alur kontribusi, Git, dan pembaruan checklist.
+  - Langkah berikutnya: Gunakan panduan selama pengembangan.
+
+## Fondasi WPF
+
+- [✅] **BASE-01** Inventarisasi isi repo, baca AGENTS.md jika tersedia, dan catat SDK .NET yang benar-benar terpasang.
+  - **2026-12-21** git ls-files menemukan empat dokumen Markdown. Branch developer-1 bersih saat pemeriksaan. AGENTS.md tidak ditemukan di repo atau direktori induknya. dotnet --info dan dotnet --list-sdks tidak menemukan SDK. Host dan runtime yang terdeteksi adalah .NET Core 3.1.32.
+  - Langkah berikutnya: BASE-02 menentukan target framework dan memverifikasi kompatibilitas Windows. SDK yang cocok diperlukan sebelum membuat dan build proyek.
+- [ ] **BASE-02** Pilih target framework dan versi minimum Windows setelah memeriksa kompatibilitas WPF, DXGI, penghitung GPU, dan API sesi media.
+- [ ] **BASE-03** Buat Sela.sln dan src/Sela.App/Sela.App.csproj untuk Windows x64.
+- [ ] **BASE-04** Siapkan App.xaml, App.xaml.cs, app.manifest, dan folder Shell, Features, Platform, Storage, serta Resources sesuai rancangan.
+- [ ] **BASE-05** Verifikasi build awal dan startup sebagai pengguna biasa. Catat SDK, OS, perintah, serta hasilnya.
+- [ ] **BASE-06** Tetapkan lifecycle App untuk membuat layanan, menghentikan pekerjaan latar belakang, dan melepas event saat keluar.
+- [ ] **BASE-07** Pisahkan layanan fitur dari Shell dan kirim pembaruan visual melalui dispatcher WPF.
+
+## Pengaturan, overlay, dan tray
+
+- [ ] **UI-01** Tentukan skema pengaturan berversi untuk monitor, posisi horizontal, GPU, dan preferensi tiap fitur.
+- [ ] **UI-02** Simpan data per pengguna di folder aplikasi lokal di luar checkout OneDrive.
+- [ ] **UI-03** Buat penyimpanan JSON dengan file sementara dan penggantian atomik. Pastikan penyimpanan gagal tidak merusak salinan terakhir.
+- [ ] **UI-04** Tangani startup pertama, JSON rusak, dan versi skema yang tidak didukung. Verifikasi hasil restart.
+- [ ] **UI-05** Buat overlay ringkas sekitar 340 × 36 DIP dengan CPU, GPU, RAM, label terbaca, dan angka lebar tetap.
+- [ ] **UI-06** Buat panel detail sekitar 440 × 250 DIP dengan tab Performance, Media, Focus, Shelf, Tasks, Prayer, serta tombol Sematkan dan Pengaturan.
+- [ ] **UI-07** Jadikan Performance halaman awal. Tampilkan halaman fitur sesuai tahap implementasinya.
+- [ ] **UI-08** Buka panel lewat hover tanpa mengambil fokus. Berikan jeda tutup agar pointer bisa berpindah ke area detail.
+- [ ] **UI-09** Aktifkan kontrol melalui klik atau keyboard. Uji perpindahan fokus dan akses tombol.
+- [ ] **UI-10** Pastikan Sematkan menjaga panel terbuka dan melepas sematan mengembalikan perilaku hover.
+- [ ] **UI-11** Tambahkan menu tray Tampilkan/Sembunyikan, Pengaturan, dan Keluar.
+- [ ] **UI-12** Tambahkan pemilihan monitor, posisi horizontal, dan GPU. Pulihkan pilihan setelah restart.
+- [ ] **UI-13** Posisikan panel terhadap area kerja monitor. Hitung ulang pada perubahan DPI, resolusi, dan area kerja.
+- [ ] **UI-14** Pulihkan overlay ke monitor utama jika monitor terpilih dilepas. Uji posisi dan visibilitas setelah dipasang kembali.
+
+## Performance — CPU, GPU, RAM
+
+- [ ] **PERF-01** Definisikan satu snapshot berisi waktu sampel, nilai, dan status per metrik.
+- [ ] **PERF-02** Implementasikan CPU via GetSystemTimes. Hitung 100 × (Δkernel + Δuser − Δidle) / (Δkernel + Δuser).
+- [ ] **PERF-03** Uji baseline awal, pembagi nol, hasil tidak valid, dan baseline ulang saat resume.
+- [ ] **PERF-04** Implementasikan RAM via GlobalMemoryStatusEx. Hitung total fisik dikurangi tersedia, persentase, dan GiB.
+- [ ] **PERF-05** Enumerasi adapter GPU melalui DXGI. Cocokkan LUID adapter pilihan dengan instance GPU Engine.
+- [ ] **PERF-06** Gabungkan kontribusi proses per engine fisik dan tampilkan penggunaan engine tersibuk.
+- [ ] **PERF-07** Perbarui instance penghitung saat proses atau sesi berubah. Tangani penghitung yang hilang atau tidak tersedia.
+- [ ] **PERF-08** Bersihkan hanya riwayat GPU saat adapter berganti. Uji sistem dengan GPU terintegrasi dan diskret.
+- [ ] **PERF-09** Jalankan satu siklus sampling per detik di latar belakang dengan pembatalan dan tanpa siklus tumpang tindih.
+- [ ] **PERF-10** Isolasi kegagalan tiap metrik. Bedakan nilai 0% dari data yang tidak tersedia.
+- [ ] **PERF-11** Simpan riwayat 60 detik di memori. Gambar grafik 0–100% dengan celah pada sampel gagal dan tampilkan — pada ringkasan.
+- [ ] **PERF-12** Uji perubahan beban CPU, RAM, dan GPU. Bandingkan tren GPU dengan Task Manager dan catat selisih yang terlihat.
+- [ ] **PERF-13** Verifikasi Keluar dari tray menghentikan sampler dan melepaskan penghitung serta event.
+
+## Media Player
+
+- [ ] **MEDIA-01** Hubungkan GlobalSystemMediaTransportControlsSessionManager dan tangani kondisi tanpa sesi.
+- [ ] **MEDIA-02** Ikuti sesi aktif dan sediakan pemilih sumber ketika lebih dari satu sesi tersedia.
+- [ ] **MEDIA-03** Tampilkan judul, artis, dan sampul jika tersedia. Perbarui saat sesi, metadata, atau playback berubah.
+- [ ] **MEDIA-04** Hubungkan play/pause, sebelumnya, dan berikutnya. Nonaktifkan aksi yang tidak didukung sesi.
+- [ ] **MEDIA-05** Lepaskan handler saat sumber berganti atau ditutup. Pulihkan tampilan jika sesi aktif hilang.
+- [ ] **MEDIA-06** Uji kontrol lewat satu sesi yang mendukungnya, perpindahan antarsumber, sampul kosong, dan penutupan sumber.
+
+## Pomodoro
+
+- [ ] **FOCUS-01** Buat fase fokus dan istirahat dengan durasi valid yang dapat diubah dan dipulihkan setelah restart.
+- [ ] **FOCUS-02** Implementasikan mulai, jeda, lanjut, dan reset. Pertahankan sisa durasi saat jeda.
+- [ ] **FOCUS-03** Hitung sisa waktu dari tenggat. Tampilkan fase selesai sekali dan tunggu tindakan pengguna untuk memulai fase berikutnya.
+- [ ] **FOCUS-04** Uji keterlambatan UI dan resume setelah tenggat. Pastikan pengingat akhir fase tidak ganda.
+- [ ] **FOCUS-05** Verifikasi keluar dari aplikasi menghentikan timer aktif dan durasi pilihan tetap tersimpan.
+
+## To-do List
+
+- [ ] **TODO-01** Buat model tugas lokal dengan identitas stabil, judul, status selesai, serta tanggal dan jam opsional.
+- [ ] **TODO-02** Implementasikan tambah, ubah, centang selesai, dan hapus. Verifikasi perubahan bertahan setelah restart.
+- [ ] **TODO-03** Tampilkan Hari Ini. Urutkan tugas terjadwal berdasarkan jam dan pertahankan visibilitas tugas tanpa jam pada tanggalnya.
+- [ ] **TODO-04** Jadwalkan pengingat satu kali untuk tugas aktif dengan tanggal dan jam. Batalkan atau sesuaikan saat tugas selesai, dihapus, atau dijadwalkan ulang.
+- [ ] **TODO-05** Simpan status pengingat. Uji restart dan sleep/resume tanpa pengingat ganda.
+- [ ] **TODO-06** Uji tugas tanpa jam, perubahan hari, dan beberapa tugas yang jatuh tempo berdekatan.
+
+## Shelf
+
+- [ ] **SHELF-01** Terima satu atau beberapa file dari Explorer melalui drag-and-drop dan tampilkan daftar referensi path.
+- [ ] **SHELF-02** Simpan referensi secara lokal dan pulihkan daftar setelah restart.
+- [ ] **SHELF-03** Tampilkan status saat path hilang atau dipindahkan. Pastikan item lain tetap bisa dipakai.
+- [ ] **SHELF-04** Implementasikan drag-out ke Explorer dengan menawarkan efek salin.
+- [ ] **SHELF-05** Implementasikan hapus entri dan verifikasi file asal tetap ada.
+- [ ] **SHELF-06** Uji drop beberapa file, drag-out, path hilang, serta pembatalan drag.
+
+## Prayer
+
+- [ ] **PRAYER-01** Pilih pustaka perhitungan lokal dan catat sumber metode serta data kota yang benar-benar digunakan.
+- [ ] **PRAYER-02** Siapkan daftar awal kota Indonesia. Simpan pilihan kota, koordinat, zona waktu kota, dan metode perhitungan.
+- [ ] **PRAYER-03** Tampilkan Subuh, Zuhur, Asar, Magrib, dan Isya, serta salat berikutnya dan hitung mundur.
+- [ ] **PRAYER-04** Hitung ulang saat tanggal di kota pilihan berubah atau ketika kota maupun metode diganti.
+- [ ] **PRAYER-05** Tambahkan pengaturan pengingat dan cegah pengingat yang sama muncul dua kali setelah sleep/resume.
+- [ ] **PRAYER-06** Uji pergantian Isya ke Subuh berikutnya dan zona waktu kota yang berbeda dari zona waktu PC.
+- [ ] **PRAYER-07** Bandingkan hasil dengan jadwal rujukan untuk kota, tanggal, zona waktu, dan metode yang sama. Catat sumber dan hasil sebelum rilis.
+
+## Integrasi dan penerimaan MVP
+
+- [ ] **QA-01** Verifikasi keenam halaman dapat dibuka dari overlay dan Performance tetap menjadi halaman awal.
+- [ ] **QA-02** Uji Pomodoro, tugas, dan salat yang jatuh tempo berdekatan. Pastikan pengingat aktif di tray dan statusnya tidak saling menimpa.
+- [ ] **QA-03** Uji kegagalan satu integrasi Windows saat fitur lain sedang digunakan.
+- [ ] **QA-04** Verifikasi data persisten pulih setelah restart dan riwayat performa mulai ulang sesuai rancangan.
+- [ ] **QA-05** Jalankan build dan uji manual pada Windows 10 dan 11 x64 sejauh lingkungan tersedia. Catat lingkungan yang belum tersedia.
+- [ ] **QA-06** Periksa DPI campuran, perubahan area kerja, monitor dicabut, sleep/resume, dan shutdown dari tray.
+- [ ] **QA-07** Tinjau perubahan terhadap rancangan. Catat bukti tiap item selesai dan pekerjaan yang masih terbuka sebelum menandai MVP selesai.

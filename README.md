@@ -22,3 +22,4 @@ Target pengembangan adalah Windows 10 dan 11 64-bit dengan C# dan WPF. Overlay, 
 - [Rancangan MVP](sela-mvp.md) memuat arsitektur, struktur folder, dan batas lingkup.
 - [Checklist pengembangan](sela-development-todo.md) memuat urutan pengerjaan, status, dan bukti verifikasi.
 - [Panduan kontribusi](CONTRIBUTING.md) memuat alur kerja Git dan aturan pembaruan dokumen.
+- [Hasil pengembangan](sela-development-result.md) merangkum status dan bukti dari checklist.

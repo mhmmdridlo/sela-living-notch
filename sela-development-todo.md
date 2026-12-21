@@ -11,6 +11,8 @@
 6. Saat melanjutkan sesi, baca log dan periksa kembali pekerjaan 🚧 sebelum memilih tugas baru. Jika hasil lama gagal diverifikasi atau terjadi regresi, buka kembali item dan catat alasannya.
 7. Catat keputusan teknis dan asumsi yang belum terverifikasi di log. Dapatkan arahan pengguna untuk perubahan lingkup, lalu selaraskan rancangan dan checklist. Jangan menganggap fitur referensi Nusa otomatis masuk MVP.
 
+8. Setelah memperbarui status atau log, jalankan scripts/Sync-DevelopmentResult.ps1 dan sertakan laporan. Hook pre-commit menyinkronkan laporan untuk perubahan checklist yang di-stage.
+
 ## Status
 
 | Format Markdown | Makna |
@@ -34,7 +36,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 
 ## Fondasi WPF
 
-- [ ] **BASE-01** Inventarisasi isi repo, baca AGENTS.md jika tersedia, dan catat SDK .NET yang benar-benar terpasang.
+- [✅] **BASE-01** Inventarisasi isi repo, baca AGENTS.md jika tersedia, dan catat SDK .NET yang benar-benar terpasang.
 - [ ] **BASE-02** Pilih target framework dan versi minimum Windows setelah memeriksa kompatibilitas WPF, DXGI, penghitung GPU, dan API sesi media.
 - [ ] **BASE-03** Buat Sela.sln dan src/Sela.App/Sela.App.csproj untuk Windows x64.
 - [ ] **BASE-04** Siapkan App.xaml, App.xaml.cs, app.manifest, dan folder Shell, Features, Platform, Storage, serta Resources sesuai rancangan.
@@ -134,4 +136,6 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 
 | Tanggal | ID | Bukti, hasil, atau penghambat | Langkah berikutnya |
 | --- | --- | --- | --- |
-| 2026-12-21 | DOC-01 | Checklist disusun dari rancangan MVP. Direktori hanya berisi rancangan saat diperiksa. | Mulai BASE-01 saat pengembangan disetujui. |
+| 2026-12-21 | DOC-01 | Checklist disusun dari rancangan MVP. Direktori hanya berisi rancangan saat diperiksa. | Lanjut ke inventarisasi BASE-01. |
+| 2026-12-21 | BASE-01 | git ls-files menemukan empat dokumen Markdown. Branch developer-1 bersih saat pemeriksaan. AGENTS.md tidak ditemukan di repo atau direktori induknya. dotnet --info dan dotnet --list-sdks tidak menemukan SDK. Host dan runtime yang terdeteksi adalah .NET Core 3.1.32. | BASE-02 menentukan target framework dan memverifikasi kompatibilitas Windows. SDK yang cocok diperlukan sebelum membuat dan build proyek. |
+| 2026-12-21 | DOC-02 | README menjelaskan status dan lingkup proyek. CONTRIBUTING menjelaskan alur kontribusi, Git, dan pembaruan checklist. | Gunakan panduan selama pengembangan. |
