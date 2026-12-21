@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **6** | Dikerjakan: **0** | Belum mulai: **67**
+Selesai: **7** | Dikerjakan: **0** | Belum mulai: **66**
 
 ## Dokumentasi
 
@@ -27,7 +27,9 @@ Selesai: **6** | Dikerjakan: **0** | Belum mulai: **67**
 - [✅] **BASE-04** Siapkan App.xaml, App.xaml.cs, app.manifest, dan folder Shell, Features, Platform, Storage, serta Resources sesuai rancangan.
   - **2026-12-21** App.xaml memuat resource tema dan jendela Shell. App.xaml.cs tetap menjadi entry point WPF. Manifest x64 ditautkan ke proyek dengan asInvoker dan PerMonitorV2. Folder Shell, Features, Platform, Storage, dan Resources disiapkan. dotnet build Sela.sln --nologo berhasil dengan 0 peringatan dan 0 error.
   - Langkah berikutnya: BASE-05 menguji startup sebagai pengguna biasa.
-- [ ] **BASE-05** Verifikasi build awal dan startup sebagai pengguna biasa. Catat SDK, OS, perintah, serta hasilnya.
+- [✅] **BASE-05** Verifikasi build awal dan startup sebagai pengguna biasa. Catat SDK, OS, perintah, serta hasilnya.
+  - **2026-12-21** Windows 26H2 x64 build 26300.10251 dan .NET SDK 10.0.405. dotnet build Sela.sln --nologo berhasil dengan 0 peringatan dan 0 error. Di bawah token non-elevated, Sela.App.exe menampilkan jendela berjudul Sela. CloseMainWindow menutup aplikasi dengan exit code 0. Windows 10 belum diuji pada tahap ini.
+  - Langkah berikutnya: Lanjut BASE-06 untuk lifecycle layanan dan shutdown.
 - [ ] **BASE-06** Tetapkan lifecycle App untuk membuat layanan, menghentikan pekerjaan latar belakang, dan melepas event saat keluar.
 - [ ] **BASE-07** Pisahkan layanan fitur dari Shell dan kirim pembaruan visual melalui dispatcher WPF.
 
