@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **33** | Dikerjakan: **1** | Belum mulai: **39**
+Selesai: **34** | Dikerjakan: **1** | Belum mulai: **38**
 
 ## Dokumentasi
 
@@ -117,7 +117,9 @@ Selesai: **33** | Dikerjakan: **1** | Belum mulai: **39**
 - [✅] **PERF-11** Simpan riwayat 60 detik di memori. Gambar grafik 0–100% dengan celah pada sampel gagal dan tampilkan — pada ringkasan.
   - **2026-12-21** Overlay menampilkan persen CPU/GPU/RAM dari snapshot terbaru dan tanda pisah saat data kosong. Panel Performance menampilkan tiga grafik 60 detik pada skala tetap 0 sampai 100 persen dan kapasitas RAM GiB. Sampel invalid dan jeda sampling memutus garis. Dispatcher memperbarui UI saat overlay terlihat. Build 0 warning/error. Uji WPF memverifikasi tiga angka langsung, detail GiB, ukuran grafik, celah, sumbu tetap, dan pembedaan 0 persen dari data kosong.
   - Langkah berikutnya: Lanjut PERF-12 untuk uji perubahan beban dan pembandingan tren dengan Task Manager.
-- [ ] **PERF-12** Uji perubahan beban CPU, RAM, dan GPU. Bandingkan tren GPU dengan Task Manager dan catat selisih yang terlihat.
+- [✅] **PERF-12** Uji perubahan beban CPU, RAM, dan GPU. Bandingkan tren GPU dengan Task Manager dan catat selisih yang terlihat.
+  - **2026-12-21** Build 0 warning/error dan uji beban pada instance Sela terisolasi lulus. Median sebelum, saat, sesudah: CPU 21,39 / 86,03 / 12,01 persen dengan 12 worker sementara; RAM 11,96 / 12,33 / 11,97 GiB dengan alokasi 384 MiB; GPU GTX 1060 16,87 / 36,19 / 12,55 persen saat penyalinan tekstur Direct3D singkat. Semua beban dihentikan dan Sela keluar dengan kode 0. Pengguna kemudian membandingkan pembacaan dengan Task Manager secara manual dan mengonfirmasi hasilnya sesuai. Selisih numerik tidak dilaporkan.
+  - Langkah berikutnya: Lanjut PERF-13 untuk verifikasi shutdown sampler dari system tray.
 - [ ] **PERF-13** Verifikasi Keluar dari tray menghentikan sampler dan melepaskan penghitung serta event.
 
 ## Media Player
