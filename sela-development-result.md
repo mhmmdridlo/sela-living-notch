@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **25** | Dikerjakan: **0** | Belum mulai: **48**
+Selesai: **26** | Dikerjakan: **0** | Belum mulai: **47**
 
 ## Dokumentasi
 
@@ -90,7 +90,9 @@ Selesai: **25** | Dikerjakan: **0** | Belum mulai: **48**
 - [✅] **PERF-02** Implementasikan CPU via GetSystemTimes. Hitung 100 × (Δkernel + Δuser − Δidle) / (Δkernel + Δuser).
   - **2026-12-21** CpuReader mengambil baseline GetSystemTimes, lalu menghitung penggunaan dari delta kernel, user, dan idle. Pada sistem di atas 64 prosesor logis, metrik CPU ditandai tidak tersedia karena API hanya membaca grup pemanggil. Build 0 warning/error. Uji lulus untuk sampel sintetis dengan hasil 50 persen dan pembacaan CPU langsung di Windows setelah baseline.
   - Langkah berikutnya: Lanjut PERF-03 untuk kasus tepi dan reset baseline setelah resume. Overlay belum terhubung ke pembaca.
-- [ ] **PERF-03** Uji baseline awal, pembagi nol, hasil tidak valid, dan baseline ulang saat resume.
+- [✅] **PERF-03** Uji baseline awal, pembagi nol, hasil tidak valid, dan baseline ulang saat resume.
+  - **2026-12-21** CpuReader membuang baseline ketika hasil invalid dan menyediakan reset untuk resume. Uji sintetis lulus untuk pembagi nol, masing-masing counter mundur, idle melebihi kernel, kegagalan baca, pemulihan, 0/100 persen, dan reset baseline saat resume disimulasikan. Build 0 warning/error.
+  - Langkah berikutnya: Lanjut PERF-04 untuk RAM. Sambungkan notifikasi resume Windows saat sampler berjalan di PERF-09 dan uji sleep/resume fisik di tahap integrasi.
 - [ ] **PERF-04** Implementasikan RAM via GlobalMemoryStatusEx. Hitung total fisik dikurangi tersedia, persentase, dan GiB.
 - [ ] **PERF-05** Enumerasi adapter GPU melalui DXGI. Cocokkan LUID adapter pilihan dengan instance GPU Engine.
 - [ ] **PERF-06** Gabungkan kontribusi proses per engine fisik dan tampilkan penggunaan engine tersibuk.

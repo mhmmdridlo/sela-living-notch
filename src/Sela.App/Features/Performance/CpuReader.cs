@@ -44,6 +44,7 @@ internal sealed class CpuReader
 
         if (current.Kernel < previous.Kernel || current.User < previous.User || current.Idle < previous.Idle)
         {
+            ResetBaseline();
             return MetricReading.WithoutValue(MetricStatus.Failed);
         }
 
@@ -53,11 +54,15 @@ internal sealed class CpuReader
         var total = (UInt128)kernel + user;
         if (total == 0 || idle > kernel)
         {
+            ResetBaseline();
             return MetricReading.WithoutValue(MetricStatus.Failed);
         }
 
         return MetricReading.FromPercent((double)(total - idle) / (double)total * 100);
     }
+
+    // Call on the sampler thread before the first read after resume.
+    internal void ResetBaseline() => baseline = null;
 
     private static CpuTimes? ReadSystemTimes() =>
         GetSystemTimes(out var idle, out var kernel, out var user)
