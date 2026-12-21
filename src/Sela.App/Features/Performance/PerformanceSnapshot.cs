@@ -54,6 +54,8 @@ internal readonly record struct MemoryReading
     internal MetricReading Utilization { get; }
     internal ulong? UsedBytes { get; }
     internal ulong? TotalBytes { get; }
+    internal double? UsedGiB => UsedBytes / (double)(1UL << 30);
+    internal double? TotalGiB => TotalBytes / (double)(1UL << 30);
 
     internal static MemoryReading FromCapacity(ulong totalBytes, ulong availableBytes)
     {

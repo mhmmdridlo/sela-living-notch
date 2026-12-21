@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **26** | Dikerjakan: **0** | Belum mulai: **47**
+Selesai: **27** | Dikerjakan: **0** | Belum mulai: **46**
 
 ## Dokumentasi
 
@@ -93,7 +93,9 @@ Selesai: **26** | Dikerjakan: **0** | Belum mulai: **47**
 - [✅] **PERF-03** Uji baseline awal, pembagi nol, hasil tidak valid, dan baseline ulang saat resume.
   - **2026-12-21** CpuReader membuang baseline ketika hasil invalid dan menyediakan reset untuk resume. Uji sintetis lulus untuk pembagi nol, masing-masing counter mundur, idle melebihi kernel, kegagalan baca, pemulihan, 0/100 persen, dan reset baseline saat resume disimulasikan. Build 0 warning/error.
   - Langkah berikutnya: Lanjut PERF-04 untuk RAM. Sambungkan notifikasi resume Windows saat sampler berjalan di PERF-09 dan uji sleep/resume fisik di tahap integrasi.
-- [ ] **PERF-04** Implementasikan RAM via GlobalMemoryStatusEx. Hitung total fisik dikurangi tersedia, persentase, dan GiB.
+- [✅] **PERF-04** Implementasikan RAM via GlobalMemoryStatusEx. Hitung total fisik dikurangi tersedia, persentase, dan GiB.
+  - **2026-12-21** MemoryReader membaca RAM fisik melalui GlobalMemoryStatusEx. RAM terpakai adalah total dikurangi tersedia. Model mengembalikan persentase dan kapasitas GiB dari data yang sama. Kegagalan API dan kapasitas invalid tidak menghasilkan angka. Build 0 warning/error. Uji konversi, batas 0/100 persen, kegagalan, dan pembacaan Windows langsung lulus.
+  - Langkah berikutnya: Lanjut PERF-05 untuk pencocokan adapter GPU dengan instance GPU Engine.
 - [ ] **PERF-05** Enumerasi adapter GPU melalui DXGI. Cocokkan LUID adapter pilihan dengan instance GPU Engine.
 - [ ] **PERF-06** Gabungkan kontribusi proses per engine fisik dan tampilkan penggunaan engine tersibuk.
 - [ ] **PERF-07** Perbarui instance penghitung saat proses atau sesi berubah. Tangani penghitung yang hilang atau tidak tersedia.
