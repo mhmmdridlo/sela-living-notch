@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Text.Json;
 using System.Windows;
+using Sela.App.Features.Performance;
 using Sela.App.Platform;
 using Sela.App.Shell;
 using Sela.App.Storage;
@@ -14,7 +15,8 @@ public partial class App : Application
     private readonly ApplicationLifetime lifetime = new();
     private Task? shutdownTask;
 
-    internal SelaSettings Settings { get; set; } = SelaSettings.Defaults;
+    internal SelaSettings Settings { get; private set; } = SelaSettings.Defaults;
+    internal PerformanceSampler? Performance { get; private set; }
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -34,7 +36,10 @@ public partial class App : Application
             Trace.TraceError("Could not initialize Sela's local data directory: {0}", exception.Message);
         }
 
-        // Compose application-owned services here as each feature is added.
+        var performance = OwnService(new PerformanceSampler(Settings.Performance.GpuAdapterId));
+        Performance = performance;
+        StartBackgroundWork(performance.RunAsync);
+
         var window = new MainWindow();
         MainWindow = window;
         window.Closing += OnShellClosing;
@@ -45,6 +50,12 @@ public partial class App : Application
 
     internal Task SaveSettingsAsync(SelaSettings settings) =>
         new SettingsStore().SaveAsync(JsonSerializer.SerializeToElement(settings, JsonSerializerOptions.Web));
+
+    internal void ApplySettings(SelaSettings settings)
+    {
+        Settings = settings;
+        Performance?.UpdateGpuPreference(settings.Performance.GpuAdapterId);
+    }
 
     internal T OwnService<T>(T service) where T : IDisposable
     {

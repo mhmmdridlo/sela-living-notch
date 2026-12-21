@@ -269,7 +269,7 @@ public partial class MainWindow : Window
         {
             if (dialog.ShowDialog() == true && dialog.SavedSettings is { } saved)
             {
-                app.Settings = saved;
+                app.ApplySettings(saved);
                 PositionAtTop();
             }
         }

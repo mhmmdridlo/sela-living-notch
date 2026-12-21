@@ -131,6 +131,8 @@ internal sealed class GpuReader : IDisposable
     private static MetricReading ReadFailure(uint status) => MetricReading.WithoutValue(
         status is NoInstance or NoData ? MetricStatus.Unavailable : MetricStatus.Failed);
 
+    internal void ResetBaseline() => CloseQuery();
+
     private void CloseQuery()
     {
         query?.Dispose();
