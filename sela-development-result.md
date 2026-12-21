@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **40** | Dikerjakan: **1** | Belum mulai: **32**
+Selesai: **41** | Dikerjakan: **1** | Belum mulai: **31**
 
 ## Dokumentasi
 
@@ -141,7 +141,9 @@ Selesai: **40** | Dikerjakan: **1** | Belum mulai: **32**
 - [✅] **MEDIA-05** Lepaskan handler saat sumber berganti atau ditutup. Pulihkan tampilan jika sesi aktif hilang.
   - **2026-12-21** Handler metadata dan playback dilepas saat sesi diganti atau aplikasi keluar. Pembaruan lama ditolak, opsi manual direset saat sumber hilang, dan kontrol kembali ke mode otomatis. Perintah terikat pada sesi aktif dan dibatalkan saat shutdown. Build 0 warning/error. Uji Windows lulus untuk pindah sumber, event sumber lama, kembali ke sumber uji, penutupan sumber, fallback, dan penolakan perintah lama.
   - Langkah berikutnya: Lanjut MEDIA-06 untuk uji integrasi Media.
-- [ ] **MEDIA-06** Uji kontrol lewat satu sesi yang mendukungnya, perpindahan antarsumber, sampul kosong, dan penutupan sumber.
+- [✅] **MEDIA-06** Uji kontrol lewat satu sesi yang mendukungnya, perpindahan antarsumber, sampul kosong, dan penutupan sumber.
+  - **2026-12-21** Build 0 warning/error. Uji panel Media yang terlihat di WPF lulus pada playlist Windows hening: play/pause, next/previous, perpindahan sumber, pemutakhiran judul/artis/sampul, sampul kosong, sumber ditutup, fallback, dan perintah ke sumber lama ditolak. Simulasi memverifikasi kontrol nonaktif saat tidak didukung dan pesan tanpa sesi. Ketiga tombol muat pada panel detail. README memuat cara mencoba Media.
+  - Langkah berikutnya: Lanjut FOCUS-01 untuk pengaturan fase Pomodoro.
 
 ## Pomodoro
 
