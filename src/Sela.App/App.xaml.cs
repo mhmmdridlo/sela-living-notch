@@ -38,6 +38,8 @@ public partial class App : Application
         MainWindow = window;
         window.Closing += OnShellClosing;
         window.Show();
+        OwnService(new TrayIcon(
+            () => window.IsVisible, window.ToggleOverlayVisibility, window.ShowSettings, RequestShutdownAsync));
     }
 
     internal T OwnService<T>(T service) where T : IDisposable

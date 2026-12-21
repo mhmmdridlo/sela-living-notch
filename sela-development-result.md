@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **19** | Dikerjakan: **0** | Belum mulai: **54**
+Selesai: **20** | Dikerjakan: **0** | Belum mulai: **53**
 
 ## Dokumentasi
 
@@ -69,7 +69,9 @@ Selesai: **19** | Dikerjakan: **0** | Belum mulai: **54**
 - [✅] **UI-10** Pastikan Sematkan menjaga panel terbuka dan melepas sematan mengembalikan perilaku hover.
   - **2026-12-21** Sematkan menghentikan timer penutupan dan mengubah label menjadi Lepas sematan. Lepas sematan mengaktifkan lagi penutupan berdasarkan posisi pointer; jika kontrol detail masih punya fokus saat menutup, fokus kembali ke ringkasan. Build terpisah 0 warning/error. Uji memverifikasi panel bertahan setelah pointer keluar, Space melepas sematan saat pointer di luar, fokus kembali, siklus hover berikutnya berfungsi, dan shutdown kode 0.
   - Langkah berikutnya: Lanjut UI-11 untuk menu system tray.
-- [ ] **UI-11** Tambahkan menu tray Tampilkan/Sembunyikan, Pengaturan, dan Keluar.
+- [✅] **UI-11** Tambahkan menu tray Tampilkan/Sembunyikan, Pengaturan, dan Keluar.
+  - **2026-12-21** Sela mendaftarkan ikon tray Windows dengan Tampilkan/Sembunyikan, Pengaturan, dan Keluar. Label mengikuti visibilitas overlay. Pengaturan dapat dibuka saat overlay tersembunyi, dan Keluar memakai lifecycle aplikasi untuk melepas ikon serta menu. Build terpisah 0 warning/error. Smoke test WPF menjalankan aksi menu secara programatis dan memverifikasi label, hide/show, dialog saat tersembunyi, exit code 0, dan disposal menu.
+  - Langkah berikutnya: Lanjut UI-12 untuk pengaturan monitor, posisi, dan GPU yang dapat diubah dan disimpan.
 - [ ] **UI-12** Tambahkan pemilihan monitor, posisi horizontal, dan GPU. Pulihkan pilihan setelah restart.
 - [ ] **UI-13** Posisikan panel terhadap area kerja monitor. Hitung ulang pada perubahan DPI, resolusi, dan area kerja.
 - [ ] **UI-14** Pulihkan overlay ke monitor utama jika monitor terpilih dilepas. Uji posisi dan visibilitas setelah dipasang kembali.

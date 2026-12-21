@@ -8,12 +8,15 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- WPF uses the manifest to set process DPI awareness. WinForms is only used for the tray icon. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
     <Folder Include="Features\" />
-    <Folder Include="Platform\" />
+    <Using Remove="System.Windows.Forms" />
   </ItemGroup>
 
 </Project>

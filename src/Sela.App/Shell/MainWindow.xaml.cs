@@ -177,10 +177,46 @@ public partial class MainWindow : Window
         }
     }
 
-    private void OpenSettings(object sender, RoutedEventArgs e)
+    internal void ToggleOverlayVisibility()
     {
+        if (settingsOpen)
+        {
+            return;
+        }
+
+        if (IsVisible)
+        {
+            hoverOpenTimer.Stop();
+            hoverCloseTimer.Stop();
+            Hide();
+        }
+        else
+        {
+            PositionAtTop();
+            Show();
+        }
+    }
+
+    private void OpenSettings(object sender, RoutedEventArgs e) => ShowSettings();
+
+    internal void ShowSettings()
+    {
+        if (settingsOpen)
+        {
+            return;
+        }
+
         var settings = ((App)Application.Current).Settings;
-        var dialog = new SettingsWindow(settings) { Owner = this };
+        var dialog = new SettingsWindow(settings);
+        if (IsVisible)
+        {
+            dialog.Owner = this;
+        }
+        else
+        {
+            dialog.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            dialog.ShowInTaskbar = true;
+        }
         hoverCloseTimer.Stop();
         settingsOpen = true;
         try
