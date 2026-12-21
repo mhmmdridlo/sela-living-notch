@@ -1,0 +1,29 @@
+﻿<Window x:Class="Sela.App.Shell.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pengaturan Sela" Width="400" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize">
+    <StackPanel Margin="16">
+        <Label Content="_Monitor" Target="{Binding ElementName=MonitorPicker}" />
+        <ComboBox x:Name="MonitorPicker" DisplayMemberPath="Label" Margin="0,0,0,8" />
+
+        <Label Content="_Posisi horizontal" Target="{Binding ElementName=PositionSlider}" />
+        <DockPanel Margin="0,0,0,8">
+            <TextBlock DockPanel.Dock="Right" MinWidth="42" TextAlignment="Right"
+                       Text="{Binding Value, ElementName=PositionSlider, StringFormat={}{0:P0}}" />
+            <Slider x:Name="PositionSlider" Minimum="0" Maximum="1"
+                    SmallChange="0.01" LargeChange="0.1" TickFrequency="0.01"
+                    IsSnapToTickEnabled="True" Margin="0,0,8,0" />
+        </DockPanel>
+
+        <Label Content="_GPU" Target="{Binding ElementName=GpuPicker}" />
+        <ComboBox x:Name="GpuPicker" DisplayMemberPath="Label" Margin="0,0,0,8" />
+
+        <TextBlock x:Name="SaveStatus" TextWrapping="Wrap" Foreground="#9C1E20" Margin="0,0,0,8"
+                   AutomationProperties.LiveSetting="Polite" Visibility="Collapsed" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="SaveButton" Content="Simpan" IsDefault="True" Click="SaveSettings" Padding="10,4" Margin="0,0,8,0" />
+            <Button x:Name="CancelButton" Content="Batal" IsCancel="True" Padding="10,4" />
+        </StackPanel>
+    </StackPanel>
+</Window>

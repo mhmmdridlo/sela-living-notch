@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **9** | Dikerjakan: **0** | Belum mulai: **64**
+Selesai: **23** | Dikerjakan: **0** | Belum mulai: **50**
 
 ## Dokumentasi
 
@@ -39,20 +39,48 @@ Selesai: **9** | Dikerjakan: **0** | Belum mulai: **64**
 
 ## Pengaturan, overlay, dan tray
 
-- [ ] **UI-01** Tentukan skema pengaturan berversi untuk monitor, posisi horizontal, GPU, dan preferensi tiap fitur.
-- [ ] **UI-02** Simpan data per pengguna di folder aplikasi lokal di luar checkout OneDrive.
-- [ ] **UI-03** Buat penyimpanan JSON dengan file sementara dan penggantian atomik. Pastikan penyimpanan gagal tidak merusak salinan terakhir.
-- [ ] **UI-04** Tangani startup pertama, JSON rusak, dan versi skema yang tidak didukung. Verifikasi hasil restart.
-- [ ] **UI-05** Buat overlay ringkas sekitar 340 × 36 DIP dengan CPU, GPU, RAM, label terbaca, dan angka lebar tetap.
-- [ ] **UI-06** Buat panel detail sekitar 440 × 250 DIP dengan tab Performance, Media, Focus, Shelf, Tasks, Prayer, serta tombol Sematkan dan Pengaturan.
-- [ ] **UI-07** Jadikan Performance halaman awal. Tampilkan halaman fitur sesuai tahap implementasinya.
-- [ ] **UI-08** Buka panel lewat hover tanpa mengambil fokus. Berikan jeda tutup agar pointer bisa berpindah ke area detail.
-- [ ] **UI-09** Aktifkan kontrol melalui klik atau keyboard. Uji perpindahan fokus dan akses tombol.
-- [ ] **UI-10** Pastikan Sematkan menjaga panel terbuka dan melepas sematan mengembalikan perilaku hover.
-- [ ] **UI-11** Tambahkan menu tray Tampilkan/Sembunyikan, Pengaturan, dan Keluar.
-- [ ] **UI-12** Tambahkan pemilihan monitor, posisi horizontal, dan GPU. Pulihkan pilihan setelah restart.
-- [ ] **UI-13** Posisikan panel terhadap area kerja monitor. Hitung ulang pada perubahan DPI, resolusi, dan area kerja.
-- [ ] **UI-14** Pulihkan overlay ke monitor utama jika monitor terpilih dilepas. Uji posisi dan visibilitas setelah dipasang kembali.
+- [✅] **UI-01** Tentukan skema pengaturan berversi untuk monitor, posisi horizontal, GPU, dan preferensi tiap fitur.
+  - **2026-12-21** sela-mvp.md mendefinisikan settings.json v1 dengan contoh JSON, nilai awal, validasi, fallback monitor dan GPU, serta preferensi Pomodoro dan Prayer. Contoh JSON diperiksa dengan ConvertFrom-Json. Penyimpanan dan pengujian restart belum dikerjakan.
+  - Langkah berikutnya: Lanjut UI-02 untuk lokasi data lokal per pengguna.
+- [✅] **UI-02** Simpan data per pengguna di folder aplikasi lokal di luar checkout OneDrive.
+  - **2026-12-21** Startup Sela menyiapkan %LOCALAPPDATA%\Sela melalui LocalDataDirectory, di luar checkout OneDrive. Aplikasi mencatat kegagalan akses tanpa beralih ke folder proyek. Build bersih dan uji startup membuat folder pada startup pertama, membuka jendela Sela, lalu keluar dengan kode 0. Berkas pengaturan belum ditulis.
+  - Langkah berikutnya: Lanjut UI-03 untuk penulisan JSON atomik.
+- [✅] **UI-03** Buat penyimpanan JSON dengan file sementara dan penggantian atomik. Pastikan penyimpanan gagal tidak merusak salinan terakhir.
+  - **2026-12-21** SettingsStore menulis JSON ke file sementara unik di folder tujuan, flush ke disk, lalu File.Move untuk simpan pertama atau File.Replace untuk mengganti file lama. Uji sementara lulus untuk simpan pertama, penggantian, tujuan terkunci, pembatalan, dan pembersihan file sementara. Build 0 warning/error. Startup belum memanggil penyimpanan pengaturan.
+  - Langkah berikutnya: Lanjut UI-04 untuk pembacaan pengaturan, pemulihan, dan restart.
+- [✅] **UI-04** Tangani startup pertama, JSON rusak, dan versi skema yang tidak didukung. Verifikasi hasil restart.
+  - **2026-12-21** Startup membaca settings.json v1, memakai nilai awal untuk file yang belum ada dan field tidak valid, serta melindungi JSON rusak atau skema yang belum didukung dari penimpaan. Uji folder sementara lulus untuk startup pertama, buka ulang data v1, fallback per field, JSON rusak, versi hilang, versi tak didukung, dan perlindungan tulis. Dua startup WPF berakhir dengan exit code 0, tanpa mengubah pengaturan nyata. Build 0 warning/error.
+  - Langkah berikutnya: Lanjut UI-05 untuk overlay ringkas.
+- [✅] **UI-05** Buat overlay ringkas sekitar 340 × 36 DIP dengan CPU, GPU, RAM, label terbaca, dan angka lebar tetap.
+  - **2026-12-21** Shell menampilkan overlay ringkas 340 x 36 DIP, di tengah atas area kerja monitor utama. CPU, GPU, dan RAM memakai label teks dan kolom nilai lebar tetap. Nilai belum tersedia ditampilkan sebagai tanda pisah. Build 0 warning/error. UI Automation menemukan ketiga label dan status tidak tersedia, dengan ukuran 340 x 36 pada mesin uji. Aplikasi menutup dengan kode 0.
+  - Langkah berikutnya: Lanjut UI-06 untuk panel detail dan tab. Pembacaan metrik dikerjakan pada tahap Performance.
+- [✅] **UI-06** Buat panel detail sekitar 440 × 250 DIP dengan tab Performance, Media, Focus, Shelf, Tasks, Prayer, serta tombol Sematkan dan Pengaturan.
+  - **2026-12-21** Klik ringkasan membuka panel 440 x 250 DIP dengan Performance, Media, Focus, Shelf, Tasks, Prayer, Sematkan, dan Pengaturan. Dialog Pengaturan menampilkan preferensi saat ini dalam mode baca-saja. Build 0 warning/error. UI Automation memverifikasi ukuran, tab, sematan mencegah penutupan manual, dialog buka-tutup, kembali ke ukuran ringkas, dan shutdown kode 0. Hover, pengeditan pengaturan, dan isi modul belum diuji atau tersedia di langkah ini.
+  - Langkah berikutnya: Lanjut UI-07 untuk menetapkan halaman awal dan visibilitas fitur.
+- [✅] **UI-07** Jadikan Performance halaman awal. Tampilkan halaman fitur sesuai tahap implementasinya.
+  - **2026-12-21** Performance menjadi tab awal yang aktif. Tab Media, Focus, Shelf, Tasks, dan Prayer tetap terlihat tetapi dinonaktifkan sampai modul tersedia, dengan tooltip dan keterangan aksesibilitas. UI Automation memverifikasi pilihan awal, status kelima tab, pesan data Performance, dan shutdown kode 0. Build 0 warning/error.
+  - Langkah berikutnya: Lanjut UI-08 untuk membuka panel dengan hover tanpa merebut fokus.
+- [✅] **UI-08** Buka panel lewat hover tanpa mengambil fokus. Berikan jeda tutup agar pointer bisa berpindah ke area detail.
+  - **2026-12-21** Panel membuka setelah hover 180 ms dan menutup setelah pointer keluar 350 ms. Pointer yang masuk kembali membatalkan penutupan. Timer dihentikan saat jendela ditutup. Build 0 warning/error. Uji pointer memverifikasi ekspansi tanpa perubahan foreground window, jeda, masuk kembali ke panel, kembali ke ukuran ringkas, dan shutdown kode 0.
+  - Langkah berikutnya: Lanjut UI-09 untuk fokus dan keyboard.
+- [✅] **UI-09** Aktifkan kontrol melalui klik atau keyboard. Uji perpindahan fokus dan akses tombol.
+  - **2026-12-21** Klik panel yang dibuka melalui hover mempertahankan detail dan memberi fokus ke ringkasan. Panel tetap terbuka saat fokus keyboard berada di sana. Uji input pada build terpisah memverifikasi klik, Tab ke Sematkan dan Pengaturan, Escape menutup panel dan memulihkan fokus, Space membuka kembali, serta shutdown kode 0. Build terpisah lulus tanpa warning/error karena instance pengguna mengunci output Debug.
+  - Langkah berikutnya: Lanjut UI-10 untuk siklus semat dan lepas semat.
+- [✅] **UI-10** Pastikan Sematkan menjaga panel terbuka dan melepas sematan mengembalikan perilaku hover.
+  - **2026-12-21** Sematkan menghentikan timer penutupan dan mengubah label menjadi Lepas sematan. Lepas sematan mengaktifkan lagi penutupan berdasarkan posisi pointer; jika kontrol detail masih punya fokus saat menutup, fokus kembali ke ringkasan. Build terpisah 0 warning/error. Uji memverifikasi panel bertahan setelah pointer keluar, Space melepas sematan saat pointer di luar, fokus kembali, siklus hover berikutnya berfungsi, dan shutdown kode 0.
+  - Langkah berikutnya: Lanjut UI-11 untuk menu system tray.
+- [✅] **UI-11** Tambahkan menu tray Tampilkan/Sembunyikan, Pengaturan, dan Keluar.
+  - **2026-12-21** Sela mendaftarkan ikon tray Windows dengan Tampilkan/Sembunyikan, Pengaturan, dan Keluar. Label mengikuti visibilitas overlay. Pengaturan dapat dibuka saat overlay tersembunyi, dan Keluar memakai lifecycle aplikasi untuk melepas ikon serta menu. Build terpisah 0 warning/error. Smoke test WPF menjalankan aksi menu secara programatis dan memverifikasi label, hide/show, dialog saat tersembunyi, exit code 0, dan disposal menu.
+  - Langkah berikutnya: Lanjut UI-12 untuk pengaturan monitor, posisi, dan GPU yang dapat diubah dan disimpan.
+- [✅] **UI-12** Tambahkan pemilihan monitor, posisi horizontal, dan GPU. Pulihkan pilihan setelah restart.
+  - **2026-12-21** Dialog menyimpan monitor, posisi horizontal dan GPU secara atomik, mempertahankan preferensi fitur lain, lalu menerapkan posisi overlay. Monitor dan GPU ditemukan melalui Windows/DXGI. Build 0 warning/error. Uji dialog dengan folder settings terisolasi memverifikasi enumerasi, Simpan, pembacaan kembali dari store baru dan pengisian ulang ketiga kontrol, penempatan di area kerja, dan shutdown kode 0. Hot-plug, DPI campuran, dan pemakaian GPU untuk metrik belum diuji pada tahap ini.
+  - Langkah berikutnya: Lanjut UI-13 untuk reposisi saat DPI, resolusi, atau area kerja berubah.
+- [✅] **UI-13** Posisikan panel terhadap area kerja monitor. Hitung ulang pada perubahan DPI, resolusi, dan area kerja.
+  - **2026-12-21** Perubahan resolusi, pengaturan Windows, dan DPI WPF menjadwalkan reposisi tanpa aktivasi. Pekerjaan duplikat digabung di dispatcher dan hook dilepas saat tutup. Area kerja dibaca langsung dari Win32. Build 0 warning/error. Uji jendela terisolasi menggeser overlay, lalu memverifikasi pemulihan posisi dari pesan display serta simulasi callback pengaturan dan DPI. Shutdown kode 0. Perubahan konfigurasi fisik dan DPI campuran belum diuji.
+  - Langkah berikutnya: Lanjut UI-14 untuk fallback saat monitor terpilih dilepas.
+- [✅] **UI-14** Pulihkan overlay ke monitor utama jika monitor terpilih dilepas. Uji posisi dan visibilitas setelah dipasang kembali.
+  - **2026-12-21** Reposisi membaca daftar monitor aktif langsung dari EnumDisplayMonitors dan GetMonitorInfoW. Monitor yang hilang memakai monitor utama tanpa menimpa pilihan, sehingga monitor asal dipilih kembali jika muncul. Build 0 warning/error. Uji inventaris simulasi melepas dan memasang kembali monitor. Uji jendela dengan ID monitor palsu memverifikasi fallback dan posisi kiri di monitor utama, pengaturan utuh, serta overlay tersembunyi tetap tersembunyi. Cabut-pasang monitor fisik tetap masuk pengujian integrasi.
+  - Langkah berikutnya: Lanjut PERF-01 untuk model snapshot metrik.
 
 ## Performance — CPU, GPU, RAM
 

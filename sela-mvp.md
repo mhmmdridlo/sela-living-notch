@@ -66,6 +66,46 @@ sela/
 
 Setiap modul memiliki model, layanan, ViewModel, dan tampilan sesuai kebutuhan. App mengelola startup dan shutdown. Shell mengelola navigasi. Layanan fitur tidak bergantung pada Shell. Publikasikan hasil ke UI lewat dispatcher WPF. Simpan pengaturan dan data pengguna di folder aplikasi lokal per pengguna, di luar checkout OneDrive. Tulis JSON melalui berkas sementara dan penggantian atomik. Tetapkan versi skema pada data persisten.
 
+## Skema pengaturan pengguna v1
+
+Simpan preferensi dalam settings.json di folder Sela di bawah LocalApplicationData Windows, biasanya %LOCALAPPDATA%\Sela. Data tugas, status pengingat tugas, dan daftar path Shelf memiliki skema serta penyimpanan terpisah. Posisi panel, konfigurasi timer, dan preferensi Prayer dapat dipulihkan tanpa menghidupkan kembali sesi runtime.
+
+```json
+{
+  "schemaVersion": 1,
+  "overlay": {
+    "monitorId": null,
+    "horizontalPosition": 0.5
+  },
+  "performance": {
+    "gpuAdapterId": null
+  },
+  "pomodoro": {
+    "focusMinutes": 25,
+    "breakMinutes": 5
+  },
+  "prayer": {
+    "location": null,
+    "methodId": null,
+    "remindersEnabled": false
+  }
+}
+```
+
+| Kunci | Kontrak v1 |
+| --- | --- |
+| schemaVersion | Wajib berupa bilangan bulat 1. Versi yang tidak didukung harus dilaporkan dan berkas sumber dipertahankan tanpa ditimpa. |
+| overlay.monitorId | String pengenal monitor yang dapat digunakan lintas sesi, atau null untuk monitor utama. Jika monitor tersimpan tidak tersedia, gunakan monitor utama untuk sesi itu dan pertahankan preferensi tersimpan. |
+| overlay.horizontalPosition | Bilangan dari 0 sampai 1 dalam rentang posisi horizontal yang tersedia. Nilai 0 di kiri, 0.5 di tengah, 1 di kanan. Posisi dihitung ulang terhadap area kerja monitor dan lebar panel. |
+| performance.gpuAdapterId | String pengenal adapter yang dapat digunakan lintas sesi, atau null untuk pemilihan otomatis. Jika adapter tersimpan hilang, gunakan pemilihan otomatis sementara. Jika tidak ada pembacaan yang valid, tampilkan data tidak tersedia. LUID DXGI digunakan untuk pencocokan penghitung pada sesi berjalan. Preferensi GPU menggunakan identitas perangkat dari DXGI dan urutan untuk adapter dengan identitas yang sama. Jika urutan adapter identik berubah, pilihan GPU perlu diperiksa kembali. |
+| pomodoro.focusMinutes dan breakMinutes | Bilangan bulat 1–180. Nilai awal masing-masing 25 dan 5 menit. Tenggat dan sisa waktu sesi aktif berada di memori. |
+| prayer.location | Null sebelum pengguna memilih kota, atau objek dengan cityId, latitude, longitude, dan timeZoneId. Latitude harus antara −90 dan 90, longitude antara −180 dan 180, dan zona waktu harus dapat dikenali di Windows. |
+| prayer.methodId dan remindersEnabled | Metode berupa pengenal string dari katalog metode atau null sebelum dikonfigurasi. Pengingat awal nonaktif. Jadwal dan pengingat membutuhkan kota serta metode yang valid. |
+
+Enumerasi perangkat menggunakan [antarmuka monitor Windows](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-enumdisplaydevicesw) dan [DXGI EnumAdapters1](https://learn.microsoft.com/en-us/windows/win32/api/dxgi/nf-dxgi-idxgifactory1-enumadapters1). Jika Windows tidak memberi antarmuka monitor, nama display menjadi fallback.
+
+Pada startup pertama, gunakan nilai awal. Untuk skema yang didukung, field opsional yang hilang atau nilai preferensi yang tidak valid kembali ke nilai awal per field. Untuk JSON rusak, gunakan nilai awal sesi dan pertahankan berkas lama sebelum penggantian yang eksplisit. Rincian pemulihan dan pengujian restart ada di UI-04. Media mengikuti sesi Windows aktif. Versi pertama tidak memerlukan pengaturan tersendiri untuk Media, Shelf, atau To-do.
+
 ## Alur CPU, GPU, dan RAM
 
 Sampler latar belakang mengambil satu snapshot bertanda waktu tiap detik. Hanya satu siklus aktif. ViewModel menampilkan snapshot terbaru dan riwayat 60 detik di memori. Saat sampel gagal, tampilkan tanda — serta celah pada grafik. Sampel gagal pada satu metrik tidak menghalangi dua metrik lainnya.

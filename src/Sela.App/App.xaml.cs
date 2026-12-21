@@ -1,7 +1,11 @@
 ﻿using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
+using System.Text.Json;
 using System.Windows;
 using Sela.App.Platform;
 using Sela.App.Shell;
+using Sela.App.Storage;
 
 namespace Sela.App;
 
@@ -10,16 +14,37 @@ public partial class App : Application
     private readonly ApplicationLifetime lifetime = new();
     private Task? shutdownTask;
 
+    internal SelaSettings Settings { get; set; } = SelaSettings.Defaults;
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+
+        try
+        {
+            var result = new SettingsStore().Load();
+            Settings = result.Settings;
+            if (result.Status is not (SettingsLoadStatus.Loaded or SettingsLoadStatus.Missing))
+            {
+                Trace.TraceWarning("Using default Sela settings: {0}. Existing file was preserved.", result.Status);
+            }
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            Trace.TraceError("Could not initialize Sela's local data directory: {0}", exception.Message);
+        }
 
         // Compose application-owned services here as each feature is added.
         var window = new MainWindow();
         MainWindow = window;
         window.Closing += OnShellClosing;
         window.Show();
+        OwnService(new TrayIcon(
+            () => window.IsVisible, window.ToggleOverlayVisibility, window.ShowSettings, RequestShutdownAsync));
     }
+
+    internal Task SaveSettingsAsync(SelaSettings settings) =>
+        new SettingsStore().SaveAsync(JsonSerializer.SerializeToElement(settings, JsonSerializerOptions.Web));
 
     internal T OwnService<T>(T service) where T : IDisposable
     {
