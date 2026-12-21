@@ -4,7 +4,8 @@ internal sealed record PerformanceSnapshot(
     DateTimeOffset SampledAt,
     MetricReading Cpu,
     MetricReading Gpu,
-    MemoryReading Ram);
+    MemoryReading Ram,
+    ulong? GpuAdapterLuid = null);
 
 internal enum MetricStatus
 {

@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **30** | Dikerjakan: **0** | Belum mulai: **43**
+Selesai: **30** | Dikerjakan: **1** | Belum mulai: **42**
 
 ## Dokumentasi
 
@@ -105,7 +105,9 @@ Selesai: **30** | Dikerjakan: **0** | Belum mulai: **43**
 - [✅] **PERF-07** Perbarui instance penghitung saat proses atau sesi berubah. Tangani penghitung yang hilang atau tidak tersedia.
   - **2026-12-21** GpuReader memakai query wildcard PDH untuk mengumpulkan instance terbaru, membuat baseline, menangani penghitung hilang dan adapter tanpa instance, serta melepas query saat disposal. Build 0 warning/error. Uji Windows memverifikasi pembacaan langsung, penghitung palsu tidak tersedia, LUID tanpa kecocokan, disposal, dan instance GPU proses Direct3D muncul serta hilang tanpa membuat ulang query. Pembaca belum dihubungkan ke loop aplikasi.
   - Langkah berikutnya: Lanjut PERF-08 untuk identitas adapter dan reset riwayat GPU saat pilihan berganti.
-- [ ] **PERF-08** Bersihkan hanya riwayat GPU saat adapter berganti. Uji sistem dengan GPU terintegrasi dan diskret.
+- [ ] 🚧 **PERF-08** Bersihkan hanya riwayat GPU saat adapter berganti. Uji sistem dengan GPU terintegrasi dan diskret.
+  - **2026-12-21** PerformanceHistory membawa LUID adapter aktual dan mengosongkan nilai GPU lama saat adapter berubah, sambil menjaga timestamp, CPU, dan RAM. Build 0 warning/error. Simulasi lulus untuk pindah dua GPU, kembali ke adapter pertama, hilangnya adapter, kegagalan pada adapter yang sama, salinan independen, dan retensi. DXGI mendeteksi satu adapter hardware, NVIDIA GeForce GTX 1060 6GB.
+  - Langkah berikutnya: Lanjut PERF-09 untuk sampler. PERF-08 tetap terbuka sampai perilaku diverifikasi pada mesin dengan GPU terintegrasi dan diskret.
 - [ ] **PERF-09** Jalankan satu siklus sampling per detik di latar belakang dengan pembatalan dan tanpa siklus tumpang tindih.
 - [ ] **PERF-10** Isolasi kegagalan tiap metrik. Bedakan nilai 0% dari data yang tidak tersedia.
 - [ ] **PERF-11** Simpan riwayat 60 detik di memori. Gambar grafik 0–100% dengan celah pada sampel gagal dan tampilkan — pada ringkasan.
