@@ -1,8 +1,6 @@
 ﻿# Sela
 
-Sela adalah rancangan aplikasi desktop Windows dengan panel ringkas untuk memantau performa PC dan mengakses alat harian. Panel menampilkan penggunaan CPU, GPU, dan RAM, lalu mengembang untuk memperlihatkan grafik dan halaman fitur.
-
-**Status proyek:** tahap penyiapan fondasi MVP. Solution dan proyek WPF dasar sudah bisa dibangun. Overlay, fitur MVP, dan installer belum tersedia.
+Sela adalah aplikasi desktop Windows dalam bentuk panel notch untuk memantau performa PC dan mengakses tools yang dapat membantu produktivitas dan aktivitas harian. Panel menampilkan penggunaan CPU, GPU, dan RAM, lalu dapat mengembang untuk memperlihatkan grafik dan halaman fitur.
 
 ## Lingkup MVP
 
@@ -15,7 +13,7 @@ Sela adalah rancangan aplikasi desktop Windows dengan panel ringkas untuk memant
 | To-do List | Tugas lokal dengan tanggal, jam, dan pengingat. |
 | Prayer | Jadwal salat berdasarkan kota, hitung mundur, dan pengingat. |
 
-Target pengembangan adalah Windows 10 dan 11 64-bit dengan C# dan WPF. Overlay, system tray, dan monitor performa dikerjakan terlebih dahulu. Fitur berikutnya mengikuti urutan dan kriteria penerimaan di checklist.
+Target pengembangan adalah Windows 10 dan 11 64-bit dengan C# dan WPF.
 
 ## Build awal
 

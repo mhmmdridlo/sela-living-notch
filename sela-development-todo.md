@@ -42,7 +42,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 - [✅] **BASE-04** Siapkan App.xaml, App.xaml.cs, app.manifest, dan folder Shell, Features, Platform, Storage, serta Resources sesuai rancangan.
 - [✅] **BASE-05** Verifikasi build awal dan startup sebagai pengguna biasa. Catat SDK, OS, perintah, serta hasilnya.
 - [✅] **BASE-06** Tetapkan lifecycle App untuk membuat layanan, menghentikan pekerjaan latar belakang, dan melepas event saat keluar.
-- [ ] **BASE-07** Pisahkan layanan fitur dari Shell dan kirim pembaruan visual melalui dispatcher WPF.
+- [✅] **BASE-07** Pisahkan layanan fitur dari Shell dan kirim pembaruan visual melalui dispatcher WPF.
 
 ## Pengaturan, overlay, dan tray
 
@@ -144,3 +144,4 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-21 | BASE-04 | App.xaml memuat resource tema dan jendela Shell. App.xaml.cs tetap menjadi entry point WPF. Manifest x64 ditautkan ke proyek dengan asInvoker dan PerMonitorV2. Folder Shell, Features, Platform, Storage, dan Resources disiapkan. dotnet build Sela.sln --nologo berhasil dengan 0 peringatan dan 0 error. | BASE-05 menguji startup sebagai pengguna biasa. |
 | 2026-12-21 | BASE-05 | Windows 26H2 x64 build 26300.10251 dan .NET SDK 10.0.405. dotnet build Sela.sln --nologo berhasil dengan 0 peringatan dan 0 error. Di bawah token non-elevated, Sela.App.exe menampilkan jendela berjudul Sela. CloseMainWindow menutup aplikasi dengan exit code 0. Windows 10 belum diuji pada tahap ini. | Lanjut BASE-06 untuk lifecycle layanan dan shutdown. |
 | 2026-12-21 | BASE-06 | App membuka Shell secara eksplisit dan menyediakan registrasi layanan disposable serta pekerja dengan token pembatalan. Saat Shell ditutup, App membatalkan pekerjaan, menunggu task selesai, melepas layanan berurutan terbalik dan mencopot handler Closing. Build berhasil tanpa warning/error; jendela Sela dibuka dan ditutup dengan exit code 0. Belum ada layanan fitur yang terdaftar sehingga smoke test hanya memverifikasi lifecycle Shell. | Lanjut BASE-07 untuk pemisahan layanan fitur dan pembaruan UI melalui dispatcher. |
+| 2026-12-21 | BASE-07 | Pengelolaan pekerja dan layanan dipindahkan ke Platform/ApplicationLifetime tanpa dependensi WPF atau Shell. App merutekan permintaan shutdown lintas thread melalui dispatcher dan perubahan status jendela saat shutdown terjadi di thread UI. Build berhasil dengan 0 peringatan dan 0 error; jendela membuka dan menutup dengan exit code 0. Pengujian data fitur ke UI tetap dilakukan saat modul terkait tersedia. | Lanjut ke UI-01 untuk skema pengaturan berversi. |

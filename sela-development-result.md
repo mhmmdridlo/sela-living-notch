@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **8** | Dikerjakan: **0** | Belum mulai: **65**
+Selesai: **9** | Dikerjakan: **0** | Belum mulai: **64**
 
 ## Dokumentasi
 
@@ -33,7 +33,9 @@ Selesai: **8** | Dikerjakan: **0** | Belum mulai: **65**
 - [✅] **BASE-06** Tetapkan lifecycle App untuk membuat layanan, menghentikan pekerjaan latar belakang, dan melepas event saat keluar.
   - **2026-12-21** App membuka Shell secara eksplisit dan menyediakan registrasi layanan disposable serta pekerja dengan token pembatalan. Saat Shell ditutup, App membatalkan pekerjaan, menunggu task selesai, melepas layanan berurutan terbalik dan mencopot handler Closing. Build berhasil tanpa warning/error; jendela Sela dibuka dan ditutup dengan exit code 0. Belum ada layanan fitur yang terdaftar sehingga smoke test hanya memverifikasi lifecycle Shell.
   - Langkah berikutnya: Lanjut BASE-07 untuk pemisahan layanan fitur dan pembaruan UI melalui dispatcher.
-- [ ] **BASE-07** Pisahkan layanan fitur dari Shell dan kirim pembaruan visual melalui dispatcher WPF.
+- [✅] **BASE-07** Pisahkan layanan fitur dari Shell dan kirim pembaruan visual melalui dispatcher WPF.
+  - **2026-12-21** Pengelolaan pekerja dan layanan dipindahkan ke Platform/ApplicationLifetime tanpa dependensi WPF atau Shell. App merutekan permintaan shutdown lintas thread melalui dispatcher dan perubahan status jendela saat shutdown terjadi di thread UI. Build berhasil dengan 0 peringatan dan 0 error; jendela membuka dan menutup dengan exit code 0. Pengujian data fitur ke UI tetap dilakukan saat modul terkait tersedia.
+  - Langkah berikutnya: Lanjut ke UI-01 untuk skema pengaturan berversi.
 
 ## Pengaturan, overlay, dan tray
 

@@ -1,15 +1,13 @@
 ﻿using System.ComponentModel;
-using System.Diagnostics;
 using System.Windows;
+using Sela.App.Platform;
 using Sela.App.Shell;
 
 namespace Sela.App;
 
 public partial class App : Application
 {
-    private readonly CancellationTokenSource stopping = new();
-    private readonly List<Task> backgroundWork = [];
-    private readonly Stack<IDisposable> ownedServices = [];
+    private readonly ApplicationLifetime lifetime = new();
     private Task? shutdownTask;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -26,20 +24,19 @@ public partial class App : Application
     internal T OwnService<T>(T service) where T : IDisposable
     {
         EnsureRunning();
-        ownedServices.Push(service);
-        return service;
+        return lifetime.OwnService(service);
     }
 
     internal void StartBackgroundWork(Func<CancellationToken, Task> runAsync)
     {
         EnsureRunning();
-        backgroundWork.Add(Task.Run(() => runAsync(stopping.Token)));
+        lifetime.StartBackgroundWork(runAsync);
     }
 
     private void EnsureRunning()
     {
         Dispatcher.VerifyAccess();
-        if (shutdownTask is not null || stopping.IsCancellationRequested)
+        if (shutdownTask is not null)
         {
             throw new InvalidOperationException("Sela is shutting down.");
         }
@@ -53,56 +50,28 @@ public partial class App : Application
 
     internal Task RequestShutdownAsync()
     {
-        Dispatcher.VerifyAccess();
-        return shutdownTask ??= ShutdownAsync();
+        return Dispatcher.CheckAccess()
+            ? GetOrStartShutdown()
+            : Dispatcher.InvokeAsync(GetOrStartShutdown).Task.Unwrap();
     }
+
+    private Task GetOrStartShutdown() => shutdownTask ??= ShutdownAsync();
 
     private async Task ShutdownAsync()
     {
         // Let the first Closing event return before calling WPF Shutdown.
         await Task.Yield();
+        Dispatcher.VerifyAccess();
 
-        var exitCode = 0;
-        try
+        var window = MainWindow;
+        if (window is not null)
         {
-            await stopping.CancelAsync();
-        }
-        catch (Exception exception)
-        {
-            Trace.TraceError("Failed to cancel Sela background work: {0}", exception);
-            exitCode = 1;
+            window.IsEnabled = false;
         }
 
-        var completion = Task.WhenAll(backgroundWork);
-        try
-        {
-            await completion;
-        }
-        catch (OperationCanceledException) when (completion.IsCanceled)
-        {
-            // Background services acknowledge the application shutdown token.
-        }
-        catch (Exception exception)
-        {
-            Trace.TraceError("Sela background work failed: {0}", exception);
-            exitCode = 1;
-        }
+        var exitCode = await lifetime.StopAsync();
 
-        while (ownedServices.TryPop(out var service))
-        {
-            try
-            {
-                service.Dispose();
-            }
-            catch (Exception exception)
-            {
-                Trace.TraceError("Failed to dispose a Sela service: {0}", exception);
-                exitCode = 1;
-            }
-        }
-
-        stopping.Dispose();
-        if (MainWindow is { } window)
+        if (window is not null)
         {
             window.Closing -= OnShellClosing;
         }
