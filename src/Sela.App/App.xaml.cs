@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using System.Text.Json;
 using System.Windows;
 using Sela.App.Platform;
 using Sela.App.Shell;
@@ -13,7 +14,7 @@ public partial class App : Application
     private readonly ApplicationLifetime lifetime = new();
     private Task? shutdownTask;
 
-    internal SelaSettings Settings { get; private set; } = SelaSettings.Defaults;
+    internal SelaSettings Settings { get; set; } = SelaSettings.Defaults;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -41,6 +42,9 @@ public partial class App : Application
         OwnService(new TrayIcon(
             () => window.IsVisible, window.ToggleOverlayVisibility, window.ShowSettings, RequestShutdownAsync));
     }
+
+    internal Task SaveSettingsAsync(SelaSettings settings) =>
+        new SettingsStore().SaveAsync(JsonSerializer.SerializeToElement(settings, JsonSerializerOptions.Web));
 
     internal T OwnService<T>(T service) where T : IDisposable
     {

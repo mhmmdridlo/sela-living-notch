@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **20** | Dikerjakan: **0** | Belum mulai: **53**
+Selesai: **21** | Dikerjakan: **0** | Belum mulai: **52**
 
 ## Dokumentasi
 
@@ -72,7 +72,9 @@ Selesai: **20** | Dikerjakan: **0** | Belum mulai: **53**
 - [✅] **UI-11** Tambahkan menu tray Tampilkan/Sembunyikan, Pengaturan, dan Keluar.
   - **2026-12-21** Sela mendaftarkan ikon tray Windows dengan Tampilkan/Sembunyikan, Pengaturan, dan Keluar. Label mengikuti visibilitas overlay. Pengaturan dapat dibuka saat overlay tersembunyi, dan Keluar memakai lifecycle aplikasi untuk melepas ikon serta menu. Build terpisah 0 warning/error. Smoke test WPF menjalankan aksi menu secara programatis dan memverifikasi label, hide/show, dialog saat tersembunyi, exit code 0, dan disposal menu.
   - Langkah berikutnya: Lanjut UI-12 untuk pengaturan monitor, posisi, dan GPU yang dapat diubah dan disimpan.
-- [ ] **UI-12** Tambahkan pemilihan monitor, posisi horizontal, dan GPU. Pulihkan pilihan setelah restart.
+- [✅] **UI-12** Tambahkan pemilihan monitor, posisi horizontal, dan GPU. Pulihkan pilihan setelah restart.
+  - **2026-12-21** Dialog menyimpan monitor, posisi horizontal dan GPU secara atomik, mempertahankan preferensi fitur lain, lalu menerapkan posisi overlay. Monitor dan GPU ditemukan melalui Windows/DXGI. Build 0 warning/error. Uji dialog dengan folder settings terisolasi memverifikasi enumerasi, Simpan, pembacaan kembali dari store baru dan pengisian ulang ketiga kontrol, penempatan di area kerja, dan shutdown kode 0. Hot-plug, DPI campuran, dan pemakaian GPU untuk metrik belum diuji pada tahap ini.
+  - Langkah berikutnya: Lanjut UI-13 untuk reposisi saat DPI, resolusi, atau area kerja berubah.
 - [ ] **UI-13** Posisikan panel terhadap area kerja monitor. Hitung ulang pada perubahan DPI, resolusi, dan area kerja.
 - [ ] **UI-14** Pulihkan overlay ke monitor utama jika monitor terpilih dilepas. Uji posisi dan visibilitas setelah dipasang kembali.
 

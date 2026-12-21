@@ -7,6 +7,8 @@ internal sealed record SelaSettings(OverlaySettings Overlay, PerformanceSettings
 {
     internal const int CurrentSchemaVersion = 1;
 
+    public int SchemaVersion => CurrentSchemaVersion;
+
     internal static SelaSettings Defaults { get; } = new(
         new(null, 0.5), new(null), new(25, 5), new(null, null, false));
 

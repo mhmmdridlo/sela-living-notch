@@ -2,7 +2,9 @@
 using System.Windows.Automation;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Threading;
+using Sela.App.Platform;
 
 namespace Sela.App.Shell;
 
@@ -22,7 +24,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        PositionAtTop();
+        Loaded += (_, _) => PositionAtTop();
         hoverOpenTimer.Tick += OnHoverOpen;
         hoverCloseTimer.Tick += OnHoverClose;
     }
@@ -206,8 +208,8 @@ public partial class MainWindow : Window
             return;
         }
 
-        var settings = ((App)Application.Current).Settings;
-        var dialog = new SettingsWindow(settings);
+        var app = (App)Application.Current;
+        var dialog = new SettingsWindow(app.Settings, app.SaveSettingsAsync);
         if (IsVisible)
         {
             dialog.Owner = this;
@@ -221,7 +223,11 @@ public partial class MainWindow : Window
         settingsOpen = true;
         try
         {
-            dialog.ShowDialog();
+            if (dialog.ShowDialog() == true && dialog.SavedSettings is { } saved)
+            {
+                app.Settings = saved;
+                PositionAtTop();
+            }
         }
         finally
         {
@@ -235,8 +241,11 @@ public partial class MainWindow : Window
 
     private void PositionAtTop()
     {
-        var workArea = SystemParameters.WorkArea;
-        Left = workArea.Left + (workArea.Width - Width) / 2;
-        Top = workArea.Top + 8;
+        var window = new WindowInteropHelper(this).Handle;
+        if (window != 0)
+        {
+            var overlay = ((App)Application.Current).Settings.Overlay;
+            MonitorService.Position(window, overlay.MonitorId, overlay.HorizontalPosition, Width);
+        }
     }
 }
