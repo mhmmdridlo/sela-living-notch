@@ -11,6 +11,8 @@ public partial class MediaPanel : UserControl
     private MediaSessionService? service;
     private MediaState? displayed;
     private bool refreshing;
+    private bool commandPending;
+    private long? rejectedSource;
 
     public MediaPanel()
     {
@@ -43,7 +45,9 @@ public partial class MediaPanel : UserControl
                 MediaAvailability.Unavailable => "Sesi media Windows tidak tersedia.",
                 _ => "Menghubungkan sesi media Windows\u2026"
             };
+            if (displayed?.Active?.Id != state.Active?.Id) rejectedSource = null;
             UpdateTrack(state.Details);
+            UpdateControls(state);
             displayed = state;
         }
         finally
@@ -97,6 +101,56 @@ public partial class MediaPanel : UserControl
             or System.Runtime.InteropServices.COMException)
         {
             return null;
+        }
+    }
+
+    private void UpdateControls(MediaState state)
+    {
+        var details = state.Details;
+        var actions = details?.Actions ?? MediaActions.None;
+        PlaybackControls.Visibility = state.Active is null ? Visibility.Collapsed : Visibility.Visible;
+        PreviousButton.IsEnabled = !commandPending && actions.HasFlag(MediaActions.Previous);
+        PlayPauseButton.IsEnabled = !commandPending && actions.HasFlag(MediaActions.PlayPause);
+        NextButton.IsEnabled = !commandPending && actions.HasFlag(MediaActions.Next);
+        PlayPauseButton.Content = details?.Playback == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing
+            ? "Jeda" : "Putar";
+        if (rejectedSource is long id && state.Active?.Id == id)
+        {
+            PlaybackText.Text = "Perintah tidak dapat dijalankan.";
+        }
+    }
+
+    private async void OnPrevious(object sender, RoutedEventArgs e) => await ExecuteAsync(MediaCommand.Previous);
+
+    private async void OnPlayPause(object sender, RoutedEventArgs e) => await ExecuteAsync(MediaCommand.PlayPause);
+
+    private async void OnNext(object sender, RoutedEventArgs e) => await ExecuteAsync(MediaCommand.Next);
+
+    private async Task ExecuteAsync(MediaCommand command)
+    {
+        if (commandPending || service is null || displayed?.Active is not { } active)
+        {
+            return;
+        }
+
+        commandPending = true;
+        rejectedSource = null;
+        UpdateTrack(displayed.Details);
+        UpdateControls(displayed);
+        try
+        {
+            if (!await service.ExecuteAsync(active.Id, command))
+            {
+                rejectedSource = active.Id;
+            }
+        }
+        finally
+        {
+            commandPending = false;
+            if (displayed is not null)
+            {
+                UpdateControls(displayed);
+            }
         }
     }
 

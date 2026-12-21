@@ -17,11 +17,16 @@ internal enum MediaAvailability
 
 internal sealed record MediaSource(long Id, string Label, string ApplicationId = "");
 
+internal enum MediaCommand { PlayPause, Previous, Next }
+
+[Flags]
+internal enum MediaActions { None = 0, PlayPause = 1, Previous = 2, Next = 4 }
+
 internal sealed record MediaDetails(string Title, string Artist, byte[]? Artwork,
-    GlobalSystemMediaTransportControlsSessionPlaybackStatus? Playback);
+    GlobalSystemMediaTransportControlsSessionPlaybackStatus? Playback, MediaActions Actions);
 
 internal sealed record MediaState(MediaAvailability Availability, IReadOnlyList<MediaSource> Sources,
-    long PreferredId, MediaSource? Active, MediaDetails? Details = null)
+    long PreferredId, MediaSource? Active, MediaDetails? Details = null, Session? Target = null)
 {
     internal static MediaState Empty(MediaAvailability availability) => new(availability, [], 0, null);
 }
@@ -154,7 +159,7 @@ internal sealed class MediaSessionService
                             ? null : await ReadDetailsAsync(session, cancellationToken).ConfigureAwait(false);
                         Volatile.Write(ref state, new MediaState(
                             sources.Length == 0 ? MediaAvailability.NoSessions : MediaAvailability.Available,
-                            Array.AsReadOnly(sources), selected?.Id ?? 0, active, details));
+                            Array.AsReadOnly(sources), selected?.Id ?? 0, active, details, session));
                     }
                     catch (Exception error) when (IsMediaAccessError(error))
                     {
@@ -178,7 +183,7 @@ internal sealed class MediaSessionService
 
     private static async Task<MediaDetails> ReadDetailsAsync(Session session, CancellationToken cancellationToken)
     {
-        var playback = session.GetPlaybackInfo()?.PlaybackStatus;
+        var playback = session.GetPlaybackInfo();
         var properties = await session.TryGetMediaPropertiesAsync().AsTask(cancellationToken).ConfigureAwait(false);
         byte[]? artwork = null;
         if (properties?.Thumbnail is { } thumbnail)
@@ -203,7 +208,68 @@ internal sealed class MediaSessionService
             }
         }
 
-        return new MediaDetails(properties?.Title ?? "", properties?.Artist ?? "", artwork, playback);
+        return new MediaDetails(properties?.Title ?? "", properties?.Artist ?? "", artwork, playback?.PlaybackStatus, GetActions(playback));
+    }
+
+    internal async Task<bool> ExecuteAsync(long sourceId, MediaCommand command)
+    {
+        var current = State;
+        if (current.Active?.Id != sourceId || current.Target is not { } session ||
+            current.PreferredId != Interlocked.Read(ref preferredId))
+        {
+            return false;
+        }
+
+        try
+        {
+            var playback = session.GetPlaybackInfo();
+            var actions = GetActions(playback);
+            if (!actions.HasFlag(command switch
+                {
+                    MediaCommand.PlayPause => MediaActions.PlayPause,
+                    MediaCommand.Previous => MediaActions.Previous,
+                    MediaCommand.Next => MediaActions.Next,
+                    _ => throw new ArgumentOutOfRangeException(nameof(command))
+                }))
+            {
+                return false;
+            }
+
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(4));
+            var operation = command switch
+            {
+                MediaCommand.Previous => session.TrySkipPreviousAsync(),
+                MediaCommand.Next => session.TrySkipNextAsync(),
+                _ when playback?.Controls.IsPlayPauseToggleEnabled == true => session.TryTogglePlayPauseAsync(),
+                _ when playback?.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing => session.TryPauseAsync(),
+                _ => session.TryPlayAsync()
+            };
+            return await operation.AsTask(timeout.Token).ConfigureAwait(false);
+        }
+        catch (Exception error) when (IsMediaAccessError(error) || error is OperationCanceledException)
+        {
+            Trace.TraceWarning("Media playback command failed: {0}", error.Message);
+            return false;
+        }
+        finally
+        {
+            changes.Writer.TryWrite(true);
+        }
+    }
+
+    private static MediaActions GetActions(GlobalSystemMediaTransportControlsSessionPlaybackInfo? playback)
+    {
+        if (playback?.Controls is not { } controls)
+        {
+            return MediaActions.None;
+        }
+
+        var playing = playback.PlaybackStatus == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing;
+        var actions = controls.IsPlayPauseToggleEnabled || (playing ? controls.IsPauseEnabled : controls.IsPlayEnabled)
+            ? MediaActions.PlayPause : MediaActions.None;
+        if (controls.IsPreviousEnabled) actions |= MediaActions.Previous;
+        if (controls.IsNextEnabled) actions |= MediaActions.Next;
+        return actions;
     }
 
     private static bool IsMediaAccessError(Exception error) =>
