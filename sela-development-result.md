@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **31** | Dikerjakan: **1** | Belum mulai: **41**
+Selesai: **32** | Dikerjakan: **1** | Belum mulai: **40**
 
 ## Dokumentasi
 
@@ -111,7 +111,9 @@ Selesai: **31** | Dikerjakan: **1** | Belum mulai: **41**
 - [✅] **PERF-09** Jalankan satu siklus sampling per detik di latar belakang dengan pembatalan dan tanpa siklus tumpang tindih.
   - **2026-12-21** App menjalankan satu sampler PeriodicTimer di latar belakang, menerbitkan snapshot CPU/GPU/RAM dan salinan riwayat, serta menghentikan worker lewat lifecycle. Notifikasi resume menjadwalkan reset baseline CPU dan GPU. Build 0 warning/error. Uji WPF lulus untuk data langsung, interval sekitar satu detik, penolakan worker kedua, simulasi resume dengan baseline baru, pemulihan, dan penghentian publikasi setelah keluar. Overlay belum membaca snapshot.
   - Langkah berikutnya: Lanjut PERF-10 untuk isolasi kegagalan tiap metrik. Uji sleep fisik tetap pending di tahap integrasi.
-- [ ] **PERF-10** Isolasi kegagalan tiap metrik. Bedakan nilai 0% dari data yang tidak tersedia.
+- [✅] **PERF-10** Isolasi kegagalan tiap metrik. Bedakan nilai 0% dari data yang tidak tersedia.
+  - **2026-12-21** Sampler menangani kegagalan pembacaan CPU, GPU termasuk pencarian adapter, dan RAM secara terpisah. Hasil gagal tidak memiliki nilai dan tidak menghambat metrik lain. Nilai 0 persen tetap sah. Build 0 warning/error. Uji injeksi pada jalur capture lulus untuk kegagalan ketiga pembaca, pemulihan sampel berikutnya, status kosong, dan pembatalan yang tetap diteruskan.
+  - Langkah berikutnya: Lanjut PERF-11 untuk nilai ringkas dan grafik riwayat 60 detik.
 - [ ] **PERF-11** Simpan riwayat 60 detik di memori. Gambar grafik 0–100% dengan celah pada sampel gagal dan tampilkan — pada ringkasan.
 - [ ] **PERF-12** Uji perubahan beban CPU, RAM, dan GPU. Bandingkan tren GPU dengan Task Manager dan catat selisih yang terlihat.
 - [ ] **PERF-13** Verifikasi Keluar dari tray menghentikan sampler dan melepaskan penghitung serta event.
