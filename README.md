@@ -2,7 +2,7 @@
 
 Sela adalah rancangan aplikasi desktop Windows dengan panel ringkas untuk memantau performa PC dan mengakses alat harian. Panel menampilkan penggunaan CPU, GPU, dan RAM, lalu mengembang untuk memperlihatkan grafik dan halaman fitur.
 
-**Status proyek:** tahap perencanaan MVP. Repositori ini berisi rancangan dan checklist. Solution WPF, aplikasi, dan installer belum tersedia.
+**Status proyek:** tahap penyiapan fondasi MVP. Solution dan proyek WPF dasar sudah bisa dibangun. Overlay, fitur MVP, dan installer belum tersedia.
 
 ## Lingkup MVP
 
@@ -16,6 +16,10 @@ Sela adalah rancangan aplikasi desktop Windows dengan panel ringkas untuk memant
 | Prayer | Jadwal salat berdasarkan kota, hitung mundur, dan pengingat. |
 
 Target pengembangan adalah Windows 10 dan 11 64-bit dengan C# dan WPF. Overlay, system tray, dan monitor performa dikerjakan terlebih dahulu. Fitur berikutnya mengikuti urutan dan kriteria penerimaan di checklist.
+
+## Build awal
+
+Di Windows x64 dengan .NET 10 SDK, jalankan `dotnet build Sela.sln` dari root repositori.
 
 ## Dokumentasi
 

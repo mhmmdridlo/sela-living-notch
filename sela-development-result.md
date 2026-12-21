@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **4** | Dikerjakan: **0** | Belum mulai: **69**
+Selesai: **5** | Dikerjakan: **0** | Belum mulai: **68**
 
 ## Dokumentasi
 
@@ -21,7 +21,9 @@ Selesai: **4** | Dikerjakan: **0** | Belum mulai: **69**
 - [✅] **BASE-02** Pilih target framework dan versi minimum Windows setelah memeriksa kompatibilitas WPF, DXGI, penghitung GPU, dan API sesi media.
   - **2026-12-21** Dipilih .NET 10 LTS SDK x64, WPF, TFM net10.0-windows10.0.19041.0, dan batas OS build 17763. Dukungan edisi Windows, DXGI, dan minimum API media diverifikasi dari dokumentasi Microsoft di sela-mvp.md. Get-Counter -ListSet 'GPU Engine' menemukan kategori lokal. SDK belum terdeteksi dan pengujian aplikasi belum dilakukan.
   - Langkah berikutnya: Pasang SDK x64 yang sesuai sebelum menjalankan BASE-03, lalu uji build dan startup pada BASE-05.
-- [ ] **BASE-03** Buat Sela.sln dan src/Sela.App/Sela.App.csproj untuk Windows x64.
+- [✅] **BASE-03** Buat Sela.sln dan src/Sela.App/Sela.App.csproj untuk Windows x64.
+  - **2026-12-21** WinGet memasang .NET SDK 10.0.405 x64. Sela.sln memuat src/Sela.App/Sela.App.csproj dengan WPF, platform x64, TFM net10.0-windows10.0.19041.0, dan batas OS 10.0.17763.0. dotnet build Sela.sln --nologo berhasil dengan 0 peringatan dan 0 error. .gitignore mengecualikan output build dan metadata IDE.
+  - Langkah berikutnya: BASE-04 melengkapi manifest dan struktur folder. Startup aplikasi belum diuji.
 - [ ] **BASE-04** Siapkan App.xaml, App.xaml.cs, app.manifest, dan folder Shell, Features, Platform, Storage, serta Resources sesuai rancangan.
 - [ ] **BASE-05** Verifikasi build awal dan startup sebagai pengguna biasa. Catat SDK, OS, perintah, serta hasilnya.
 - [ ] **BASE-06** Tetapkan lifecycle App untuk membuat layanan, menghentikan pekerjaan latar belakang, dan melepas event saat keluar.
