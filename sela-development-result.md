@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **12** | Dikerjakan: **0** | Belum mulai: **61**
+Selesai: **13** | Dikerjakan: **0** | Belum mulai: **60**
 
 ## Dokumentasi
 
@@ -48,7 +48,9 @@ Selesai: **12** | Dikerjakan: **0** | Belum mulai: **61**
 - [✅] **UI-03** Buat penyimpanan JSON dengan file sementara dan penggantian atomik. Pastikan penyimpanan gagal tidak merusak salinan terakhir.
   - **2026-12-21** SettingsStore menulis JSON ke file sementara unik di folder tujuan, flush ke disk, lalu File.Move untuk simpan pertama atau File.Replace untuk mengganti file lama. Uji sementara lulus untuk simpan pertama, penggantian, tujuan terkunci, pembatalan, dan pembersihan file sementara. Build 0 warning/error. Startup belum memanggil penyimpanan pengaturan.
   - Langkah berikutnya: Lanjut UI-04 untuk pembacaan pengaturan, pemulihan, dan restart.
-- [ ] **UI-04** Tangani startup pertama, JSON rusak, dan versi skema yang tidak didukung. Verifikasi hasil restart.
+- [✅] **UI-04** Tangani startup pertama, JSON rusak, dan versi skema yang tidak didukung. Verifikasi hasil restart.
+  - **2026-12-21** Startup membaca settings.json v1, memakai nilai awal untuk file yang belum ada dan field tidak valid, serta melindungi JSON rusak atau skema yang belum didukung dari penimpaan. Uji folder sementara lulus untuk startup pertama, buka ulang data v1, fallback per field, JSON rusak, versi hilang, versi tak didukung, dan perlindungan tulis. Dua startup WPF berakhir dengan exit code 0, tanpa mengubah pengaturan nyata. Build 0 warning/error.
+  - Langkah berikutnya: Lanjut UI-05 untuk overlay ringkas.
 - [ ] **UI-05** Buat overlay ringkas sekitar 340 × 36 DIP dengan CPU, GPU, RAM, label terbaca, dan angka lebar tetap.
 - [ ] **UI-06** Buat panel detail sekitar 440 × 250 DIP dengan tab Performance, Media, Focus, Shelf, Tasks, Prayer, serta tombol Sematkan dan Pengaturan.
 - [ ] **UI-07** Jadikan Performance halaman awal. Tampilkan halaman fitur sesuai tahap implementasinya.

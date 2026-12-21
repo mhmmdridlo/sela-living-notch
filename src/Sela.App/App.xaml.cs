@@ -13,13 +13,20 @@ public partial class App : Application
     private readonly ApplicationLifetime lifetime = new();
     private Task? shutdownTask;
 
+    internal SelaSettings Settings { get; private set; } = SelaSettings.Defaults;
+
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
 
         try
         {
-            LocalDataDirectory.EnsureExists();
+            var result = new SettingsStore().Load();
+            Settings = result.Settings;
+            if (result.Status is not (SettingsLoadStatus.Loaded or SettingsLoadStatus.Missing))
+            {
+                Trace.TraceWarning("Using default Sela settings: {0}. Existing file was preserved.", result.Status);
+            }
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
