@@ -1,14 +1,13 @@
 ﻿# Sela — Checklist Pengembangan MVP
 
-Folder proyek saat ini masih bernama nusa-rework. Nama folder yang dituju adalah sela.
 
 ## Aturan kerja untuk AI dan pengembang
 
 1. Baca `sela-mvp.md`, checklist ini, instruksi repo yang berlaku, dan berkas yang terkait sebelum mengubah proyek. Rancangan MVP menentukan lingkup. Jika sumber bertentangan, catat konflik dan minta keputusan bila penyelesaiannya mengubah lingkup.
-2. Direktori proyek adalah `C:\Users\dodow\OneDrive\Laboratory\nusa-rework`. Periksa lokasi kerja dan perubahan yang sudah ada. Pertahankan perubahan pengguna.
+2. Direktori proyek adalah `C:\Users\dodow\OneDrive\Laboratory\sela-living notch`. Periksa lokasi kerja dan perubahan yang sudah ada. Pertahankan perubahan pengguna.
 3. Verifikasi kondisi aktual dari berkas, diff, dan hasil perintah. Catatan rencana, jawaban AI, dan dugaan tentang API atau perangkat tidak membuktikan fitur bekerja. Sebelum memilih API atau versi yang belum ditetapkan, periksa dokumentasi resmi dan kompatibilitas lingkungan.
 4. Pilih item berikut yang dependensinya siap. Ubah menjadi 🚧 saat mulai dikerjakan. Jika terhambat, gunakan 🚧 hanya untuk pekerjaan yang memang sudah dimulai dan catat penghambat serta pemeriksaan berikutnya.
-5. Ubah menjadi [x] setelah kriteria item terpenuhi dan ada bukti relevan. Catat tanggal, ID item, bukti seperti build atau langkah uji manual, dan hasilnya. Build membuktikan kompilasi, sedangkan perilaku UI atau perangkat memerlukan pengujian yang sesuai. Pengujian yang belum dijalankan tetap terbuka.
+5. Ubah menjadi [✅] setelah kriteria item terpenuhi dan ada bukti relevan. Catat tanggal, ID item, bukti seperti build atau langkah uji manual, dan hasilnya. Build membuktikan kompilasi, sedangkan perilaku UI atau perangkat memerlukan pengujian yang sesuai. Pengujian yang belum dijalankan tetap terbuka.
 6. Saat melanjutkan sesi, baca log dan periksa kembali pekerjaan 🚧 sebelum memilih tugas baru. Jika hasil lama gagal diverifikasi atau terjadi regresi, buka kembali item dan catat alasannya.
 7. Catat keputusan teknis dan asumsi yang belum terverifikasi di log. Dapatkan arahan pengguna untuk perubahan lingkup, lalu selaraskan rancangan dan checklist. Jangan menganggap fitur referensi Nusa otomatis masuk MVP.
 
@@ -18,9 +17,10 @@ Folder proyek saat ini masih bernama nusa-rework. Nama folder yang dituju adalah
 | --- | --- |
 | `- [ ]` | Belum mulai |
 | `- [ ] 🚧` | Sedang dikerjakan atau sudah dimulai dan terhambat |
-| `- [x]` | Selesai dengan bukti |
+| `- [✅]` | Selesai dengan bukti |
 
-- [x] **DOC-01** Rancangan MVP dan checklist tersedia. Bukti ada di `sela-mvp.md` dan dokumen ini.
+- [✅] **DOC-01** Rancangan MVP dan checklist tersedia. Bukti ada di `sela-mvp.md` dan dokumen ini.
+- [✅] **DOC-02** README dan panduan kontribusi tersedia. Bukti ada di README.md dan CONTRIBUTING.md.
 
 Status awal pengembangan belum dimulai. Saat penyusunan checklist, direktori proyek hanya memperlihatkan dokumen rancangan.
 
