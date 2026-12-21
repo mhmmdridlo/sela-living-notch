@@ -4,6 +4,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Threading;
+using Sela.App.Features.Performance;
 using Sela.App.Platform;
 
 namespace Sela.App.Shell;
@@ -19,6 +20,11 @@ public partial class MainWindow : Window
 
     private readonly DispatcherTimer hoverOpenTimer = new() { Interval = TimeSpan.FromMilliseconds(180) };
     private readonly DispatcherTimer hoverCloseTimer = new() { Interval = TimeSpan.FromMilliseconds(350) };
+    private readonly DispatcherTimer performanceRefresh = new(DispatcherPriority.Background)
+    {
+        Interval = TimeSpan.FromMilliseconds(250)
+    };
+    private PerformanceFrame? displayedFrame;
     private HwndSource? windowSource;
     private DispatcherOperation? pendingPosition;
     private bool settingsOpen;
@@ -30,11 +36,46 @@ public partial class MainWindow : Window
         InitializeComponent();
         Loaded += (_, _) => PositionAtTop();
         DpiChanged += OnWindowDpiChanged;
+        IsVisibleChanged += OnVisibilityChanged;
+        performanceRefresh.Tick += OnPerformanceTick;
         hoverOpenTimer.Tick += OnHoverOpen;
         hoverCloseTimer.Tick += OnHoverClose;
     }
 
     private bool DetailsExpanded => DetailsPanel.Visibility == Visibility.Visible;
+
+    private void OnVisibilityChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        if (IsVisible)
+        {
+            UpdatePerformance();
+            performanceRefresh.Start();
+        }
+        else
+        {
+            performanceRefresh.Stop();
+        }
+    }
+
+    private void OnPerformanceTick(object? sender, EventArgs e) => UpdatePerformance();
+
+    private void UpdatePerformance()
+    {
+        var frame = ((App)Application.Current).Performance?.Latest;
+        if (frame is null || ReferenceEquals(frame, displayedFrame))
+        {
+            return;
+        }
+
+        displayedFrame = frame;
+        PerformanceText.Update(CpuValue, "CPU", frame.Latest.Cpu);
+        PerformanceText.Update(GpuValue, "GPU", frame.Latest.Gpu);
+        PerformanceText.Update(RamValue, "RAM", frame.Latest.Ram.Utilization);
+        if (DetailsExpanded)
+        {
+            PerformanceDetails.Update(frame);
+        }
+    }
 
     protected override void OnSourceInitialized(EventArgs e)
     {
@@ -120,6 +161,9 @@ public partial class MainWindow : Window
         hoverOpenTimer.Tick -= OnHoverOpen;
         hoverCloseTimer.Tick -= OnHoverClose;
         DpiChanged -= OnWindowDpiChanged;
+        IsVisibleChanged -= OnVisibilityChanged;
+        performanceRefresh.Stop();
+        performanceRefresh.Tick -= OnPerformanceTick;
         windowSource?.RemoveHook(OnDisplayConfigurationMessage);
         pendingPosition?.Abort();
         base.OnClosed(e);
@@ -200,6 +244,11 @@ public partial class MainWindow : Window
         }
 
         DetailsPanel.Visibility = expand ? Visibility.Visible : Visibility.Collapsed;
+        if (expand && displayedFrame is { } frame)
+        {
+            PerformanceDetails.Update(frame);
+        }
+
         Width = expand ? ExpandedWidth : CompactWidth;
         Height = expand ? ExpandedHeight : CompactHeight;
         AutomationProperties.SetName(SummaryButton, expand ? "Tutup panel detail" : "Buka panel detail");

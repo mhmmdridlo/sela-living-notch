@@ -15,7 +15,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Windows.Forms;System.Drawing" />
   </ItemGroup>
 
 </Project>

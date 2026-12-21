@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **32** | Dikerjakan: **1** | Belum mulai: **40**
+Selesai: **33** | Dikerjakan: **1** | Belum mulai: **39**
 
 ## Dokumentasi
 
@@ -114,7 +114,9 @@ Selesai: **32** | Dikerjakan: **1** | Belum mulai: **40**
 - [✅] **PERF-10** Isolasi kegagalan tiap metrik. Bedakan nilai 0% dari data yang tidak tersedia.
   - **2026-12-21** Sampler menangani kegagalan pembacaan CPU, GPU termasuk pencarian adapter, dan RAM secara terpisah. Hasil gagal tidak memiliki nilai dan tidak menghambat metrik lain. Nilai 0 persen tetap sah. Build 0 warning/error. Uji injeksi pada jalur capture lulus untuk kegagalan ketiga pembaca, pemulihan sampel berikutnya, status kosong, dan pembatalan yang tetap diteruskan.
   - Langkah berikutnya: Lanjut PERF-11 untuk nilai ringkas dan grafik riwayat 60 detik.
-- [ ] **PERF-11** Simpan riwayat 60 detik di memori. Gambar grafik 0–100% dengan celah pada sampel gagal dan tampilkan — pada ringkasan.
+- [✅] **PERF-11** Simpan riwayat 60 detik di memori. Gambar grafik 0–100% dengan celah pada sampel gagal dan tampilkan — pada ringkasan.
+  - **2026-12-21** Overlay menampilkan persen CPU/GPU/RAM dari snapshot terbaru dan tanda pisah saat data kosong. Panel Performance menampilkan tiga grafik 60 detik pada skala tetap 0 sampai 100 persen dan kapasitas RAM GiB. Sampel invalid dan jeda sampling memutus garis. Dispatcher memperbarui UI saat overlay terlihat. Build 0 warning/error. Uji WPF memverifikasi tiga angka langsung, detail GiB, ukuran grafik, celah, sumbu tetap, dan pembedaan 0 persen dari data kosong.
+  - Langkah berikutnya: Lanjut PERF-12 untuk uji perubahan beban dan pembandingan tren dengan Task Manager.
 - [ ] **PERF-12** Uji perubahan beban CPU, RAM, dan GPU. Bandingkan tren GPU dengan Task Manager dan catat selisih yang terlihat.
 - [ ] **PERF-13** Verifikasi Keluar dari tray menghentikan sampler dan melepaskan penghitung serta event.
 
