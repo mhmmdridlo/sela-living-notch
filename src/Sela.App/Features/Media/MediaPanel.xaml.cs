@@ -1,4 +1,7 @@
-﻿using System.Windows;
+﻿using System.IO;
+using System.Windows;
+using System.Windows.Media.Imaging;
+using Windows.Media.Control;
 using System.Windows.Controls;
 
 namespace Sela.App.Features.Media;
@@ -40,11 +43,60 @@ public partial class MediaPanel : UserControl
                 MediaAvailability.Unavailable => "Sesi media Windows tidak tersedia.",
                 _ => "Menghubungkan sesi media Windows\u2026"
             };
+            UpdateTrack(state.Details);
             displayed = state;
         }
         finally
         {
             refreshing = false;
+        }
+    }
+
+    private void UpdateTrack(MediaDetails? details)
+    {
+        TrackPanel.Visibility = details is null ? Visibility.Collapsed : Visibility.Visible;
+        TrackTitle.Text = string.IsNullOrWhiteSpace(details?.Title) ? "Judul tidak tersedia" : details.Title;
+        TrackArtist.Text = details?.Artist ?? "";
+        TrackArtist.Visibility = string.IsNullOrWhiteSpace(TrackArtist.Text) ? Visibility.Collapsed : Visibility.Visible;
+        PlaybackText.Text = details?.Playback switch
+        {
+            GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing => "Sedang diputar",
+            GlobalSystemMediaTransportControlsSessionPlaybackStatus.Paused => "Dijeda",
+            GlobalSystemMediaTransportControlsSessionPlaybackStatus.Stopped => "Berhenti",
+            _ => ""
+        };
+        if (displayed?.Details?.Artwork is not { } oldArtwork || details?.Artwork is not { } newArtwork ||
+            !oldArtwork.AsSpan().SequenceEqual(newArtwork))
+        {
+            Artwork.Source = DecodeArtwork(details?.Artwork);
+        }
+
+        Artwork.Visibility = Artwork.Source is null ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private static BitmapImage? DecodeArtwork(byte[]? data)
+    {
+        if (data is null)
+        {
+            return null;
+        }
+
+        try
+        {
+            using var stream = new MemoryStream(data, writable: false);
+            var image = new BitmapImage();
+            image.BeginInit();
+            image.CacheOption = BitmapCacheOption.OnLoad;
+            image.DecodePixelWidth = 96;
+            image.StreamSource = stream;
+            image.EndInit();
+            image.Freeze();
+            return image;
+        }
+        catch (Exception error) when (error is IOException or NotSupportedException or ArgumentException
+            or System.Runtime.InteropServices.COMException)
+        {
+            return null;
         }
     }
 

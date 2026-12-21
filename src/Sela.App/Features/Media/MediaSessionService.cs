@@ -2,6 +2,8 @@
 using System.Runtime.InteropServices;
 using System.Threading.Channels;
 using Windows.Media.Control;
+using Windows.Storage.Streams;
+using Session = Windows.Media.Control.GlobalSystemMediaTransportControlsSession;
 
 namespace Sela.App.Features.Media;
 
@@ -15,7 +17,11 @@ internal enum MediaAvailability
 
 internal sealed record MediaSource(long Id, string Label, string ApplicationId = "");
 
-internal sealed record MediaState(MediaAvailability Availability, IReadOnlyList<MediaSource> Sources, long PreferredId, MediaSource? Active)
+internal sealed record MediaDetails(string Title, string Artist, byte[]? Artwork,
+    GlobalSystemMediaTransportControlsSessionPlaybackStatus? Playback);
+
+internal sealed record MediaState(MediaAvailability Availability, IReadOnlyList<MediaSource> Sources,
+    long PreferredId, MediaSource? Active, MediaDetails? Details = null)
 {
     internal static MediaState Empty(MediaAvailability availability) => new(availability, [], 0, null);
 }
@@ -59,11 +65,38 @@ internal sealed class MediaSessionService
     {
         var known = new Dictionary<(string AppId, int Occurrence), MediaSource>();
         long nextId = 0;
+        Session? observed = null;
 
         void OnSessionsChanged(GlobalSystemMediaTransportControlsSessionManager sender, SessionsChangedEventArgs args) =>
             changes.Writer.TryWrite(true);
         void OnCurrentSessionChanged(GlobalSystemMediaTransportControlsSessionManager sender, CurrentSessionChangedEventArgs args) =>
             changes.Writer.TryWrite(true);
+
+        void OnMediaPropertiesChanged(Session sender, MediaPropertiesChangedEventArgs args) =>
+            changes.Writer.TryWrite(true);
+        void OnPlaybackInfoChanged(Session sender, PlaybackInfoChangedEventArgs args) =>
+            changes.Writer.TryWrite(true);
+
+        void ObserveSession(Session? session)
+        {
+            if (Equals(session, observed))
+            {
+                return;
+            }
+
+            if (observed is not null)
+            {
+                observed.MediaPropertiesChanged -= OnMediaPropertiesChanged;
+                observed.PlaybackInfoChanged -= OnPlaybackInfoChanged;
+            }
+
+            observed = session;
+            if (observed is not null)
+            {
+                observed.MediaPropertiesChanged += OnMediaPropertiesChanged;
+                observed.PlaybackInfoChanged += OnPlaybackInfoChanged;
+            }
+        }
 
         manager.SessionsChanged += OnSessionsChanged;
         try
@@ -113,9 +146,15 @@ internal sealed class MediaSessionService
                         var currentSource = currentIndex >= 0 ? sources[currentIndex] : sources.FirstOrDefault(source =>
                             string.Equals(source.ApplicationId, current?.SourceAppUserModelId, StringComparison.OrdinalIgnoreCase));
                         var active = selected ?? currentSource ?? sources.FirstOrDefault();
+                        var activeIndex = Array.IndexOf(sources, active);
+                        var session = selected is null && currentSource is not null && current is not null
+                            ? current : activeIndex >= 0 ? sessions[activeIndex] : null;
+                        ObserveSession(session);
+                        var details = session is null
+                            ? null : await ReadDetailsAsync(session, cancellationToken).ConfigureAwait(false);
                         Volatile.Write(ref state, new MediaState(
                             sources.Length == 0 ? MediaAvailability.NoSessions : MediaAvailability.Available,
-                            Array.AsReadOnly(sources), selected?.Id ?? 0, active));
+                            Array.AsReadOnly(sources), selected?.Id ?? 0, active, details));
                     }
                     catch (Exception error) when (IsMediaAccessError(error))
                     {
@@ -128,12 +167,43 @@ internal sealed class MediaSessionService
             finally
             {
                 manager.CurrentSessionChanged -= OnCurrentSessionChanged;
+                ObserveSession(null);
             }
         }
         finally
         {
             manager.SessionsChanged -= OnSessionsChanged;
         }
+    }
+
+    private static async Task<MediaDetails> ReadDetailsAsync(Session session, CancellationToken cancellationToken)
+    {
+        var playback = session.GetPlaybackInfo()?.PlaybackStatus;
+        var properties = await session.TryGetMediaPropertiesAsync().AsTask(cancellationToken).ConfigureAwait(false);
+        byte[]? artwork = null;
+        if (properties?.Thumbnail is { } thumbnail)
+        {
+            try
+            {
+                using var stream = await thumbnail.OpenReadAsync().AsTask(cancellationToken).ConfigureAwait(false);
+                if (stream.Size is > 0 and <= 2 * 1024 * 1024)
+                {
+                    using var reader = new DataReader(stream);
+                    var size = (uint)stream.Size;
+                    if (await reader.LoadAsync(size).AsTask(cancellationToken).ConfigureAwait(false) == size)
+                    {
+                        artwork = new byte[size];
+                        reader.ReadBytes(artwork);
+                    }
+                }
+            }
+            catch (Exception error) when (IsMediaAccessError(error) || error is System.IO.IOException)
+            {
+                Trace.TraceWarning("Could not read media artwork: {0}", error.Message);
+            }
+        }
+
+        return new MediaDetails(properties?.Title ?? "", properties?.Artist ?? "", artwork, playback);
     }
 
     private static bool IsMediaAccessError(Exception error) =>
