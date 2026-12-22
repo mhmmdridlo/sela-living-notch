@@ -9,6 +9,7 @@ public sealed class PerformanceChart : Control
     private const double WindowSeconds = 60;
     private const double MaximumContinuousInterval = 2.5;
     private static readonly Pen GridPen = CreateGridPen();
+    private static readonly Brush PlotBackground = new SolidColorBrush(Color.FromRgb(21, 28, 41));
     private IReadOnlyList<Point?> points = [];
 
     internal void Update(PerformanceFrame frame, Func<PerformanceSnapshot, MetricReading> select)
@@ -60,7 +61,7 @@ public sealed class PerformanceChart : Control
         }
 
         var area = new Rect(2, 2, ActualWidth - 4, ActualHeight - 4);
-        drawingContext.DrawRectangle(Brushes.WhiteSmoke, GridPen, area);
+        drawingContext.DrawRectangle(PlotBackground, GridPen, area);
         drawingContext.DrawLine(GridPen, new Point(area.Left, area.Top + area.Height / 2),
             new Point(area.Right, area.Top + area.Height / 2));
 
@@ -90,7 +91,7 @@ public sealed class PerformanceChart : Control
 
     private static Pen CreateGridPen()
     {
-        var pen = new Pen(new SolidColorBrush(Color.FromRgb(208, 220, 226)), 1);
+        var pen = new Pen(new SolidColorBrush(Color.FromRgb(59, 80, 103)), 1);
         pen.Freeze();
         return pen;
     }

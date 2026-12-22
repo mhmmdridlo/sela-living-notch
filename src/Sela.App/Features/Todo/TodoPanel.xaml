@@ -20,8 +20,19 @@
                         <CheckBox DockPanel.Dock="Left" Margin="0,0,5,0"
                                   IsChecked="{Binding IsCompleted, Mode=OneWay}"
                                   AutomationProperties.Name="{Binding Title}" Click="OnCompleted" />
-                        <TextBlock DockPanel.Dock="Right" Margin="7,0,0,0" Foreground="#526475" Text="{Binding ScheduleLabel}" />
-                        <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock DockPanel.Dock="Right" Margin="7,0,0,0" Foreground="{StaticResource SelaOverlayLabel}" Text="{Binding ScheduleLabel}" />
+                        <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsCompleted}" Value="True">
+                                            <Setter Property="TextDecorations" Value="Strikethrough" />
+                                            <Setter Property="Foreground" Value="{StaticResource SelaOverlayLabel}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
                     </DockPanel>
                 </DataTemplate>
             </ListBox.ItemTemplate>

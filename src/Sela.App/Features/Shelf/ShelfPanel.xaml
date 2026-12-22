@@ -3,21 +3,38 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              AllowDrop="True" DragOver="OnFileDragOver" Drop="OnFileDrop">
     <DockPanel Margin="8,5" Background="Transparent">
-        <TextBlock x:Name="StatusText" DockPanel.Dock="Top" Margin="0,0,0,4" TextWrapping="Wrap"
-                   Text="Seret file dari Explorer ke Shelf." />
+        <TextBlock x:Name="StatusText" DockPanel.Dock="Top" Margin="0,0,0,4" TextWrapping="Wrap">
+            <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                    <Style.Triggers>
+                        <Trigger Property="Text" Value="">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
         <Button x:Name="RemoveButton" DockPanel.Dock="Bottom" HorizontalAlignment="Left" Content="Hapus referensi"
                 Padding="7,2" Margin="0,5,0,0" IsEnabled="False" Click="OnRemove" />
-        <ListBox x:Name="FileList" SelectionChanged="OnSelectionChanged" HorizontalContentAlignment="Stretch"
+        <Grid>
+            <Grid x:Name="DropTarget" IsHitTestVisible="False">
+                <Rectangle RadiusX="7" RadiusY="7" Stroke="{StaticResource SelaOverlayLabel}"
+                           StrokeThickness="1" StrokeDashArray="4,4" Fill="{StaticResource SelaOverlaySurface}" />
+                <TextBlock Text="Jatuhkan file di sini" HorizontalAlignment="Center"
+                           VerticalAlignment="Center" Foreground="{StaticResource SelaAccent}" />
+            </Grid>
+            <ListBox x:Name="FileList" SelectionChanged="OnSelectionChanged" HorizontalContentAlignment="Stretch"
                  AutomationProperties.Name="File di Shelf" PreviewMouseLeftButtonDown="OnDragStart" PreviewMouseLeftButtonUp="OnDragEnd" PreviewMouseMove="OnDragMove">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <DockPanel>
-                        <TextBlock DockPanel.Dock="Right" Text="{Binding AvailabilityLabel}" Margin="8,0,0,0"
-                                   Foreground="#835027" />
-                        <TextBlock Text="{Binding Path}" ToolTip="{Binding Path}" TextTrimming="CharacterEllipsis" />
-                    </DockPanel>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding AvailabilityLabel}" Margin="8,0,0,0"
+                                   Foreground="{StaticResource SelaWarning}" />
+                            <TextBlock Text="{Binding Path}" ToolTip="{Binding Path}" TextTrimming="CharacterEllipsis" />
+                        </DockPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
     </DockPanel>
 </UserControl>

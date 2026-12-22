@@ -17,7 +17,7 @@
         <Grid.Resources>
             <Style TargetType="TextBlock">
                 <Setter Property="VerticalAlignment" Value="Center" />
-                <Setter Property="Foreground" Value="#17212B" />
+                <Setter Property="Foreground" Value="{StaticResource SelaOverlayForeground}" />
             </Style>
             <Style TargetType="performance:PerformanceChart">
                 <Setter Property="Margin" Value="4,3,0,3" />
@@ -27,15 +27,15 @@
 
         <TextBlock Text="CPU" FontWeight="SemiBold" />
         <TextBlock x:Name="CpuReading" Grid.Column="1" Text="&#x2014;" />
-        <performance:PerformanceChart x:Name="CpuChart" Grid.Column="2" Foreground="#185C96" />
+        <performance:PerformanceChart x:Name="CpuChart" Grid.Column="2" Foreground="{StaticResource SelaFocus}" />
 
         <TextBlock Grid.Row="1" Text="GPU" FontWeight="SemiBold" />
         <TextBlock x:Name="GpuReading" Grid.Row="1" Grid.Column="1" Text="&#x2014;" />
-        <performance:PerformanceChart x:Name="GpuChart" Grid.Row="1" Grid.Column="2" Foreground="#0B7566" />
+        <performance:PerformanceChart x:Name="GpuChart" Grid.Row="1" Grid.Column="2" Foreground="{StaticResource SelaAccent}" />
 
         <TextBlock Grid.Row="2" Text="RAM" FontWeight="SemiBold" />
         <TextBlock x:Name="RamReading" Grid.Row="2" Grid.Column="1" Text="&#x2014;" />
-        <performance:PerformanceChart x:Name="RamChart" Grid.Row="2" Grid.Column="2" Foreground="#805117" />
+        <performance:PerformanceChart x:Name="RamChart" Grid.Row="2" Grid.Column="2" Foreground="{StaticResource SelaWarning}" />
 
         <TextBlock Grid.Row="3" Grid.ColumnSpan="3" Text="60 detik terakhir &#xB7; 0&#x2013;100%"
                    FontSize="11" Margin="0,6,0,0" HorizontalAlignment="Right" />

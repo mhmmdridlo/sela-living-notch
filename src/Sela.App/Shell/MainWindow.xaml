@@ -10,10 +10,29 @@
         Title="Sela" Width="340" Height="36"
         WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True"
         Background="Transparent" Topmost="True" ShowActivated="False"
-        UseLayoutRounding="True">
+        UseLayoutRounding="True" FontFamily="Segoe UI" Foreground="{StaticResource SelaOverlayForeground}">
+    <Window.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource OverlayButtonBase}" />
+        <Style TargetType="ToggleButton" BasedOn="{StaticResource OverlayButtonBase}">
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Foreground" Value="{StaticResource SelaAccent}" />
+                    <Setter Property="BorderBrush" Value="{StaticResource SelaAccent}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Foreground" Value="#17212B" />
+        </Style>
+        <Style TargetType="ListBox">
+            <Setter Property="Background" Value="{StaticResource SelaCard}" />
+            <Setter Property="Foreground" Value="{StaticResource SelaOverlayForeground}" />
+            <Setter Property="BorderBrush" Value="{StaticResource SelaOverlayBorder}" />
+        </Style>
+    </Window.Resources>
     <Border Background="{StaticResource SelaOverlaySurface}"
             BorderBrush="{StaticResource SelaOverlayBorder}" BorderThickness="1"
-            CornerRadius="9" Padding="12,0">
+            CornerRadius="11" Padding="12,0">
         <DockPanel LastChildFill="True">
             <Button x:Name="SummaryButton" DockPanel.Dock="Top" Height="34"
                     ContentTemplate="{x:Null}" Click="ToggleDetails"
@@ -62,21 +81,24 @@
             </Button>
             <DockPanel x:Name="DetailsPanel" Visibility="Collapsed" Margin="0,4,0,10">
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal"
-                            HorizontalAlignment="Right" Margin="0,0,0,8">
+                            HorizontalAlignment="Right" Margin="0,0,0,5">
                     <ToggleButton x:Name="PinButton" Content="Sematkan" Checked="OnPinChanged" Unchecked="OnPinChanged"
                                   Padding="9,3" Margin="0,0,6,0" />
                     <Button Content="Pengaturan" Padding="9,3" Click="OpenSettings" />
                 </StackPanel>
 
-                <TabControl SelectedIndex="0">
-                    <TabControl.Resources>
-                        <Style x:Key="UnavailableFeatureTab" TargetType="TabItem">
-                            <Setter Property="IsEnabled" Value="False" />
-                            <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
-                            <Setter Property="ToolTip" Value="Modul belum tersedia." />
-                            <Setter Property="AutomationProperties.HelpText" Value="Modul belum tersedia." />
-                        </Style>
-                    </TabControl.Resources>
+                <TabControl SelectedIndex="0" ItemContainerStyle="{StaticResource OverlayTab}">
+                    <TabControl.Template>
+                        <ControlTemplate TargetType="TabControl">
+                            <DockPanel KeyboardNavigation.TabNavigation="Local">
+                                <TabPanel DockPanel.Dock="Top" IsItemsHost="True" Margin="0,0,0,5" />
+                                <Border Background="{StaticResource SelaCard}" BorderBrush="{StaticResource SelaOverlayBorder}"
+                                        BorderThickness="1" CornerRadius="7">
+                                    <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" />
+                                </Border>
+                            </DockPanel>
+                        </ControlTemplate>
+                    </TabControl.Template>
                     <TabItem Header="Performance">
                         <performance:PerformancePanel x:Name="PerformanceDetails" />
                     </TabItem>
