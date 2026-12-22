@@ -88,6 +88,27 @@ public partial class ShelfPanel : UserControl
         FileList.SelectedItem = files.FirstOrDefault(file => file.Path == selected);
     }
 
+    private void OnSelectionChanged(object sender, SelectionChangedEventArgs e) =>
+        RemoveButton.IsEnabled = shelf is not null && FileList.SelectedItem is ShelfFile;
+
+    private void OnRemove(object sender, RoutedEventArgs e)
+    {
+        if (shelf is not { } list || FileList.SelectedItem is not ShelfFile file)
+        {
+            return;
+        }
+
+        try
+        {
+            list.Remove(file.Path);
+            Update(list);
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            StatusText.Text = "Referensi gagal dihapus. Coba lagi.";
+        }
+    }
+
     private void OnDragStart(object sender, MouseButtonEventArgs e)
     {
         var container = e.OriginalSource is DependencyObject visual

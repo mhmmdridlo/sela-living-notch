@@ -17,6 +17,10 @@ internal sealed class ShelfList(ShelfStore store)
 
         return accepted.Length;
     }
+
+    internal void Remove(string path) =>
+        Paths = store.Change(paths => paths.Where(item =>
+            !string.Equals(item, path, StringComparison.OrdinalIgnoreCase)).ToArray());
 }
 
 internal sealed record ShelfFile(string Path, bool? Available)

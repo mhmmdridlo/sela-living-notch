@@ -109,7 +109,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 - [✅] **SHELF-02** Simpan referensi secara lokal dan pulihkan daftar setelah restart.
 - [✅] **SHELF-03** Tampilkan status saat path hilang atau dipindahkan. Pastikan item lain tetap bisa dipakai.
 - [✅] **SHELF-04** Implementasikan drag-out ke Explorer dengan menawarkan efek salin.
-- [ ] **SHELF-05** Implementasikan hapus entri dan verifikasi file asal tetap ada.
+- [✅] **SHELF-05** Implementasikan hapus entri dan verifikasi file asal tetap ada.
 - [ ] **SHELF-06** Uji drop beberapa file, drag-out, path hilang, serta pembatalan drag.
 
 ## Prayer
@@ -193,3 +193,4 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-22 | SHELF-02 | Shelf memuat dan menyimpan daftar path di shelf.json lokal melalui penyimpanan JSON atomik. Uji pemulihan lewat store baru, perubahan lintas instance, dan proteksi file rusak lulus. Build 0 warning/error. | Lanjut status path hilang. |
 | 2026-12-22 | SHELF-03 | Shelf memberi status Tidak ditemukan pada path yang tidak dapat diakses dan memeriksa ulang di latar belakang saat tab terlihat. Path dipertahankan dan item lain tetap tersedia. Uji file dipindah, file lain tidak terdampak, dan path asal dipulihkan lulus. Build 0 warning/error. | Lanjut drag-out dengan efek salin. |
 | 2026-12-22 | SHELF-04 | Shelf mengirim FileDrop ketika item diseret melewati ambang gerak Windows. Hanya efek Copy ditawarkan, dan path yang hilang tidak dapat diseret. Uji payload FileDrop, path hilang, dan file asal tidak berubah lulus. Build 0 warning/error. | Lanjut penghapusan referensi. |
+| 2026-12-22 | SHELF-05 | Tombol Hapus referensi menghapus entri terpilih dari shelf.json. Path tersedia dan path hilang dapat dihapus. Uji baca ulang daftar dan pemeriksaan isi file asal membuktikan file tidak berubah. Build 0 warning/error. | Lanjut uji integrasi drop, salin, dan pembatalan. |

@@ -5,7 +5,9 @@
     <DockPanel Margin="8,5" Background="Transparent">
         <TextBlock x:Name="StatusText" DockPanel.Dock="Top" Margin="0,0,0,4" TextWrapping="Wrap"
                    Text="Seret file dari Explorer ke Shelf." />
-        <ListBox x:Name="FileList" HorizontalContentAlignment="Stretch"
+        <Button x:Name="RemoveButton" DockPanel.Dock="Bottom" HorizontalAlignment="Left" Content="Hapus referensi"
+                Padding="7,2" Margin="0,5,0,0" IsEnabled="False" Click="OnRemove" />
+        <ListBox x:Name="FileList" SelectionChanged="OnSelectionChanged" HorizontalContentAlignment="Stretch"
                  AutomationProperties.Name="File di Shelf" PreviewMouseLeftButtonDown="OnDragStart" PreviewMouseLeftButtonUp="OnDragEnd" PreviewMouseMove="OnDragMove">
             <ListBox.ItemTemplate>
                 <DataTemplate>
