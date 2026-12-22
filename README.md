@@ -41,6 +41,12 @@ Buka tab **Shelf** dan klik **Sematkan** agar panel tetap terbuka saat bekerja d
 
 **Hapus referensi** hanya menghapus entri dari Shelf. Jika file pindah atau hilang, Shelf menandai path lamanya sebagai **Tidak ditemukan**.
 
+## Mencoba Prayer
+
+Buka **Pengaturan → Prayer**, pilih Jakarta, Makassar, atau Jayapura, lalu pilih metode dan simpan. Tab **Prayer** menampilkan lima waktu salat dalam zona kota, salat berikutnya, dan hitung mundur. Jadwal dihitung di PC tanpa koneksi internet saat aplikasi berjalan.
+
+Centang **Ingatkan saat waktu salat** jika ingin notifikasi selama Sela aktif. Jika Windows kembali aktif setelah waktu salat, Sela masih dapat mengingatkan selama 15 menit setelah jadwal. [Rancangan dan hasil pembandingan jadwal](sela-mvp.md#pembandingan-jadwal-prayer)
+
 ## Dokumentasi
 
 - [Rancangan MVP](sela-mvp.md) memuat arsitektur, struktur folder, dan batas lingkup.

@@ -120,7 +120,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 - [✅] **PRAYER-04** Hitung ulang saat tanggal di kota pilihan berubah atau ketika kota maupun metode diganti.
 - [✅] **PRAYER-05** Tambahkan pengaturan pengingat dan cegah pengingat yang sama muncul dua kali setelah sleep/resume.
 - [✅] **PRAYER-06** Uji pergantian Isya ke Subuh berikutnya dan zona waktu kota yang berbeda dari zona waktu PC.
-- [ ] **PRAYER-07** Bandingkan hasil dengan jadwal rujukan untuk kota, tanggal, zona waktu, dan metode yang sama. Catat sumber dan hasil sebelum rilis.
+- [✅] **PRAYER-07** Bandingkan hasil dengan jadwal rujukan untuk kota, tanggal, zona waktu, dan metode yang sama. Catat sumber dan hasil sebelum rilis.
 
 ## Integrasi dan penerimaan MVP
 
@@ -201,3 +201,4 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-22 | PRAYER-04 | Jadwal harian di-cache berdasarkan kota, metode, dan tanggal setempat. Hitung mundur diperbarui tanpa menghitung ulang jadwal setiap tick. Uji pemakaian cache serta invalidasi saat kota, metode, dan tanggal kota berubah lulus. Build 0 warning/error. | Lanjut pengingat salat opsional. |
 | 2026-12-22 | PRAYER-05 | Pengingat opsional di Pengaturan hanya aktif dengan kota dan metode valid. Waktu yang terlewat dapat diingatkan hingga 15 menit setelah jadwal. Klaim disimpan atomik per kota, tanggal, dan salat. Uji jendela pengingat, simulasi resume, pembukaan ulang ledger tanpa duplikat, dan hari berikutnya lulus. Build 0 warning/error. Sleep fisik belum diuji. | Lanjut uji Isya ke Subuh serta zona kota yang berbeda. |
 | 2026-12-22 | PRAYER-06 | Uji jadwal Jayapura melewati Isya dan tengah malam memastikan Subuh berikutnya tetap sama sambil hitung mundur berkurang. Zona kota WIT berganti hari ketika WIB masih tanggal sebelumnya. Panel WPF menampilkan lima baris, tanggal kota, dan Subuh berikutnya. Uji tanpa mengubah zona sistem. | Lanjut pembandingan dengan jadwal rujukan. |
+| 2026-12-22 | PRAYER-07 | Dibandingkan 60 waktu AlAdhan dengan koordinat, zona, metode, dan tanggal yang sama: tiga kota, dua tanggal, dua metode, dan lima salat. 55 waktu identik, lima lebih lambat satu menit, dan seluruhnya memenuhi toleransi dua menit. Selisih dirinci di rancangan. Startup dan shutdown Sela lulus. README memuat cara mencoba Prayer. | Lanjut pengujian integrasi MVP. |
