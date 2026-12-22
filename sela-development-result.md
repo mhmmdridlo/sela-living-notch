@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **68** | Dikerjakan: **1** | Belum mulai: **4**
+Selesai: **69** | Dikerjakan: **1** | Belum mulai: **3**
 
 ## Dokumentasi
 
@@ -240,7 +240,9 @@ Selesai: **68** | Dikerjakan: **1** | Belum mulai: **4**
 - [✅] **QA-03** Uji kegagalan satu integrasi Windows saat fitur lain sedang digunakan.
   - **2026-12-23** Uji aplikasi nyata dengan pembatasan sandbox membuat integrasi sesi media Windows berstatus Unavailable. Tab Media menampilkan status tidak tersedia, sementara angka RAM tetap diperbarui dan Pomodoro tetap berjalan. Shutdown normal.
   - Langkah berikutnya: Lanjut uji persistensi dan riwayat setelah restart.
-- [ ] **QA-04** Verifikasi data persisten pulih setelah restart dan riwayat performa mulai ulang sesuai rancangan.
+- [✅] **QA-04** Verifikasi data persisten pulih setelah restart dan riwayat performa mulai ulang sesuai rancangan.
+  - **2026-12-23** Dua proses WPF terpisah memakai direktori data terisolasi. Proses baru memulihkan pengaturan overlay/Pomodoro/Prayer, tugas yang dicentang, serta referensi Shelf. Pomodoro mulai idle dan riwayat performa hanya memuat sampel baru. Build 0 warning/error.
+  - Langkah berikutnya: Lanjut verifikasi build dan lingkungan Windows.
 - [ ] **QA-05** Jalankan build dan uji manual pada Windows 10 dan 11 x64 sejauh lingkungan tersedia. Catat lingkungan yang belum tersedia.
 - [ ] **QA-06** Periksa DPI campuran, perubahan area kerja, monitor dicabut, sleep/resume, dan shutdown dari tray.
 - [ ] **QA-07** Tinjau perubahan terhadap rancangan. Catat bukti tiap item selesai dan pekerjaan yang masih terbuka sebelum menandai MVP selesai.
