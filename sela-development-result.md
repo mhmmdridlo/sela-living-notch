@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **66** | Dikerjakan: **1** | Belum mulai: **6**
+Selesai: **67** | Dikerjakan: **1** | Belum mulai: **5**
 
 ## Dokumentasi
 
@@ -234,7 +234,9 @@ Selesai: **66** | Dikerjakan: **1** | Belum mulai: **6**
 - [✅] **QA-01** Verifikasi keenam halaman dapat dibuka dari overlay dan Performance tetap menjadi halaman awal.
   - **2026-12-23** Uji WPF membuka overlay dari ringkasan, memverifikasi Performance terpilih pertama, lalu menavigasi keenam tab dan memastikan konten masing-masing terlihat serta memiliki ukuran aktual. Build 0 warning/error dan shutdown normal.
   - Langkah berikutnya: Lanjut uji pengingat bersamaan.
-- [ ] **QA-02** Uji Pomodoro, tugas, dan salat yang jatuh tempo berdekatan. Pastikan pengingat aktif di tray dan statusnya tidak saling menimpa.
+- [✅] **QA-02** Uji Pomodoro, tugas, dan salat yang jatuh tempo berdekatan. Pastikan pengingat aktif di tray dan statusnya tidak saling menimpa.
+  - **2026-12-23** Ditemukan tiga pengingat memakai satu ikon yang sebelumnya menampilkan banner langsung. Antrean FIFO menunggu penutupan banner dengan fallback 30 detik. Uji ketiga layanan di dispatcher pada tenggat sama menghasilkan tiga status independen, satu pengiriman tray pada satu waktu, urutan terjaga, dan tanpa duplikat. Tampilan banner aktual tidak diamati.
+  - Langkah berikutnya: Lanjut isolasi kegagalan integrasi Windows.
 - [ ] **QA-03** Uji kegagalan satu integrasi Windows saat fitur lain sedang digunakan.
 - [ ] **QA-04** Verifikasi data persisten pulih setelah restart dan riwayat performa mulai ulang sesuai rancangan.
 - [ ] **QA-05** Jalankan build dan uji manual pada Windows 10 dan 11 x64 sejauh lingkungan tersedia. Catat lingkungan yang belum tersedia.
