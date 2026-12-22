@@ -88,7 +88,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 
 ## Pomodoro
 
-- [ ] **FOCUS-01** Buat fase fokus dan istirahat dengan durasi valid yang dapat diubah dan dipulihkan setelah restart.
+- [✅] **FOCUS-01** Buat fase fokus dan istirahat dengan durasi valid yang dapat diubah dan dipulihkan setelah restart.
 - [ ] **FOCUS-02** Implementasikan mulai, jeda, lanjut, dan reset. Pertahankan sisa durasi saat jeda.
 - [ ] **FOCUS-03** Hitung sisa waktu dari tenggat. Tampilkan fase selesai sekali dan tunggu tindakan pengguna untuk memulai fase berikutnya.
 - [ ] **FOCUS-04** Uji keterlambatan UI dan resume setelah tenggat. Pastikan pengingat akhir fase tidak ganda.
@@ -178,3 +178,4 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-21 | MEDIA-04 | Tombol Putar/Jeda, Sebelumnya, dan Berikutnya memakai kemampuan sesi Windows. Aksi yang tidak didukung dinonaktifkan dan sesi dicek sebelum perintah dikirim. Build 0 warning/error. Uji tombol WPF pada playlist hening berhasil menjeda, memutar kembali, maju dan kembali lagu. | Lanjut MEDIA-05 untuk pembersihan sesi dan pemulihan saat sumber hilang. |
 | 2026-12-21 | MEDIA-05 | Handler metadata dan playback dilepas saat sesi diganti atau aplikasi keluar. Pembaruan lama ditolak, opsi manual direset saat sumber hilang, dan kontrol kembali ke mode otomatis. Perintah terikat pada sesi aktif dan dibatalkan saat shutdown. Build 0 warning/error. Uji Windows lulus untuk pindah sumber, event sumber lama, kembali ke sumber uji, penutupan sumber, fallback, dan penolakan perintah lama. | Lanjut MEDIA-06 untuk uji integrasi Media. |
 | 2026-12-21 | MEDIA-06 | Build 0 warning/error. Uji panel Media yang terlihat di WPF lulus pada playlist Windows hening: play/pause, next/previous, perpindahan sumber, pemutakhiran judul/artis/sampul, sampul kosong, sumber ditutup, fallback, dan perintah ke sumber lama ditolak. Simulasi memverifikasi kontrol nonaktif saat tidak didukung dan pesan tanpa sesi. Ketiga tombol muat pada panel detail. README memuat cara mencoba Media. | Lanjut FOCUS-01 untuk pengaturan fase Pomodoro. |
+| 2026-12-22 | FOCUS-01 | Pengaturan menampilkan durasi Fokus dan Istirahat. Keduanya memakai batas bilangan bulat 1 sampai 180 menit yang sama dengan pembacaan JSON. Build 0 warning/error. Uji dialog WPF mengonfirmasi nilai awal 25 dan 5, menolak 0 tanpa menulis file, lalu menyimpan dan membaca ulang 42 dan 7 menit melalui store baru. | Lanjut FOCUS-02 untuk kendali timer. |

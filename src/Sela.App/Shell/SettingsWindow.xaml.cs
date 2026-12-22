@@ -26,6 +26,8 @@ public partial class SettingsWindow : Window
             GpuAdapterDiscovery.Enumerate().Select(adapter => new Choice(adapter.Id, adapter.Label)),
             settings.Performance.GpuAdapterId);
         PositionSlider.Value = settings.Overlay.HorizontalPosition;
+        FocusMinutesInput.Text = settings.Pomodoro.FocusMinutes.ToString();
+        BreakMinutesInput.Text = settings.Pomodoro.BreakMinutes.ToString();
     }
 
     internal SelaSettings? SavedSettings { get; private set; }
@@ -38,10 +40,17 @@ public partial class SettingsWindow : Window
 
     private async void SaveSettings(object sender, RoutedEventArgs e)
     {
+        if (!TryReadDuration(FocusMinutesInput, out var focusMinutes) ||
+            !TryReadDuration(BreakMinutesInput, out var breakMinutes))
+        {
+            return;
+        }
+
         var updated = current with
         {
             Overlay = new OverlaySettings(((Choice)MonitorPicker.SelectedItem).Id, PositionSlider.Value),
-            Performance = new PerformanceSettings(((Choice)GpuPicker.SelectedItem).Id)
+            Performance = new PerformanceSettings(((Choice)GpuPicker.SelectedItem).Id),
+            Pomodoro = new PomodoroSettings(focusMinutes, breakMinutes)
         };
 
         SetSaving(true);
@@ -67,11 +76,25 @@ public partial class SettingsWindow : Window
         }
     }
 
+    private bool TryReadDuration(TextBox input, out int value)
+    {
+        if (int.TryParse(input.Text, out value) && PomodoroSettings.IsValidDuration(value))
+        {
+            return true;
+        }
+
+        SaveStatus.Text = "Durasi Pomodoro harus berupa bilangan bulat antara 1 dan 180 menit.";
+        SaveStatus.Visibility = Visibility.Visible;
+        input.Focus();
+        input.SelectAll();
+        return false;
+    }
+
     private void SetSaving(bool value)
     {
         saving = value;
         SaveButton.IsEnabled = CancelButton.IsEnabled = !value;
-        MonitorPicker.IsEnabled = GpuPicker.IsEnabled = PositionSlider.IsEnabled = !value;
+        MonitorPicker.IsEnabled = GpuPicker.IsEnabled = PositionSlider.IsEnabled = PomodoroFields.IsEnabled = !value;
     }
 
     private static void Populate(ComboBox picker, string defaultLabel, IEnumerable<Choice> choices, string? selectedId)
