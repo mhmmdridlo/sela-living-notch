@@ -124,7 +124,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 
 ## Integrasi dan penerimaan MVP
 
-- [ ] **QA-01** Verifikasi keenam halaman dapat dibuka dari overlay dan Performance tetap menjadi halaman awal.
+- [✅] **QA-01** Verifikasi keenam halaman dapat dibuka dari overlay dan Performance tetap menjadi halaman awal.
 - [ ] **QA-02** Uji Pomodoro, tugas, dan salat yang jatuh tempo berdekatan. Pastikan pengingat aktif di tray dan statusnya tidak saling menimpa.
 - [ ] **QA-03** Uji kegagalan satu integrasi Windows saat fitur lain sedang digunakan.
 - [ ] **QA-04** Verifikasi data persisten pulih setelah restart dan riwayat performa mulai ulang sesuai rancangan.
@@ -202,3 +202,4 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-22 | PRAYER-05 | Pengingat opsional di Pengaturan hanya aktif dengan kota dan metode valid. Waktu yang terlewat dapat diingatkan hingga 15 menit setelah jadwal. Klaim disimpan atomik per kota, tanggal, dan salat. Uji jendela pengingat, simulasi resume, pembukaan ulang ledger tanpa duplikat, dan hari berikutnya lulus. Build 0 warning/error. Sleep fisik belum diuji. | Lanjut uji Isya ke Subuh serta zona kota yang berbeda. |
 | 2026-12-22 | PRAYER-06 | Uji jadwal Jayapura melewati Isya dan tengah malam memastikan Subuh berikutnya tetap sama sambil hitung mundur berkurang. Zona kota WIT berganti hari ketika WIB masih tanggal sebelumnya. Panel WPF menampilkan lima baris, tanggal kota, dan Subuh berikutnya. Uji tanpa mengubah zona sistem. | Lanjut pembandingan dengan jadwal rujukan. |
 | 2026-12-22 | PRAYER-07 | Dibandingkan 60 waktu AlAdhan dengan koordinat, zona, metode, dan tanggal yang sama: tiga kota, dua tanggal, dua metode, dan lima salat. 55 waktu identik, lima lebih lambat satu menit, dan seluruhnya memenuhi toleransi dua menit. Selisih dirinci di rancangan. Startup dan shutdown Sela lulus. README memuat cara mencoba Prayer. | Lanjut pengujian integrasi MVP. |
+| 2026-12-23 | QA-01 | Uji WPF membuka overlay dari ringkasan, memverifikasi Performance terpilih pertama, lalu menavigasi keenam tab dan memastikan konten masing-masing terlihat serta memiliki ukuran aktual. Build 0 warning/error dan shutdown normal. | Lanjut uji pengingat bersamaan. |

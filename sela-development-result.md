@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **65** | Dikerjakan: **1** | Belum mulai: **7**
+Selesai: **66** | Dikerjakan: **1** | Belum mulai: **6**
 
 ## Dokumentasi
 
@@ -231,7 +231,9 @@ Selesai: **65** | Dikerjakan: **1** | Belum mulai: **7**
 
 ## Integrasi dan penerimaan MVP
 
-- [ ] **QA-01** Verifikasi keenam halaman dapat dibuka dari overlay dan Performance tetap menjadi halaman awal.
+- [✅] **QA-01** Verifikasi keenam halaman dapat dibuka dari overlay dan Performance tetap menjadi halaman awal.
+  - **2026-12-23** Uji WPF membuka overlay dari ringkasan, memverifikasi Performance terpilih pertama, lalu menavigasi keenam tab dan memastikan konten masing-masing terlihat serta memiliki ukuran aktual. Build 0 warning/error dan shutdown normal.
+  - Langkah berikutnya: Lanjut uji pengingat bersamaan.
 - [ ] **QA-02** Uji Pomodoro, tugas, dan salat yang jatuh tempo berdekatan. Pastikan pengingat aktif di tray dan statusnya tidak saling menimpa.
 - [ ] **QA-03** Uji kegagalan satu integrasi Windows saat fitur lain sedang digunakan.
 - [ ] **QA-04** Verifikasi data persisten pulih setelah restart dan riwayat performa mulai ulang sesuai rancangan.
