@@ -18,4 +18,8 @@
     <Using Remove="System.Windows.Forms;System.Drawing" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Adhan" Version="0.9.0" />
+  </ItemGroup>
+
 </Project>
