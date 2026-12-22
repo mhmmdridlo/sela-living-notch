@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **50** | Dikerjakan: **1** | Belum mulai: **22**
+Selesai: **51** | Dikerjakan: **1** | Belum mulai: **21**
 
 ## Dokumentasi
 
@@ -177,7 +177,9 @@ Selesai: **50** | Dikerjakan: **1** | Belum mulai: **22**
 - [✅] **TODO-04** Jadwalkan pengingat satu kali untuk tugas aktif dengan tanggal dan jam. Batalkan atau sesuaikan saat tugas selesai, dihapus, atau dijadwalkan ulang.
   - **2026-12-22** Pengingat tray berjalan selama Sela aktif dan hanya memproses tugas belum selesai dengan tanggal serta jam. Tugas batal ketika diselesaikan atau dihapus, dan perubahan jadwal dihormati. Uji tenggat, pemindaian ulang, dan jadwal ulang lulus. Build 0 warning/error. Status terkirim pada tahap ini masih di memori.
   - Langkah berikutnya: Lanjut persistensi pengingat.
-- [ ] **TODO-05** Simpan status pengingat. Uji restart dan sleep/resume tanpa pengingat ganda.
+- [✅] **TODO-05** Simpan status pengingat. Uji restart dan sleep/resume tanpa pengingat ganda.
+  - **2026-12-22** Status pengingat diklaim secara atomik sebelum notifikasi agar restart dan instance kedua tidak mengulanginya. Ubah judul mempertahankan status, ubah jadwal membuat pengingat baru, dan v1 lama tetap terbaca. Uji lompatan waktu saat resume, pembukaan ulang store, dua instance, dan jadwal ulang lulus. Build 0 warning/error. Sleep fisik belum diuji.
+  - Langkah berikutnya: Lanjut uji integrasi hari berganti dan beberapa jatuh tempo.
 - [ ] **TODO-06** Uji tugas tanpa jam, perubahan hari, dan beberapa tugas yang jatuh tempo berdekatan.
 
 ## Shelf

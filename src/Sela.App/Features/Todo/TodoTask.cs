@@ -1,6 +1,6 @@
 ﻿namespace Sela.App.Features.Todo;
 
-internal sealed record TodoTask(Guid Id, string Title, bool IsCompleted, DateOnly? Date, TimeOnly? Time)
+internal sealed record TodoTask(Guid Id, string Title, bool IsCompleted, DateOnly? Date, TimeOnly? Time, bool ReminderClaimed = false)
 {
     [System.Text.Json.Serialization.JsonIgnore]
     public string ScheduleLabel => (Date, Time) switch
@@ -14,7 +14,13 @@ internal sealed record TodoTask(Guid Id, string Title, bool IsCompleted, DateOnl
         new(Guid.NewGuid(), ValidateTitle(title), false, date, ValidateTime(date, time));
 
     internal TodoTask Edit(string title, DateOnly? date, TimeOnly? time) =>
-        this with { Title = ValidateTitle(title), Date = date, Time = ValidateTime(date, time) };
+        this with
+        {
+            Title = ValidateTitle(title),
+            Date = date,
+            Time = ValidateTime(date, time),
+            ReminderClaimed = ReminderClaimed && Date == date && Time == time
+        };
 
     private static string ValidateTitle(string title)
     {

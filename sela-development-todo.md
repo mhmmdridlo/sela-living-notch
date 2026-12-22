@@ -100,7 +100,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 - [✅] **TODO-02** Implementasikan tambah, ubah, centang selesai, dan hapus. Verifikasi perubahan bertahan setelah restart.
 - [✅] **TODO-03** Tampilkan Hari Ini. Urutkan tugas terjadwal berdasarkan jam dan pertahankan visibilitas tugas tanpa jam pada tanggalnya.
 - [✅] **TODO-04** Jadwalkan pengingat satu kali untuk tugas aktif dengan tanggal dan jam. Batalkan atau sesuaikan saat tugas selesai, dihapus, atau dijadwalkan ulang.
-- [ ] **TODO-05** Simpan status pengingat. Uji restart dan sleep/resume tanpa pengingat ganda.
+- [✅] **TODO-05** Simpan status pengingat. Uji restart dan sleep/resume tanpa pengingat ganda.
 - [ ] **TODO-06** Uji tugas tanpa jam, perubahan hari, dan beberapa tugas yang jatuh tempo berdekatan.
 
 ## Shelf
@@ -187,3 +187,4 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-22 | TODO-02 | Tab Tasks menyediakan tambah, ubah, centang, dan hapus dengan konfirmasi. tasks.json disimpan secara atomik dan perubahan antarproses dikunci. Uji store terisolasi lulus untuk CRUD, pembacaan ulang, perubahan dari instance lama, serta proteksi file rusak. Build 0 warning/error. | Lanjut tampilan Hari Ini. |
 | 2026-12-22 | TODO-03 | Tasks membuka tampilan Hari Ini dan menyediakan Semua. Urutan berdasarkan tanggal dan jam. Tugas tanpa jam tetap terlihat pada tanggalnya, dan tugas tanpa tanggal tersedia di Semua. Build 0 warning/error. Uji filter hari, urutan, dan tugas tanpa tanggal/jam lulus. | Lanjut pengingat jatuh tempo. |
 | 2026-12-22 | TODO-04 | Pengingat tray berjalan selama Sela aktif dan hanya memproses tugas belum selesai dengan tanggal serta jam. Tugas batal ketika diselesaikan atau dihapus, dan perubahan jadwal dihormati. Uji tenggat, pemindaian ulang, dan jadwal ulang lulus. Build 0 warning/error. Status terkirim pada tahap ini masih di memori. | Lanjut persistensi pengingat. |
+| 2026-12-22 | TODO-05 | Status pengingat diklaim secara atomik sebelum notifikasi agar restart dan instance kedua tidak mengulanginya. Ubah judul mempertahankan status, ubah jadwal membuat pengingat baru, dan v1 lama tetap terbaca. Uji lompatan waktu saat resume, pembukaan ulang store, dua instance, dan jadwal ulang lulus. Build 0 warning/error. Sleep fisik belum diuji. | Lanjut uji integrasi hari berganti dan beberapa jatuh tempo. |
