@@ -63,6 +63,10 @@ public partial class MainWindow : Window
     {
         var app = (App)Application.Current;
         MediaDetails.Update(app.Media);
+        if (app.Pomodoro is { } pomodoro)
+        {
+            FocusDetails.Update(pomodoro);
+        }
 
         UpdatePerformance();
     }

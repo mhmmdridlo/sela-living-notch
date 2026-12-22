@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **42** | Dikerjakan: **1** | Belum mulai: **30**
+Selesai: **43** | Dikerjakan: **1** | Belum mulai: **29**
 
 ## Dokumentasi
 
@@ -150,7 +150,9 @@ Selesai: **42** | Dikerjakan: **1** | Belum mulai: **30**
 - [✅] **FOCUS-01** Buat fase fokus dan istirahat dengan durasi valid yang dapat diubah dan dipulihkan setelah restart.
   - **2026-12-22** Pengaturan menampilkan durasi Fokus dan Istirahat. Keduanya memakai batas bilangan bulat 1 sampai 180 menit yang sama dengan pembacaan JSON. Build 0 warning/error. Uji dialog WPF mengonfirmasi nilai awal 25 dan 5, menolak 0 tanpa menulis file, lalu menyimpan dan membaca ulang 42 dan 7 menit melalui store baru.
   - Langkah berikutnya: Lanjut FOCUS-02 untuk kendali timer.
-- [ ] **FOCUS-02** Implementasikan mulai, jeda, lanjut, dan reset. Pertahankan sisa durasi saat jeda.
+- [✅] **FOCUS-02** Implementasikan mulai, jeda, lanjut, dan reset. Pertahankan sisa durasi saat jeda.
+  - **2026-12-22** Tab Focus menyediakan pilihan fase dan tombol Mulai, Jeda, Lanjut, serta Reset. Timer menyimpan sisa durasi saat dijeda dan pembaruan preferensi berlaku pada fase baru. Build 0 warning/error. Uji clock terkontrol lulus untuk alur kedua fase, sisa durasi saat jeda, lanjut, dan reset.
+  - Langkah berikutnya: Lanjut FOCUS-03 untuk penyelesaian fase dan pengingat.
 - [ ] **FOCUS-03** Hitung sisa waktu dari tenggat. Tampilkan fase selesai sekali dan tunggu tindakan pengguna untuk memulai fase berikutnya.
 - [ ] **FOCUS-04** Uji keterlambatan UI dan resume setelah tenggat. Pastikan pengingat akhir fase tidak ganda.
 - [ ] **FOCUS-05** Verifikasi keluar dari aplikasi menghentikan timer aktif dan durasi pilihan tetap tersimpan.
