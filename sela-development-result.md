@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **63** | Dikerjakan: **1** | Belum mulai: **9**
+Selesai: **64** | Dikerjakan: **1** | Belum mulai: **8**
 
 ## Dokumentasi
 
@@ -222,7 +222,9 @@ Selesai: **63** | Dikerjakan: **1** | Belum mulai: **9**
 - [✅] **PRAYER-05** Tambahkan pengaturan pengingat dan cegah pengingat yang sama muncul dua kali setelah sleep/resume.
   - **2026-12-22** Pengingat opsional di Pengaturan hanya aktif dengan kota dan metode valid. Waktu yang terlewat dapat diingatkan hingga 15 menit setelah jadwal. Klaim disimpan atomik per kota, tanggal, dan salat. Uji jendela pengingat, simulasi resume, pembukaan ulang ledger tanpa duplikat, dan hari berikutnya lulus. Build 0 warning/error. Sleep fisik belum diuji.
   - Langkah berikutnya: Lanjut uji Isya ke Subuh serta zona kota yang berbeda.
-- [ ] **PRAYER-06** Uji pergantian Isya ke Subuh berikutnya dan zona waktu kota yang berbeda dari zona waktu PC.
+- [✅] **PRAYER-06** Uji pergantian Isya ke Subuh berikutnya dan zona waktu kota yang berbeda dari zona waktu PC.
+  - **2026-12-22** Uji jadwal Jayapura melewati Isya dan tengah malam memastikan Subuh berikutnya tetap sama sambil hitung mundur berkurang. Zona kota WIT berganti hari ketika WIB masih tanggal sebelumnya. Panel WPF menampilkan lima baris, tanggal kota, dan Subuh berikutnya. Uji tanpa mengubah zona sistem.
+  - Langkah berikutnya: Lanjut pembandingan dengan jadwal rujukan.
 - [ ] **PRAYER-07** Bandingkan hasil dengan jadwal rujukan untuk kota, tanggal, zona waktu, dan metode yang sama. Catat sumber dan hasil sebelum rilis.
 
 ## Integrasi dan penerimaan MVP
