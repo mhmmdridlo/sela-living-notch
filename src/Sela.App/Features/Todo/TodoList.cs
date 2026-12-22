@@ -2,6 +2,8 @@
 
 internal sealed class TodoList(TodoStore store)
 {
+    private readonly Dictionary<Guid, (DateOnly? Date, TimeOnly? Time)> delivered = new();
+
     internal IReadOnlyList<TodoTask> Tasks { get; private set; } = store.Load();
 
     internal void Add(string title, DateOnly? date, TimeOnly? time) =>
@@ -20,5 +22,29 @@ internal sealed class TodoList(TodoStore store)
             .OrderBy(task => task.Date is null).ThenBy(task => task.Date)
             .ThenBy(task => task.Time is null).ThenBy(task => task.Time).ToArray();
 
-    private void Change(Func<TodoTask[], TodoTask[]> change) => Tasks = store.Change(change);
+    internal TodoTask[] TakeDue(DateTime localNow)
+    {
+        var due = Tasks.Where(task => !task.IsCompleted && task.Date is { } date && task.Time is { } time &&
+                date.ToDateTime(time) <= localNow && delivered.GetValueOrDefault(task.Id) != (task.Date, task.Time))
+            .OrderBy(task => task.Date).ThenBy(task => task.Time).ToArray();
+        foreach (var task in due)
+        {
+            delivered[task.Id] = (task.Date, task.Time);
+        }
+
+        return due;
+    }
+
+    private void Change(Func<TodoTask[], TodoTask[]> change)
+    {
+        Tasks = store.Change(change);
+        var scheduled = Tasks.ToDictionary(task => task.Id, task => (task.Date, task.Time));
+        foreach (var id in delivered.Keys.ToArray())
+        {
+            if (!scheduled.TryGetValue(id, out var timing) || delivered[id] != timing)
+            {
+                delivered.Remove(id);
+            }
+        }
+    }
 }

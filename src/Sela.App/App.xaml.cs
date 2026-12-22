@@ -67,6 +67,20 @@ public partial class App : Application
             tray.ShowReminder("Pomodoro Sela", phase == PomodoroPhase.Focus
                 ? "Fokus selesai. Mulai istirahat saat siap."
                 : "Istirahat selesai. Mulai fokus saat siap.")));
+        if (Todos is { } tasks)
+        {
+            OwnService(new TodoReminder(tasks, due =>
+            {
+                var titles = string.Join(", ", due.Take(3).Select(task =>
+                    task.Title.Length > 52 ? task.Title[..49] + "..." : task.Title));
+                if (due.Count > 3)
+                {
+                    titles += $" dan {due.Count - 3} lainnya";
+                }
+
+                tray.ShowReminder(due.Count == 1 ? "Tugas jatuh tempo" : $"{due.Count} tugas jatuh tempo", titles);
+            }));
+        }
     }
 
     internal Task SaveSettingsAsync(SelaSettings settings) =>
