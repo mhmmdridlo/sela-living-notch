@@ -35,6 +35,12 @@ Buka **Tasks** untuk melihat **Hari Ini**, lalu pilih **Semua** untuk melihat tu
 
 Tugas aktif dengan tanggal dan jam dapat memicu pengingat melalui system tray saat Sela berjalan. Tugas yang jatuh tempo pada pemeriksaan yang sama dirangkum dalam satu notifikasi. Data disimpan lokal di folder data Sela sebagai tasks.json.
 
+## Mencoba Shelf
+
+Buka tab **Shelf** dan klik **Sematkan** agar panel tetap terbuka saat bekerja di Explorer. Seret satu atau beberapa file ke daftar. Untuk menyalin file ke folder lain, seret entri Shelf ke folder tujuan. Tekan **Esc** saat menyeret untuk membatalkan.
+
+**Hapus referensi** hanya menghapus entri dari Shelf. Jika file pindah atau hilang, Shelf menandai path lamanya sebagai **Tidak ditemukan**.
+
 ## Dokumentasi
 
 - [Rancangan MVP](sela-mvp.md) memuat arsitektur, struktur folder, dan batas lingkup.

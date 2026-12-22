@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **57** | Dikerjakan: **1** | Belum mulai: **15**
+Selesai: **58** | Dikerjakan: **1** | Belum mulai: **14**
 
 ## Dokumentasi
 
@@ -201,7 +201,9 @@ Selesai: **57** | Dikerjakan: **1** | Belum mulai: **15**
 - [✅] **SHELF-05** Implementasikan hapus entri dan verifikasi file asal tetap ada.
   - **2026-12-22** Tombol Hapus referensi menghapus entri terpilih dari shelf.json. Path tersedia dan path hilang dapat dihapus. Uji baca ulang daftar dan pemeriksaan isi file asal membuktikan file tidak berubah. Build 0 warning/error.
   - Langkah berikutnya: Lanjut uji integrasi drop, salin, dan pembatalan.
-- [ ] **SHELF-06** Uji drop beberapa file, drag-out, path hilang, serta pembatalan drag.
+- [✅] **SHELF-06** Uji drop beberapa file, drag-out, path hilang, serta pembatalan drag.
+  - **2026-12-22** Uji integrasi WPF memakai drag-and-drop Windows antara dua jendela uji. Dua file diterima, drag-out hanya menawarkan Copy dan menghasilkan salinan dengan isi sama, Escape membatalkan tanpa salinan tambahan, status hilang berubah saat file dipindah, dan tombol hapus hanya menghilangkan referensi. File sumber tetap ada. Explorer tidak dipakai langsung sebagai jendela tujuan uji. README memuat cara menggunakan Shelf.
+  - Langkah berikutnya: Lanjut modul Prayer.
 
 ## Prayer
 
