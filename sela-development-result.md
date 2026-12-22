@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **60** | Dikerjakan: **1** | Belum mulai: **12**
+Selesai: **61** | Dikerjakan: **1** | Belum mulai: **11**
 
 ## Dokumentasi
 
@@ -213,7 +213,9 @@ Selesai: **60** | Dikerjakan: **1** | Belum mulai: **12**
 - [✅] **PRAYER-02** Siapkan daftar awal kota Indonesia. Simpan pilihan kota, koordinat, zona waktu kota, dan metode perhitungan.
   - **2026-12-22** Pengaturan menyediakan Jakarta, Makassar, dan Jayapura serta dua metode. Penyimpanan settings.json v1 menyertakan ID, koordinat, zona Windows, serta metode. Uji round-trip Makassar dan MWL dengan zona UTC+8 lulus. Build 0 warning/error.
   - Langkah berikutnya: Lanjut panel jadwal dan hitung mundur.
-- [ ] **PRAYER-03** Tampilkan Subuh, Zuhur, Asar, Magrib, dan Isya, serta salat berikutnya dan hitung mundur.
+- [✅] **PRAYER-03** Tampilkan Subuh, Zuhur, Asar, Magrib, dan Isya, serta salat berikutnya dan hitung mundur.
+  - **2026-12-22** Tab Prayer menampilkan kelima waktu berdasarkan zona kota, salat berikutnya, dan hitung mundur. Jika kota belum dipilih, panel memberikan petunjuk Pengaturan. Uji jadwal, waktu berikutnya, sisa waktu positif, dan kondisi kosong lulus. Build 0 warning/error.
+  - Langkah berikutnya: Lanjut cache hari kota dan penghitungan ulang.
 - [ ] **PRAYER-04** Hitung ulang saat tanggal di kota pilihan berubah atau ketika kota maupun metode diganti.
 - [ ] **PRAYER-05** Tambahkan pengaturan pengingat dan cegah pengingat yang sama muncul dua kali setelah sleep/resume.
 - [ ] **PRAYER-06** Uji pergantian Isya ke Subuh berikutnya dan zona waktu kota yang berbeda dari zona waktu PC.

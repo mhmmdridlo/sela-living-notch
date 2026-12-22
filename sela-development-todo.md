@@ -116,7 +116,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 
 - [✅] **PRAYER-01** Pilih pustaka perhitungan lokal dan catat sumber metode serta data kota yang benar-benar digunakan.
 - [✅] **PRAYER-02** Siapkan daftar awal kota Indonesia. Simpan pilihan kota, koordinat, zona waktu kota, dan metode perhitungan.
-- [ ] **PRAYER-03** Tampilkan Subuh, Zuhur, Asar, Magrib, dan Isya, serta salat berikutnya dan hitung mundur.
+- [✅] **PRAYER-03** Tampilkan Subuh, Zuhur, Asar, Magrib, dan Isya, serta salat berikutnya dan hitung mundur.
 - [ ] **PRAYER-04** Hitung ulang saat tanggal di kota pilihan berubah atau ketika kota maupun metode diganti.
 - [ ] **PRAYER-05** Tambahkan pengaturan pengingat dan cegah pengingat yang sama muncul dua kali setelah sleep/resume.
 - [ ] **PRAYER-06** Uji pergantian Isya ke Subuh berikutnya dan zona waktu kota yang berbeda dari zona waktu PC.
@@ -197,3 +197,4 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-22 | SHELF-06 | Uji integrasi WPF memakai drag-and-drop Windows antara dua jendela uji. Dua file diterima, drag-out hanya menawarkan Copy dan menghasilkan salinan dengan isi sama, Escape membatalkan tanpa salinan tambahan, status hilang berubah saat file dipindah, dan tombol hapus hanya menghilangkan referensi. File sumber tetap ada. Explorer tidak dipakai langsung sebagai jendela tujuan uji. README memuat cara menggunakan Shelf. | Lanjut modul Prayer. |
 | 2026-12-22 | PRAYER-01 | Adhan 0.9.0 menghitung waktu salat secara lokal. Katalog mendokumentasikan tiga kota GeoNames, metode Kemenag dan MWL, serta Asar Syafii. Uji tanggal 22 Desember memverifikasi lima waktu berurutan pada hari kota yang benar untuk semua kombinasi. Build 0 warning/error. | Lanjut pengaturan kota dan metode. |
 | 2026-12-22 | PRAYER-02 | Pengaturan menyediakan Jakarta, Makassar, dan Jayapura serta dua metode. Penyimpanan settings.json v1 menyertakan ID, koordinat, zona Windows, serta metode. Uji round-trip Makassar dan MWL dengan zona UTC+8 lulus. Build 0 warning/error. | Lanjut panel jadwal dan hitung mundur. |
+| 2026-12-22 | PRAYER-03 | Tab Prayer menampilkan kelima waktu berdasarkan zona kota, salat berikutnya, dan hitung mundur. Jika kota belum dipilih, panel memberikan petunjuk Pengaturan. Uji jadwal, waktu berikutnya, sisa waktu positif, dan kondisi kosong lulus. Build 0 warning/error. | Lanjut cache hari kota dan penghitungan ulang. |

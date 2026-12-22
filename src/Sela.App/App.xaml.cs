@@ -8,6 +8,7 @@ using Sela.App.Features.Performance;
 using Sela.App.Features.Pomodoro;
 using Sela.App.Features.Todo;
 using Sela.App.Features.Shelf;
+using Sela.App.Features.Prayer;
 using Sela.App.Platform;
 using Sela.App.Shell;
 using Sela.App.Storage;
@@ -25,6 +26,7 @@ public partial class App : Application
     internal PomodoroTimer? Pomodoro { get; private set; }
     internal TodoList? Todos { get; private set; }
     internal ShelfList? Shelf { get; private set; }
+    internal PrayerSchedule Prayer { get; } = new();
 
     protected override void OnStartup(StartupEventArgs e)
     {
