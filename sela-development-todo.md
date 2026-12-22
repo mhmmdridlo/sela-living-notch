@@ -92,7 +92,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 - [✅] **FOCUS-02** Implementasikan mulai, jeda, lanjut, dan reset. Pertahankan sisa durasi saat jeda.
 - [✅] **FOCUS-03** Hitung sisa waktu dari tenggat. Tampilkan fase selesai sekali dan tunggu tindakan pengguna untuk memulai fase berikutnya.
 - [✅] **FOCUS-04** Uji keterlambatan UI dan resume setelah tenggat. Pastikan pengingat akhir fase tidak ganda.
-- [ ] **FOCUS-05** Verifikasi keluar dari aplikasi menghentikan timer aktif dan durasi pilihan tetap tersimpan.
+- [✅] **FOCUS-05** Verifikasi keluar dari aplikasi menghentikan timer aktif dan durasi pilihan tetap tersimpan.
 
 ## To-do List
 
@@ -182,3 +182,4 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-22 | FOCUS-02 | Tab Focus menyediakan pilihan fase dan tombol Mulai, Jeda, Lanjut, serta Reset. Timer menyimpan sisa durasi saat dijeda dan pembaruan preferensi berlaku pada fase baru. Build 0 warning/error. Uji clock terkontrol lulus untuk alur kedua fase, sisa durasi saat jeda, lanjut, dan reset. | Lanjut FOCUS-03 untuk penyelesaian fase dan pengingat. |
 | 2026-12-22 | FOCUS-03 | Timer memakai tenggat, menerbitkan satu penyelesaian, dan menyiapkan fase berikutnya tanpa otomatis memulai. Panel Focus menampilkan penyelesaian, dan pengingat tray berjalan selama aplikasi aktif. Build 0 warning/error. Uji clock terkontrol memverifikasi sebelum tenggat, pada batas tenggat, satu penyelesaian, dan mulai manual. | Lanjut FOCUS-04 untuk uji keterlambatan dan resume. |
 | 2026-12-22 | FOCUS-04 | Uji dispatcher WPF terisolasi lulus. Dispatcher tertahan tidak memperpanjang tenggat, lompatan waktu saat dijeda tidak mengurangi sisa waktu, dan simulasi resume melewati tenggat menghasilkan satu pengingat per fase tanpa mulai otomatis. Mesin tidak ditidurkan secara fisik. | Lanjut FOCUS-05 untuk shutdown tray dan pemulihan durasi. |
+| 2026-12-22 | FOCUS-05 | Keluar dari tray menghentikan pengingat dispatcher dan mereset sesi timer. Build 0 warning/error. Uji integrasi panel memverifikasi Mulai, Jeda, Lanjut, Reset, serta shutdown dari tray saat timer aktif dan overlay tersembunyi. Proses baru membaca 42 dan 7 menit dari pengaturan terisolasi dengan timer mulai idle. README memuat cara memakai Pomodoro. | Lanjut tahap To-do List sesuai urutan checklist. |

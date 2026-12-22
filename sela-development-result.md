@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **45** | Dikerjakan: **1** | Belum mulai: **27**
+Selesai: **46** | Dikerjakan: **1** | Belum mulai: **26**
 
 ## Dokumentasi
 
@@ -159,7 +159,9 @@ Selesai: **45** | Dikerjakan: **1** | Belum mulai: **27**
 - [✅] **FOCUS-04** Uji keterlambatan UI dan resume setelah tenggat. Pastikan pengingat akhir fase tidak ganda.
   - **2026-12-22** Uji dispatcher WPF terisolasi lulus. Dispatcher tertahan tidak memperpanjang tenggat, lompatan waktu saat dijeda tidak mengurangi sisa waktu, dan simulasi resume melewati tenggat menghasilkan satu pengingat per fase tanpa mulai otomatis. Mesin tidak ditidurkan secara fisik.
   - Langkah berikutnya: Lanjut FOCUS-05 untuk shutdown tray dan pemulihan durasi.
-- [ ] **FOCUS-05** Verifikasi keluar dari aplikasi menghentikan timer aktif dan durasi pilihan tetap tersimpan.
+- [✅] **FOCUS-05** Verifikasi keluar dari aplikasi menghentikan timer aktif dan durasi pilihan tetap tersimpan.
+  - **2026-12-22** Keluar dari tray menghentikan pengingat dispatcher dan mereset sesi timer. Build 0 warning/error. Uji integrasi panel memverifikasi Mulai, Jeda, Lanjut, Reset, serta shutdown dari tray saat timer aktif dan overlay tersembunyi. Proses baru membaca 42 dan 7 menit dari pengaturan terisolasi dengan timer mulai idle. README memuat cara memakai Pomodoro.
+  - Langkah berikutnya: Lanjut tahap To-do List sesuai urutan checklist.
 
 ## To-do List
 

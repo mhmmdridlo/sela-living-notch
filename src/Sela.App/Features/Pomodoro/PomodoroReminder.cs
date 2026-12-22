@@ -31,5 +31,6 @@ internal sealed class PomodoroReminder : IDisposable
     {
         ticker.Stop();
         ticker.Tick -= OnTick;
+        timer.Reset();
     }
 }
