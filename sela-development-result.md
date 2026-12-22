@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **55** | Dikerjakan: **1** | Belum mulai: **17**
+Selesai: **56** | Dikerjakan: **1** | Belum mulai: **16**
 
 ## Dokumentasi
 
@@ -195,7 +195,9 @@ Selesai: **55** | Dikerjakan: **1** | Belum mulai: **17**
 - [✅] **SHELF-03** Tampilkan status saat path hilang atau dipindahkan. Pastikan item lain tetap bisa dipakai.
   - **2026-12-22** Shelf memberi status Tidak ditemukan pada path yang tidak dapat diakses dan memeriksa ulang di latar belakang saat tab terlihat. Path dipertahankan dan item lain tetap tersedia. Uji file dipindah, file lain tidak terdampak, dan path asal dipulihkan lulus. Build 0 warning/error.
   - Langkah berikutnya: Lanjut drag-out dengan efek salin.
-- [ ] **SHELF-04** Implementasikan drag-out ke Explorer dengan menawarkan efek salin.
+- [✅] **SHELF-04** Implementasikan drag-out ke Explorer dengan menawarkan efek salin.
+  - **2026-12-22** Shelf mengirim FileDrop ketika item diseret melewati ambang gerak Windows. Hanya efek Copy ditawarkan, dan path yang hilang tidak dapat diseret. Uji payload FileDrop, path hilang, dan file asal tidak berubah lulus. Build 0 warning/error.
+  - Langkah berikutnya: Lanjut penghapusan referensi.
 - [ ] **SHELF-05** Implementasikan hapus entri dan verifikasi file asal tetap ada.
 - [ ] **SHELF-06** Uji drop beberapa file, drag-out, path hilang, serta pembatalan drag.
 

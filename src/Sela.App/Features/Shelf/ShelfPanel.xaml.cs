@@ -1,6 +1,7 @@
 ﻿using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Threading;
 
 namespace Sela.App.Features.Shelf;
@@ -11,6 +12,9 @@ public partial class ShelfPanel : UserControl
     private IReadOnlyList<string>? displayed;
     private ShelfFile[] files = [];
     private bool scanning;
+    private ShelfFile? dragCandidate;
+    private Point dragOrigin;
+    private bool draggingOut;
     private readonly DispatcherTimer availabilityTimer = new(DispatcherPriority.Background)
     {
         Interval = TimeSpan.FromSeconds(2)
@@ -84,9 +88,61 @@ public partial class ShelfPanel : UserControl
         FileList.SelectedItem = files.FirstOrDefault(file => file.Path == selected);
     }
 
+    private void OnDragStart(object sender, MouseButtonEventArgs e)
+    {
+        var container = e.OriginalSource is DependencyObject visual
+            ? ItemsControl.ContainerFromElement(FileList, visual) as ListBoxItem
+            : null;
+        dragCandidate = container?.Content as ShelfFile;
+        dragOrigin = e.GetPosition(FileList);
+    }
+
+    private void OnDragEnd(object sender, MouseButtonEventArgs e) => dragCandidate = null;
+
+    private void OnDragMove(object sender, MouseEventArgs e)
+    {
+        if (e.LeftButton != MouseButtonState.Pressed || dragCandidate is not { } candidate)
+        {
+            return;
+        }
+
+        var offset = e.GetPosition(FileList) - dragOrigin;
+        if (Math.Abs(offset.X) < SystemParameters.MinimumHorizontalDragDistance &&
+            Math.Abs(offset.Y) < SystemParameters.MinimumVerticalDragDistance)
+        {
+            return;
+        }
+
+        dragCandidate = null;
+        var data = CreateDragData(candidate.Path);
+        if (data is null)
+        {
+            RefreshAvailability();
+            return;
+        }
+
+        draggingOut = true;
+        try
+        {
+            DragDrop.DoDragDrop(FileList, data, DragDropEffects.Copy);
+        }
+        finally
+        {
+            draggingOut = false;
+        }
+    }
+
+    internal static DataObject? CreateDragData(string path)
+    {
+        if (!File.Exists(path)) return null;
+        var data = new DataObject();
+        data.SetData(DataFormats.FileDrop, new[] { path }, autoConvert: false);
+        return data;
+    }
+
     private void OnFileDragOver(object sender, DragEventArgs e)
     {
-        e.Effects = shelf is not null && e.Data.GetDataPresent(DataFormats.FileDrop, autoConvert: false) &&
+        e.Effects = !draggingOut && shelf is not null && e.Data.GetDataPresent(DataFormats.FileDrop, autoConvert: false) &&
             (e.AllowedEffects & DragDropEffects.Copy) != 0 ? DragDropEffects.Copy : DragDropEffects.None;
         e.Handled = true;
     }

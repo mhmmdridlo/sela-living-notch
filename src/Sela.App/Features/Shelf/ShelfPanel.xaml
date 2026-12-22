@@ -6,7 +6,7 @@
         <TextBlock x:Name="StatusText" DockPanel.Dock="Top" Margin="0,0,0,4" TextWrapping="Wrap"
                    Text="Seret file dari Explorer ke Shelf." />
         <ListBox x:Name="FileList" HorizontalContentAlignment="Stretch"
-                 AutomationProperties.Name="File di Shelf">
+                 AutomationProperties.Name="File di Shelf" PreviewMouseLeftButtonDown="OnDragStart" PreviewMouseLeftButtonUp="OnDragEnd" PreviewMouseMove="OnDragMove">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <DockPanel>
