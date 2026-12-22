@@ -1,4 +1,4 @@
-﻿using System.IO;
+using System.IO;
 using System.Windows;
 using System.Windows.Media.Imaging;
 using Windows.Media.Control;
@@ -59,6 +59,7 @@ public partial class MediaPanel : UserControl
     private void UpdateTrack(MediaDetails? details)
     {
         TrackPanel.Visibility = details is null ? Visibility.Collapsed : Visibility.Visible;
+        TrackTitle.Visibility = TrackPanel.Visibility;
         TrackTitle.Text = string.IsNullOrWhiteSpace(details?.Title) ? "Judul tidak tersedia" : details.Title;
         TrackArtist.Text = details?.Artist ?? "";
         TrackArtist.Visibility = string.IsNullOrWhiteSpace(TrackArtist.Text) ? Visibility.Collapsed : Visibility.Visible;
@@ -112,8 +113,11 @@ public partial class MediaPanel : UserControl
         PreviousButton.IsEnabled = !commandPending && actions.HasFlag(MediaActions.Previous);
         PlayPauseButton.IsEnabled = !commandPending && actions.HasFlag(MediaActions.PlayPause);
         NextButton.IsEnabled = !commandPending && actions.HasFlag(MediaActions.Next);
-        PlayPauseButton.Content = details?.Playback == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing
-            ? "Jeda" : "Putar";
+        var isPlaying = details?.Playback == GlobalSystemMediaTransportControlsSessionPlaybackStatus.Playing;
+        var label = isPlaying ? "Jeda" : "Putar";
+        PlayPauseButton.Content = isPlaying ? "\uE769" : "\uE768";
+        PlayPauseButton.ToolTip = label;
+        System.Windows.Automation.AutomationProperties.SetName(PlayPauseButton, label);
         if (rejectedSource is long id && state.Active?.Id == id)
         {
             PlaybackText.Text = "Perintah tidak dapat dijalankan.";

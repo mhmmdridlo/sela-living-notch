@@ -50,7 +50,7 @@ public partial class ShelfPanel : UserControl
         var existing = files.ToDictionary(file => file.Path, StringComparer.OrdinalIgnoreCase);
         ShowFiles((displayed ?? []).Select(path => existing.GetValueOrDefault(path) ?? new ShelfFile(path, null)).ToArray());
         RefreshAvailability();
-        StatusText.Text = list is null ? "Data Shelf tidak dapat dibuka." : "Seret file dari Explorer ke Shelf.";
+        StatusText.Text = list is null ? "Data Shelf tidak dapat dibuka." : "";
     }
 
     private async void RefreshAvailability()
@@ -77,6 +77,8 @@ public partial class ShelfPanel : UserControl
 
     private void ShowFiles(ShelfFile[] next)
     {
+        DropTarget.Visibility = next.Length == 0 && shelf is not null ? Visibility.Visible : Visibility.Collapsed;
+        FileList.Visibility = next.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
         if (FileList.ItemsSource is not null && files.SequenceEqual(next))
         {
             return;

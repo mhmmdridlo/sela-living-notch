@@ -1,5 +1,5 @@
-﻿using System.Windows;
-using System.Windows.Automation;
+using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
@@ -13,8 +13,8 @@ public partial class MainWindow : Window
 {
     private const int WmDisplayChange = 0x007E;
     private const int WmSettingChange = 0x001A;
-    private const double CompactWidth = 340;
-    private const double CompactHeight = 36;
+    private const double CompactWidth = 120;
+    private const double CompactHeight = 16;
     private const double ExpandedWidth = 440;
     private const double ExpandedHeight = 250;
 
@@ -29,7 +29,6 @@ public partial class MainWindow : Window
     private DispatcherOperation? pendingPosition;
     private bool settingsOpen;
     private bool openedByHover;
-    private bool keepOpenForKeyboard;
 
     public MainWindow()
     {
@@ -86,9 +85,6 @@ public partial class MainWindow : Window
         }
 
         displayedFrame = frame;
-        PerformanceText.Update(CpuValue, "CPU", frame.Latest.Cpu);
-        PerformanceText.Update(GpuValue, "GPU", frame.Latest.Gpu);
-        PerformanceText.Update(RamValue, "RAM", frame.Latest.Ram.Utilization);
         if (DetailsExpanded)
         {
             PerformanceDetails.Update(frame);
@@ -157,14 +153,18 @@ public partial class MainWindow : Window
         }
     }
 
+    protected override void OnLostKeyboardFocus(KeyboardFocusChangedEventArgs e)
+    {
+        base.OnLostKeyboardFocus(e);
+        if (!IsMouseOver)
+        {
+            ScheduleHoverClose();
+        }
+    }
+
     protected override void OnPreviewKeyDown(KeyEventArgs e)
     {
         base.OnPreviewKeyDown(e);
-        if (DetailsExpanded)
-        {
-            keepOpenForKeyboard = true;
-        }
-
         if (e.Key == Key.Escape && DetailsExpanded && PinButton.IsChecked != true)
         {
             CloseDetailsAndFocusSummary();
@@ -200,16 +200,9 @@ public partial class MainWindow : Window
     private void OnHoverClose(object? sender, EventArgs e)
     {
         hoverCloseTimer.Stop();
-        if (!IsMouseOver && !(keepOpenForKeyboard && IsKeyboardFocusWithin) && PinButton.IsChecked != true && !settingsOpen)
+        if (!IsMouseOver && !DetailsPanel.IsKeyboardFocusWithin && PinButton.IsChecked != true && !settingsOpen)
         {
-            if (DetailsPanel.IsKeyboardFocusWithin)
-            {
-                CloseDetailsAndFocusSummary();
-            }
-            else
-            {
-                SetDetailsExpanded(false);
-            }
+            SetDetailsExpanded(false);
         }
     }
 
@@ -230,9 +223,9 @@ public partial class MainWindow : Window
         if (!DetailsExpanded || openedByHover)
         {
             openedByHover = false;
-            keepOpenForKeyboard = true;
             SetDetailsExpanded(true);
-            Keyboard.Focus(SummaryButton);
+            UpdateLayout();
+            ((TabItem)Pages.SelectedItem).Focus();
         }
         else if (PinButton.IsChecked != true)
         {
@@ -258,31 +251,39 @@ public partial class MainWindow : Window
         if (!expand)
         {
             openedByHover = false;
-            keepOpenForKeyboard = false;
         }
 
+        SummaryButton.Visibility = expand ? Visibility.Collapsed : Visibility.Visible;
         DetailsPanel.Visibility = expand ? Visibility.Visible : Visibility.Collapsed;
         if (expand && displayedFrame is { } frame)
         {
             PerformanceDetails.Update(frame);
         }
 
-        Width = expand ? ExpandedWidth : CompactWidth;
-        Height = expand ? ExpandedHeight : CompactHeight;
-        AutomationProperties.SetName(SummaryButton, expand ? "Tutup panel detail" : "Buka panel detail");
         PositionAtTop();
+    }
+
+    private void OnPreviousPage(object sender, RoutedEventArgs e) => ChangePage(-1);
+
+    private void OnNextPage(object sender, RoutedEventArgs e) => ChangePage(1);
+
+    private void ChangePage(int offset)
+    {
+        Pages.SelectedIndex = (Pages.SelectedIndex + offset + Pages.Items.Count) % Pages.Items.Count;
     }
 
     private void OnPinChanged(object sender, RoutedEventArgs e)
     {
         var button = (ToggleButton)sender;
         var pinned = button.IsChecked == true;
-        button.Content = pinned ? "Lepas sematan" : "Sematkan";
+        var label = pinned ? "Lepas sematan" : "Sematkan";
+        button.ToolTip = label;
+        System.Windows.Automation.AutomationProperties.SetName(button, label);
+        button.Foreground = pinned ? (System.Windows.Media.Brush)FindResource("SelaAccent") : Foreground;
         hoverCloseTimer.Stop();
 
         if (!pinned)
         {
-            keepOpenForKeyboard = false;
             if (!IsMouseOver)
             {
                 ScheduleHoverClose();
@@ -352,11 +353,21 @@ public partial class MainWindow : Window
 
     private void PositionAtTop()
     {
+        var width = DetailsExpanded ? ExpandedWidth : CompactWidth;
+        var height = DetailsExpanded ? ExpandedHeight : CompactHeight;
         var window = new WindowInteropHelper(this).Handle;
         if (window != 0)
         {
             var overlay = ((App)Application.Current).Settings.Overlay;
-            MonitorService.Position(window, overlay.MonitorId, overlay.HorizontalPosition, Width);
+            var viewport = MonitorService.Position(window, overlay.MonitorId, overlay.HorizontalPosition, ExpandedWidth, width);
+            if (viewport is { } size)
+            {
+                MaxWidth = size.Width;
+                MaxHeight = size.Height;
+            }
         }
+
+        Width = width;
+        Height = height;
     }
 }

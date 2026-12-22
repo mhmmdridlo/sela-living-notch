@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
@@ -8,7 +8,6 @@ public sealed class PerformanceChart : Control
 {
     private const double WindowSeconds = 60;
     private const double MaximumContinuousInterval = 2.5;
-    private static readonly Pen GridPen = CreateGridPen();
     private IReadOnlyList<Point?> points = [];
 
     internal void Update(PerformanceFrame frame, Func<PerformanceSnapshot, MetricReading> select)
@@ -60,8 +59,8 @@ public sealed class PerformanceChart : Control
         }
 
         var area = new Rect(2, 2, ActualWidth - 4, ActualHeight - 4);
-        drawingContext.DrawRectangle(Brushes.WhiteSmoke, GridPen, area);
-        drawingContext.DrawLine(GridPen, new Point(area.Left, area.Top + area.Height / 2),
+        var gridPen = new Pen((Brush)FindResource("SelaOverlayBorder"), 1);
+        drawingContext.DrawLine(gridPen, new Point(area.Left, area.Top + area.Height / 2),
             new Point(area.Right, area.Top + area.Height / 2));
 
         var pen = new Pen(Foreground, 1.5);
@@ -88,10 +87,4 @@ public sealed class PerformanceChart : Control
         }
     }
 
-    private static Pen CreateGridPen()
-    {
-        var pen = new Pen(new SolidColorBrush(Color.FromRgb(208, 220, 226)), 1);
-        pen.Freeze();
-        return pen;
-    }
 }
