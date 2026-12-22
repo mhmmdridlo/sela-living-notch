@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **53** | Dikerjakan: **1** | Belum mulai: **19**
+Selesai: **54** | Dikerjakan: **1** | Belum mulai: **18**
 
 ## Dokumentasi
 
@@ -189,7 +189,9 @@ Selesai: **53** | Dikerjakan: **1** | Belum mulai: **19**
 - [✅] **SHELF-01** Terima satu atau beberapa file dari Explorer melalui drag-and-drop dan tampilkan daftar referensi path.
   - **2026-12-22** Tab Shelf menerima FileDrop satu atau beberapa file dan menampilkan path. Data lain, folder, dan file yang tidak dapat diakses ditolak. Referensi duplikat diabaikan tanpa menyalin atau memindahkan file. Uji model multi-file dan validasi lulus. Build 0 warning/error.
   - Langkah berikutnya: Lanjut persistensi referensi.
-- [ ] **SHELF-02** Simpan referensi secara lokal dan pulihkan daftar setelah restart.
+- [✅] **SHELF-02** Simpan referensi secara lokal dan pulihkan daftar setelah restart.
+  - **2026-12-22** Shelf memuat dan menyimpan daftar path di shelf.json lokal melalui penyimpanan JSON atomik. Uji pemulihan lewat store baru, perubahan lintas instance, dan proteksi file rusak lulus. Build 0 warning/error.
+  - Langkah berikutnya: Lanjut status path hilang.
 - [ ] **SHELF-03** Tampilkan status saat path hilang atau dipindahkan. Pastikan item lain tetap bisa dipakai.
 - [ ] **SHELF-04** Implementasikan drag-out ke Explorer dengan menawarkan efek salin.
 - [ ] **SHELF-05** Implementasikan hapus entri dan verifikasi file asal tetap ada.

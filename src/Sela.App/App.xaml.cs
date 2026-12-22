@@ -7,6 +7,7 @@ using Sela.App.Features.Media;
 using Sela.App.Features.Performance;
 using Sela.App.Features.Pomodoro;
 using Sela.App.Features.Todo;
+using Sela.App.Features.Shelf;
 using Sela.App.Platform;
 using Sela.App.Shell;
 using Sela.App.Storage;
@@ -23,6 +24,7 @@ public partial class App : Application
     internal MediaSessionService Media { get; } = new();
     internal PomodoroTimer? Pomodoro { get; private set; }
     internal TodoList? Todos { get; private set; }
+    internal ShelfList? Shelf { get; private set; }
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -55,6 +57,15 @@ public partial class App : Application
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {
             Trace.TraceWarning("Could not load Sela tasks: {0}", error.Message);
+        }
+
+        try
+        {
+            Shelf = new ShelfList(new ShelfStore(LocalDataDirectory.EnsureExists()));
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            Trace.TraceWarning("Could not load Sela Shelf: {0}", error.Message);
         }
 
         var window = new MainWindow();

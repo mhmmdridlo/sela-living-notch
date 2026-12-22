@@ -106,7 +106,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 ## Shelf
 
 - [✅] **SHELF-01** Terima satu atau beberapa file dari Explorer melalui drag-and-drop dan tampilkan daftar referensi path.
-- [ ] **SHELF-02** Simpan referensi secara lokal dan pulihkan daftar setelah restart.
+- [✅] **SHELF-02** Simpan referensi secara lokal dan pulihkan daftar setelah restart.
 - [ ] **SHELF-03** Tampilkan status saat path hilang atau dipindahkan. Pastikan item lain tetap bisa dipakai.
 - [ ] **SHELF-04** Implementasikan drag-out ke Explorer dengan menawarkan efek salin.
 - [ ] **SHELF-05** Implementasikan hapus entri dan verifikasi file asal tetap ada.
@@ -190,3 +190,4 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-22 | TODO-05 | Status pengingat diklaim secara atomik sebelum notifikasi agar restart dan instance kedua tidak mengulanginya. Ubah judul mempertahankan status, ubah jadwal membuat pengingat baru, dan v1 lama tetap terbaca. Uji lompatan waktu saat resume, pembukaan ulang store, dua instance, dan jadwal ulang lulus. Build 0 warning/error. Sleep fisik belum diuji. | Lanjut uji integrasi hari berganti dan beberapa jatuh tempo. |
 | 2026-12-22 | TODO-06 | Uji integrasi WPF terisolasi memverifikasi Hari Ini, Semua, dan tugas tanpa jam/tanggal. Simulasi lewat tengah malam memverifikasi tampilan hari berikutnya serta dua tugas berdekatan diproses dalam satu batch tanpa notifikasi ulang pada pemindaian dan store baru. Build 0 warning/error. Uji regresi Pomodoro lulus setelah ekstraksi penulis JSON. Tampilan banner Windows dan sleep fisik belum diuji. | Lanjut modul Shelf. |
 | 2026-12-22 | SHELF-01 | Tab Shelf menerima FileDrop satu atau beberapa file dan menampilkan path. Data lain, folder, dan file yang tidak dapat diakses ditolak. Referensi duplikat diabaikan tanpa menyalin atau memindahkan file. Uji model multi-file dan validasi lulus. Build 0 warning/error. | Lanjut persistensi referensi. |
+| 2026-12-22 | SHELF-02 | Shelf memuat dan menyimpan daftar path di shelf.json lokal melalui penyimpanan JSON atomik. Uji pemulihan lewat store baru, perubahan lintas instance, dan proteksi file rusak lulus. Build 0 warning/error. | Lanjut status path hilang. |
