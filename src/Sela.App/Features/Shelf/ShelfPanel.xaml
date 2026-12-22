@@ -9,7 +9,11 @@
                  AutomationProperties.Name="File di Shelf">
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <TextBlock Text="{Binding}" ToolTip="{Binding}" TextTrimming="CharacterEllipsis" />
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding AvailabilityLabel}" Margin="8,0,0,0"
+                                   Foreground="#835027" />
+                        <TextBlock Text="{Binding Path}" ToolTip="{Binding Path}" TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>

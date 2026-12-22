@@ -18,3 +18,16 @@ internal sealed class ShelfList(ShelfStore store)
         return accepted.Length;
     }
 }
+
+internal sealed record ShelfFile(string Path, bool? Available)
+{
+    public string AvailabilityLabel => Available switch
+    {
+        false => "Tidak ditemukan",
+        null => "Memeriksa...",
+        _ => ""
+    };
+
+    internal static ShelfFile[] Inspect(IEnumerable<string> paths) =>
+        paths.Select(path => new ShelfFile(path, File.Exists(path))).ToArray();
+}

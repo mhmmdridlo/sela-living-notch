@@ -107,7 +107,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 
 - [✅] **SHELF-01** Terima satu atau beberapa file dari Explorer melalui drag-and-drop dan tampilkan daftar referensi path.
 - [✅] **SHELF-02** Simpan referensi secara lokal dan pulihkan daftar setelah restart.
-- [ ] **SHELF-03** Tampilkan status saat path hilang atau dipindahkan. Pastikan item lain tetap bisa dipakai.
+- [✅] **SHELF-03** Tampilkan status saat path hilang atau dipindahkan. Pastikan item lain tetap bisa dipakai.
 - [ ] **SHELF-04** Implementasikan drag-out ke Explorer dengan menawarkan efek salin.
 - [ ] **SHELF-05** Implementasikan hapus entri dan verifikasi file asal tetap ada.
 - [ ] **SHELF-06** Uji drop beberapa file, drag-out, path hilang, serta pembatalan drag.
@@ -191,3 +191,4 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-22 | TODO-06 | Uji integrasi WPF terisolasi memverifikasi Hari Ini, Semua, dan tugas tanpa jam/tanggal. Simulasi lewat tengah malam memverifikasi tampilan hari berikutnya serta dua tugas berdekatan diproses dalam satu batch tanpa notifikasi ulang pada pemindaian dan store baru. Build 0 warning/error. Uji regresi Pomodoro lulus setelah ekstraksi penulis JSON. Tampilan banner Windows dan sleep fisik belum diuji. | Lanjut modul Shelf. |
 | 2026-12-22 | SHELF-01 | Tab Shelf menerima FileDrop satu atau beberapa file dan menampilkan path. Data lain, folder, dan file yang tidak dapat diakses ditolak. Referensi duplikat diabaikan tanpa menyalin atau memindahkan file. Uji model multi-file dan validasi lulus. Build 0 warning/error. | Lanjut persistensi referensi. |
 | 2026-12-22 | SHELF-02 | Shelf memuat dan menyimpan daftar path di shelf.json lokal melalui penyimpanan JSON atomik. Uji pemulihan lewat store baru, perubahan lintas instance, dan proteksi file rusak lulus. Build 0 warning/error. | Lanjut status path hilang. |
+| 2026-12-22 | SHELF-03 | Shelf memberi status Tidak ditemukan pada path yang tidak dapat diakses dan memeriksa ulang di latar belakang saat tab terlihat. Path dipertahankan dan item lain tetap tersedia. Uji file dipindah, file lain tidak terdampak, dan path asal dipulihkan lulus. Build 0 warning/error. | Lanjut drag-out dengan efek salin. |

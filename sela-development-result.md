@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **54** | Dikerjakan: **1** | Belum mulai: **18**
+Selesai: **55** | Dikerjakan: **1** | Belum mulai: **17**
 
 ## Dokumentasi
 
@@ -192,7 +192,9 @@ Selesai: **54** | Dikerjakan: **1** | Belum mulai: **18**
 - [✅] **SHELF-02** Simpan referensi secara lokal dan pulihkan daftar setelah restart.
   - **2026-12-22** Shelf memuat dan menyimpan daftar path di shelf.json lokal melalui penyimpanan JSON atomik. Uji pemulihan lewat store baru, perubahan lintas instance, dan proteksi file rusak lulus. Build 0 warning/error.
   - Langkah berikutnya: Lanjut status path hilang.
-- [ ] **SHELF-03** Tampilkan status saat path hilang atau dipindahkan. Pastikan item lain tetap bisa dipakai.
+- [✅] **SHELF-03** Tampilkan status saat path hilang atau dipindahkan. Pastikan item lain tetap bisa dipakai.
+  - **2026-12-22** Shelf memberi status Tidak ditemukan pada path yang tidak dapat diakses dan memeriksa ulang di latar belakang saat tab terlihat. Path dipertahankan dan item lain tetap tersedia. Uji file dipindah, file lain tidak terdampak, dan path asal dipulihkan lulus. Build 0 warning/error.
+  - Langkah berikutnya: Lanjut drag-out dengan efek salin.
 - [ ] **SHELF-04** Implementasikan drag-out ke Explorer dengan menawarkan efek salin.
 - [ ] **SHELF-05** Implementasikan hapus entri dan verifikasi file asal tetap ada.
 - [ ] **SHELF-06** Uji drop beberapa file, drag-out, path hilang, serta pembatalan drag.
