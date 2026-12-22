@@ -4,21 +4,25 @@
              Foreground="{StaticResource SelaOverlayForeground}">
     <DockPanel Margin="8,5">
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,5,0,0">
-            <Button x:Name="AddButton" Content="Tambah" Click="OnAdd" Padding="7,2" />
-            <Button x:Name="EditButton" Content="Ubah" Click="OnEdit" Padding="7,2" Margin="5,0,0,0" />
+            <Button x:Name="EditButton" Content="Ubah" Click="OnEdit" Padding="9,3" />
             <Button x:Name="DeleteButton" Content="Hapus" Click="OnDelete" Padding="7,2" Margin="5,0,0,0" />
         </StackPanel>
-        <ComboBox x:Name="ViewPicker" DockPanel.Dock="Top" SelectedIndex="0" Margin="0,0,0,4"
-                  AutomationProperties.Name="Tampilan tugas" SelectionChanged="OnViewChanged">
-            <ComboBoxItem Content="Hari Ini" />
-            <ComboBoxItem Content="Semua" />
-        </ComboBox>
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6" LastChildFill="False">
+            <Button x:Name="AddButton" DockPanel.Dock="Right" Content="+ Tambah" Click="OnAdd"
+                    Style="{StaticResource OverlayPrimary}" AutomationProperties.Name="Tambah tugas" />
+            <ListBox x:Name="ViewPicker" DockPanel.Dock="Left" SelectedIndex="0"
+                     Style="{StaticResource OverlaySegments}" Tag="{StaticResource SelaAccent}"
+                     AutomationProperties.Name="Tampilan tugas" SelectionChanged="OnViewChanged">
+                <ListBoxItem Content="Hari Ini" />
+                <ListBoxItem Content="Semua" />
+            </ListBox>
+        </DockPanel>
         <TextBlock x:Name="StatusText" DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,3" />
-        <ListBox x:Name="TaskList" SelectionChanged="OnSelectionChanged" HorizontalContentAlignment="Stretch">
+        <ListBox x:Name="TaskList" SelectionChanged="OnSelectionChanged" ItemContainerStyle="{StaticResource OverlayListItem}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <DockPanel>
-                        <CheckBox DockPanel.Dock="Left" Margin="0,0,5,0"
+                    <DockPanel Margin="0,2">
+                        <CheckBox DockPanel.Dock="Left" Margin="0,0,7,0" Style="{StaticResource OverlayCompletion}"
                                   IsChecked="{Binding IsCompleted, Mode=OneWay}"
                                   AutomationProperties.Name="{Binding Title}" Click="OnCompleted" />
                         <TextBlock DockPanel.Dock="Right" Margin="7,0,0,0" Foreground="{StaticResource SelaOverlayLabel}" Text="{Binding ScheduleLabel}" />

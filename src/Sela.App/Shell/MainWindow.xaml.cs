@@ -260,8 +260,6 @@ public partial class MainWindow : Window
             PerformanceDetails.Update(frame);
         }
 
-        Width = expand ? ExpandedWidth : CompactWidth;
-        Height = expand ? ExpandedHeight : CompactHeight;
         PositionAtTop();
     }
 
@@ -278,7 +276,10 @@ public partial class MainWindow : Window
     {
         var button = (ToggleButton)sender;
         var pinned = button.IsChecked == true;
-        button.Content = pinned ? "Lepas sematan" : "Sematkan";
+        var label = pinned ? "Lepas sematan" : "Sematkan";
+        button.ToolTip = label;
+        System.Windows.Automation.AutomationProperties.SetName(button, label);
+        button.Foreground = pinned ? (System.Windows.Media.Brush)FindResource("SelaAccent") : Foreground;
         hoverCloseTimer.Stop();
 
         if (!pinned)
@@ -352,16 +353,21 @@ public partial class MainWindow : Window
 
     private void PositionAtTop()
     {
+        var width = DetailsExpanded ? ExpandedWidth : CompactWidth;
+        var height = DetailsExpanded ? ExpandedHeight : CompactHeight;
         var window = new WindowInteropHelper(this).Handle;
         if (window != 0)
         {
             var overlay = ((App)Application.Current).Settings.Overlay;
-            var viewport = MonitorService.Position(window, overlay.MonitorId, overlay.HorizontalPosition, ExpandedWidth, Width);
+            var viewport = MonitorService.Position(window, overlay.MonitorId, overlay.HorizontalPosition, ExpandedWidth, width);
             if (viewport is { } size)
             {
                 MaxWidth = size.Width;
                 MaxHeight = size.Height;
             }
         }
+
+        Width = width;
+        Height = height;
     }
 }

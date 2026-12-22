@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **72** | Dikerjakan: **2** | Belum mulai: **1**
+Selesai: **73** | Dikerjakan: **2** | Belum mulai: **1**
 
 ## Dokumentasi
 
@@ -85,6 +85,9 @@ Selesai: **72** | Dikerjakan: **2** | Belum mulai: **1**
   - **2026-12-23** Notch 120 × 16 DIP di tepi atas area kerja dan panel 440 × 250 DIP memakai satu jangkar. Urutan halaman mengikuti panduan, indikator mempunyai nama aksesibel, dan teks status terbaca pada panel gelap. Build 0 warning/error. WPF pada Windows 11 26H2 build 26300, 100% memverifikasi jangkar di tengah dan dekat tepi kiri, navigasi panah dan indikator, fokus saat buka dan Escape, perilaku Escape saat disematkan, target Shelf kosong, jadwal Prayer, serta kontrol mulai/reset Pomodoro. Tangkapan layar notch dan enam halaman ditinjau.
   - Langkah berikutnya: UI-16 masih terbuka. Lingkungan pengujian tidak dapat memindahkan pointer OS. Uji desktop interaktif dan konfigurasi fisik masih diperlukan.
 - [ ] **UI-16** Verifikasi interaksi UI baru di desktop interaktif dan perangkat fisik. Uji hover saat aplikasi lain aktif, klik/Space, Tab/Shift+Tab, tray dan Pengaturan, kondisi tepi tiap fitur, serta 150%, area sempit, dan perubahan monitor dengan DPI campuran.
+- [✅] **UI-17** Terapkan redesign enam halaman dari revisi terbaru `sela-ui-implementation.md`. Verifikasi tampilan WPF, kontrol bersegmen, daftar bergulir, dan tata letak Prayer saat sempit.
+  - **2026-12-23** Redesign WPF menghadirkan bahu melengkung, judul halaman tetap, ikon Sematkan/Pengaturan, permukaan matte, dan indikator mint. Grafik Performance memakai garis mint. Prayer menyorot salat berikutnya dan menjadikan jadwal bertumpuk saat ruang sempit. To Do List dan Pomodoro memakai pilihan bersegmen. Shelf menampilkan ikon baki, sedangkan Media memakai sampul membulat dan kontrol ikon. Build 0 warning/error. WPF pada Windows 11 26H2, skala 100%, memverifikasi enam halaman, navigasi dan fokus, daftar tugas terisi termasuk tanpa tanggal dan judul panjang, centang, gulir dengan aksi tetap, Prayer dengan panel 330 DIP, Shelf kosong, kontrol Pomodoro, serta pemilih sumber dan Media dijeda tanpa sampul menggunakan data simulasi.
+  - Langkah berikutnya: UI-16 tetap terbuka untuk hover interaktif, perangkat fisik, skala tambahan, dan skenario fitur yang memerlukan input atau sesi langsung.
 
 ## Performance — CPU, GPU, RAM
 

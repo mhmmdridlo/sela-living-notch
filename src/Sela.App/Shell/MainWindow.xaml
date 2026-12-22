@@ -13,37 +13,33 @@
         UseLayoutRounding="True" FontFamily="Segoe UI" Foreground="{StaticResource SelaOverlayForeground}">
     <Window.Resources>
         <Style TargetType="Button" BasedOn="{StaticResource OverlayButtonBase}" />
-        <Style TargetType="ToggleButton" BasedOn="{StaticResource OverlayButtonBase}">
-            <Style.Triggers>
-                <Trigger Property="IsChecked" Value="True">
-                    <Setter Property="Foreground" Value="{StaticResource SelaAccent}" />
-                    <Setter Property="BorderBrush" Value="{StaticResource SelaAccent}" />
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-        <Style TargetType="ComboBox">
-            <Setter Property="Foreground" Value="#17212B" />
-        </Style>
+        <Style TargetType="ScrollBar" BasedOn="{StaticResource OverlayScrollbar}" />
         <Style TargetType="ListBox">
-            <Setter Property="Background" Value="{StaticResource SelaCard}" />
+            <Setter Property="Background" Value="Transparent" />
             <Setter Property="Foreground" Value="{StaticResource SelaOverlayForeground}" />
-            <Setter Property="BorderBrush" Value="{StaticResource SelaOverlayBorder}" />
+            <Setter Property="BorderThickness" Value="0" />
         </Style>
     </Window.Resources>
-    <Border
-            BorderBrush="{StaticResource SelaOverlayBorder}" BorderThickness="0,0,0,1"
-            CornerRadius="0,0,16,16">
-        <Border.Style>
-            <Style TargetType="Border">
-                <Setter Property="Background" Value="{StaticResource SelaOverlaySurface}" />
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding Visibility, ElementName=SummaryButton}" Value="Visible">
-                        <Setter Property="Background" Value="Black" />
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>
-        </Border.Style>
-        <DockPanel LastChildFill="True" Background="Transparent">
+    <Grid>
+        <Border Background="Black" CornerRadius="0,0,12,12" IsHitTestVisible="False"
+                Visibility="{Binding Visibility, ElementName=SummaryButton}" />
+        <Grid IsHitTestVisible="False" Visibility="{Binding Visibility, ElementName=DetailsPanel}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="14" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="22" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="22" />
+            </Grid.ColumnDefinitions>
+            <Path Data="M 0,0 H 22 V 14 C 10,14 15,0 0,0 Z" Fill="{StaticResource SelaOverlaySurface}" />
+            <Rectangle Grid.Column="1" Fill="{StaticResource SelaOverlaySurface}" />
+            <Path Grid.Column="2" Data="M 0,0 H 22 C 7,0 12,14 0,14 Z" Fill="{StaticResource SelaOverlaySurface}" />
+            <Border Grid.Row="1" Grid.ColumnSpan="3" Margin="22,0" CornerRadius="0,0,20,20"
+                    Background="{StaticResource SelaOverlaySurface}" />
+        </Grid>
+        <DockPanel LastChildFill="True">
             <Button x:Name="SummaryButton" DockPanel.Dock="Top" Padding="0"
                     Background="Transparent" BorderThickness="0" Click="ToggleDetails"
                     AutomationProperties.Name="Buka panel detail">
@@ -59,13 +55,23 @@
                     </ControlTemplate>
                 </Button.Template>
             </Button>
-            <DockPanel x:Name="DetailsPanel" Visibility="Collapsed" Margin="6,5,6,5">
-                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal"
-                            HorizontalAlignment="Right" Margin="0,0,0,5">
-                    <ToggleButton x:Name="PinButton" Content="Sematkan" Checked="OnPinChanged" Unchecked="OnPinChanged"
-                                  Padding="9,3" Margin="0,0,6,0" />
-                    <Button Content="Pengaturan" Padding="9,3" Click="OpenSettings" />
-                </StackPanel>
+            <DockPanel x:Name="DetailsPanel" Visibility="Collapsed" Margin="25,10,25,5" Background="Transparent">
+                <DockPanel DockPanel.Dock="Top" Margin="24,0,24,4">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <ToggleButton x:Name="PinButton" Style="{StaticResource OverlayIcon}"
+                                      AutomationProperties.Name="Sematkan" ToolTip="Sematkan"
+                                      Checked="OnPinChanged" Unchecked="OnPinChanged">
+                            <Path Data="M 5,1 H 11 M 6,1 V 6 L 3,9 V 10 H 13 V 9 L 10,6 V 1 M 8,10 V 15"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                  StrokeThickness="1.2" />
+                        </ToggleButton>
+                        <Button Style="{StaticResource OverlayIcon}" Content="&#xE713;" FontFamily="Segoe MDL2 Assets"
+                                AutomationProperties.Name="Pengaturan" ToolTip="Pengaturan" Click="OpenSettings" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding SelectedItem.Header, ElementName=Pages}" VerticalAlignment="Center"
+                               FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                               AutomationProperties.HeadingLevel="Level1" />
+                </DockPanel>
 
                 <TabControl x:Name="Pages" SelectedIndex="0" Foreground="{StaticResource SelaOverlayForeground}"
                             ItemContainerStyle="{StaticResource OverlayTab}">
@@ -73,21 +79,18 @@
                         <ControlTemplate TargetType="TabControl">
                             <Grid KeyboardNavigation.TabNavigation="Local">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="26" />
+                                    <ColumnDefinition Width="24" />
                                     <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="26" />
+                                    <ColumnDefinition Width="24" />
                                 </Grid.ColumnDefinitions>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="*" />
                                     <RowDefinition Height="26" />
                                 </Grid.RowDefinitions>
-                                <Button Content="&#x2039;" VerticalAlignment="Center" Padding="3,2" Margin="0,0,3,0"
+                                <Button Content="&#x2039;" Style="{StaticResource OverlayIcon}" Width="24" FontSize="19" VerticalAlignment="Center"
                                         AutomationProperties.Name="Halaman sebelumnya" Click="OnPreviousPage" />
-                                <Border Grid.Column="1" Background="{StaticResource SelaCard}"
-                                        BorderBrush="{StaticResource SelaOverlayBorder}" BorderThickness="1" CornerRadius="8">
-                                    <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" />
-                                </Border>
-                                <Button Grid.Column="2" Content="&#x203A;" VerticalAlignment="Center" Padding="3,2" Margin="3,0,0,0"
+                                <ContentPresenter Grid.Column="1" x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" />
+                                <Button Grid.Column="2" Content="&#x203A;" Style="{StaticResource OverlayIcon}" Width="24" FontSize="19" VerticalAlignment="Center"
                                         AutomationProperties.Name="Halaman berikutnya" Click="OnNextPage" />
                                 <TabPanel Grid.Row="1" Grid.ColumnSpan="3" IsItemsHost="True" HorizontalAlignment="Center" />
                             </Grid>
@@ -114,5 +117,5 @@
                 </TabControl>
             </DockPanel>
         </DockPanel>
-    </Border>
+    </Grid>
 </Window>

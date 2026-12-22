@@ -19,12 +19,16 @@
                 Padding="7,2" Margin="0,5,0,0" IsEnabled="False" Click="OnRemove" />
         <Grid>
             <Grid x:Name="DropTarget" IsHitTestVisible="False">
-                <Rectangle RadiusX="7" RadiusY="7" Stroke="{StaticResource SelaOverlayLabel}"
+                <Rectangle RadiusX="14" RadiusY="14" Stroke="{StaticResource SelaOverlayBorder}"
                            StrokeThickness="1" StrokeDashArray="4,4" Fill="{StaticResource SelaOverlaySurface}" />
-                <TextBlock Text="Jatuhkan file di sini" HorizontalAlignment="Center"
-                           VerticalAlignment="Center" Foreground="{StaticResource SelaAccent}" />
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Path Data="M 12,1 V 13 M 7,8 L 12,13 L 17,8 M 4,12 H 1 V 22 H 23 V 12 H 20"
+                          Stroke="{StaticResource SelaAccent}" StrokeThickness="1.4" StrokeLineJoin="Round"
+                          HorizontalAlignment="Center" Margin="0,0,0,9" />
+                    <TextBlock Text="Jatuhkan file di sini" Foreground="{StaticResource SelaOverlayForeground}" />
+                </StackPanel>
             </Grid>
-            <ListBox x:Name="FileList" SelectionChanged="OnSelectionChanged" HorizontalContentAlignment="Stretch"
+            <ListBox x:Name="FileList" SelectionChanged="OnSelectionChanged" ItemContainerStyle="{StaticResource OverlayListItem}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                  AutomationProperties.Name="File di Shelf" PreviewMouseLeftButtonDown="OnDragStart" PreviewMouseLeftButtonUp="OnDragEnd" PreviewMouseMove="OnDragMove">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
