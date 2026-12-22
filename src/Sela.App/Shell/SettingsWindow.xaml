@@ -19,6 +19,23 @@
         <Label Content="_GPU" Target="{Binding ElementName=GpuPicker}" />
         <ComboBox x:Name="GpuPicker" DisplayMemberPath="Label" Margin="0,0,0,8" />
 
+        <GroupBox Header="Pomodoro (menit)" Margin="0,2,0,8" Padding="8">
+            <Grid x:Name="PomodoroFields">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,8,0">
+                    <Label Content="_Fokus" Target="{Binding ElementName=FocusMinutesInput}" />
+                    <TextBox x:Name="FocusMinutesInput" MaxLength="3" />
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <Label Content="_Istirahat" Target="{Binding ElementName=BreakMinutesInput}" />
+                    <TextBox x:Name="BreakMinutesInput" MaxLength="3" />
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
         <TextBlock x:Name="SaveStatus" TextWrapping="Wrap" Foreground="#9C1E20" Margin="0,0,0,8"
                    AutomationProperties.LiveSetting="Polite" Visibility="Collapsed" />
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">

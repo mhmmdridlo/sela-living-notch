@@ -23,6 +23,12 @@ Di Windows x64 dengan .NET 10 SDK, jalankan `dotnet build Sela.sln` dari root re
 
 Jalankan `dotnet run --project src/Sela.App/Sela.App.csproj`, lalu putar audio atau video di pemutar yang muncul di kontrol media Windows. Buka overlay Sela dan pilih tab **Media**. Gunakan **Otomatis** untuk mengikuti sesi aktif Windows atau pilih sumber ketika beberapa sesi tersedia. Tombol Putar/Jeda, Sebelumnya, dan Berikutnya mengikuti kemampuan pemutar. Jika pemutar pilihan ditutup, Sela kembali mengikuti Windows.
 
+## Mencoba Pomodoro
+
+Buka tab **Focus**, pilih Fokus atau Istirahat, lalu klik **Mulai**. Gunakan **Jeda**, **Lanjut**, atau **Reset** sesuai kebutuhan. Setelah fase selesai, Sela memberi pengingat melalui system tray. Fase berikutnya menunggu kamu menekan **Mulai**.
+
+Ubah durasi di **Pengaturan → Pomodoro**. Durasi tersimpan setelah aplikasi ditutup. Timer aktif berhenti saat memilih **Keluar** dari tray.
+
 ## Dokumentasi
 
 - [Rancangan MVP](sela-mvp.md) memuat arsitektur, struktur folder, dan batas lingkup.

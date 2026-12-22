@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **41** | Dikerjakan: **1** | Belum mulai: **31**
+Selesai: **46** | Dikerjakan: **1** | Belum mulai: **26**
 
 ## Dokumentasi
 
@@ -147,11 +147,21 @@ Selesai: **41** | Dikerjakan: **1** | Belum mulai: **31**
 
 ## Pomodoro
 
-- [ ] **FOCUS-01** Buat fase fokus dan istirahat dengan durasi valid yang dapat diubah dan dipulihkan setelah restart.
-- [ ] **FOCUS-02** Implementasikan mulai, jeda, lanjut, dan reset. Pertahankan sisa durasi saat jeda.
-- [ ] **FOCUS-03** Hitung sisa waktu dari tenggat. Tampilkan fase selesai sekali dan tunggu tindakan pengguna untuk memulai fase berikutnya.
-- [ ] **FOCUS-04** Uji keterlambatan UI dan resume setelah tenggat. Pastikan pengingat akhir fase tidak ganda.
-- [ ] **FOCUS-05** Verifikasi keluar dari aplikasi menghentikan timer aktif dan durasi pilihan tetap tersimpan.
+- [✅] **FOCUS-01** Buat fase fokus dan istirahat dengan durasi valid yang dapat diubah dan dipulihkan setelah restart.
+  - **2026-12-22** Pengaturan menampilkan durasi Fokus dan Istirahat. Keduanya memakai batas bilangan bulat 1 sampai 180 menit yang sama dengan pembacaan JSON. Build 0 warning/error. Uji dialog WPF mengonfirmasi nilai awal 25 dan 5, menolak 0 tanpa menulis file, lalu menyimpan dan membaca ulang 42 dan 7 menit melalui store baru.
+  - Langkah berikutnya: Lanjut FOCUS-02 untuk kendali timer.
+- [✅] **FOCUS-02** Implementasikan mulai, jeda, lanjut, dan reset. Pertahankan sisa durasi saat jeda.
+  - **2026-12-22** Tab Focus menyediakan pilihan fase dan tombol Mulai, Jeda, Lanjut, serta Reset. Timer menyimpan sisa durasi saat dijeda dan pembaruan preferensi berlaku pada fase baru. Build 0 warning/error. Uji clock terkontrol lulus untuk alur kedua fase, sisa durasi saat jeda, lanjut, dan reset.
+  - Langkah berikutnya: Lanjut FOCUS-03 untuk penyelesaian fase dan pengingat.
+- [✅] **FOCUS-03** Hitung sisa waktu dari tenggat. Tampilkan fase selesai sekali dan tunggu tindakan pengguna untuk memulai fase berikutnya.
+  - **2026-12-22** Timer memakai tenggat, menerbitkan satu penyelesaian, dan menyiapkan fase berikutnya tanpa otomatis memulai. Panel Focus menampilkan penyelesaian, dan pengingat tray berjalan selama aplikasi aktif. Build 0 warning/error. Uji clock terkontrol memverifikasi sebelum tenggat, pada batas tenggat, satu penyelesaian, dan mulai manual.
+  - Langkah berikutnya: Lanjut FOCUS-04 untuk uji keterlambatan dan resume.
+- [✅] **FOCUS-04** Uji keterlambatan UI dan resume setelah tenggat. Pastikan pengingat akhir fase tidak ganda.
+  - **2026-12-22** Uji dispatcher WPF terisolasi lulus. Dispatcher tertahan tidak memperpanjang tenggat, lompatan waktu saat dijeda tidak mengurangi sisa waktu, dan simulasi resume melewati tenggat menghasilkan satu pengingat per fase tanpa mulai otomatis. Mesin tidak ditidurkan secara fisik.
+  - Langkah berikutnya: Lanjut FOCUS-05 untuk shutdown tray dan pemulihan durasi.
+- [✅] **FOCUS-05** Verifikasi keluar dari aplikasi menghentikan timer aktif dan durasi pilihan tetap tersimpan.
+  - **2026-12-22** Keluar dari tray menghentikan pengingat dispatcher dan mereset sesi timer. Build 0 warning/error. Uji integrasi panel memverifikasi Mulai, Jeda, Lanjut, Reset, serta shutdown dari tray saat timer aktif dan overlay tersembunyi. Proses baru membaca 42 dan 7 menit dari pengaturan terisolasi dengan timer mulai idle. README memuat cara memakai Pomodoro.
+  - Langkah berikutnya: Lanjut tahap To-do List sesuai urutan checklist.
 
 ## To-do List
 

@@ -27,6 +27,9 @@ internal sealed class TrayIcon : IDisposable
         };
     }
 
+    internal void ShowReminder(string title, string message) =>
+        icon.ShowBalloonTip(4000, title, message, ToolTipIcon.Info);
+
     public void Dispose()
     {
         icon.Visible = false;

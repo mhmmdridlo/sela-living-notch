@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Windows;
 using Sela.App.Features.Media;
 using Sela.App.Features.Performance;
+using Sela.App.Features.Pomodoro;
 using Sela.App.Platform;
 using Sela.App.Shell;
 using Sela.App.Storage;
@@ -19,6 +20,7 @@ public partial class App : Application
     internal SelaSettings Settings { get; private set; } = SelaSettings.Defaults;
     internal PerformanceSampler? Performance { get; private set; }
     internal MediaSessionService Media { get; } = new();
+    internal PomodoroTimer? Pomodoro { get; private set; }
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -43,12 +45,17 @@ public partial class App : Application
         StartBackgroundWork(performance.RunAsync);
         StartBackgroundWork(Media.RunAsync);
 
+        Pomodoro = new PomodoroTimer(Settings.Pomodoro, TimeProvider.System);
         var window = new MainWindow();
         MainWindow = window;
         window.Closing += OnShellClosing;
         window.Show();
-        OwnService(new TrayIcon(
+        var tray = OwnService(new TrayIcon(
             () => window.IsVisible, window.ToggleOverlayVisibility, window.ShowSettings, RequestShutdownAsync));
+        OwnService(new PomodoroReminder(Pomodoro, phase =>
+            tray.ShowReminder("Pomodoro Sela", phase == PomodoroPhase.Focus
+                ? "Fokus selesai. Mulai istirahat saat siap."
+                : "Istirahat selesai. Mulai fokus saat siap.")));
     }
 
     internal Task SaveSettingsAsync(SelaSettings settings) =>
@@ -58,6 +65,7 @@ public partial class App : Application
     {
         Settings = settings;
         Performance?.UpdateGpuPreference(settings.Performance.GpuAdapterId);
+        Pomodoro?.UpdateSettings(settings.Pomodoro);
     }
 
     internal T OwnService<T>(T service) where T : IDisposable

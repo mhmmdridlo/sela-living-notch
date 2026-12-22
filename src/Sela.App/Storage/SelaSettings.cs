@@ -67,12 +67,15 @@ internal sealed record SelaSettings(OverlaySettings Overlay, PerformanceSettings
     {
         var property = Property(value, name);
         return property.ValueKind == JsonValueKind.Number && property.TryGetInt32(out var minutes) &&
-            minutes is >= 1 and <= 180 ? minutes : fallback;
+            PomodoroSettings.IsValidDuration(minutes) ? minutes : fallback;
     }
 }
 
 internal sealed record OverlaySettings(string? MonitorId, double HorizontalPosition);
 internal sealed record PerformanceSettings(string? GpuAdapterId);
-internal sealed record PomodoroSettings(int FocusMinutes, int BreakMinutes);
+internal sealed record PomodoroSettings(int FocusMinutes, int BreakMinutes)
+{
+    internal static bool IsValidDuration(int minutes) => minutes is >= 1 and <= 180;
+}
 internal sealed record PrayerSettings(PrayerLocation? Location, string? MethodId, bool RemindersEnabled);
 internal sealed record PrayerLocation(string CityId, double Latitude, double Longitude, string TimeZoneId);
