@@ -15,5 +15,10 @@ internal sealed class TodoList(TodoStore store)
 
     internal void Delete(Guid id) => Change(tasks => tasks.Where(task => task.Id != id).ToArray());
 
+    internal TodoTask[] ForView(DateOnly? day) =>
+        Tasks.Where(task => day is null || task.Date == day)
+            .OrderBy(task => task.Date is null).ThenBy(task => task.Date)
+            .ThenBy(task => task.Time is null).ThenBy(task => task.Time).ToArray();
+
     private void Change(Func<TodoTask[], TodoTask[]> change) => Tasks = store.Change(change);
 }

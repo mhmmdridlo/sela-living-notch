@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **48** | Dikerjakan: **1** | Belum mulai: **24**
+Selesai: **49** | Dikerjakan: **1** | Belum mulai: **23**
 
 ## Dokumentasi
 
@@ -171,7 +171,9 @@ Selesai: **48** | Dikerjakan: **1** | Belum mulai: **24**
 - [✅] **TODO-02** Implementasikan tambah, ubah, centang selesai, dan hapus. Verifikasi perubahan bertahan setelah restart.
   - **2026-12-22** Tab Tasks menyediakan tambah, ubah, centang, dan hapus dengan konfirmasi. tasks.json disimpan secara atomik dan perubahan antarproses dikunci. Uji store terisolasi lulus untuk CRUD, pembacaan ulang, perubahan dari instance lama, serta proteksi file rusak. Build 0 warning/error.
   - Langkah berikutnya: Lanjut tampilan Hari Ini.
-- [ ] **TODO-03** Tampilkan Hari Ini. Urutkan tugas terjadwal berdasarkan jam dan pertahankan visibilitas tugas tanpa jam pada tanggalnya.
+- [✅] **TODO-03** Tampilkan Hari Ini. Urutkan tugas terjadwal berdasarkan jam dan pertahankan visibilitas tugas tanpa jam pada tanggalnya.
+  - **2026-12-22** Tasks membuka tampilan Hari Ini dan menyediakan Semua. Urutan berdasarkan tanggal dan jam. Tugas tanpa jam tetap terlihat pada tanggalnya, dan tugas tanpa tanggal tersedia di Semua. Build 0 warning/error. Uji filter hari, urutan, dan tugas tanpa tanggal/jam lulus.
+  - Langkah berikutnya: Lanjut pengingat jatuh tempo.
 - [ ] **TODO-04** Jadwalkan pengingat satu kali untuk tugas aktif dengan tanggal dan jam. Batalkan atau sesuaikan saat tugas selesai, dihapus, atau dijadwalkan ulang.
 - [ ] **TODO-05** Simpan status pengingat. Uji restart dan sleep/resume tanpa pengingat ganda.
 - [ ] **TODO-06** Uji tugas tanpa jam, perubahan hari, dan beberapa tugas yang jatuh tempo berdekatan.

@@ -2,6 +2,14 @@
 
 internal sealed record TodoTask(Guid Id, string Title, bool IsCompleted, DateOnly? Date, TimeOnly? Time)
 {
+    [System.Text.Json.Serialization.JsonIgnore]
+    public string ScheduleLabel => (Date, Time) switch
+    {
+        ({ } date, { } time) => $"{date:dd MMM} {time:HH:mm}",
+        ({ } date, null) => $"{date:dd MMM}",
+        _ => ""
+    };
+
     internal static TodoTask Create(string title, DateOnly? date, TimeOnly? time) =>
         new(Guid.NewGuid(), ValidateTitle(title), false, date, ValidateTime(date, time));
 

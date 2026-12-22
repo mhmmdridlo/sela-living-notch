@@ -8,6 +8,7 @@ public partial class TodoPanel : UserControl
 {
     private TodoList? tasks;
     private IReadOnlyList<TodoTask>? displayed;
+    private DateOnly? displayedDay;
 
     public TodoPanel()
     {
@@ -17,18 +18,21 @@ public partial class TodoPanel : UserControl
     internal void Update(TodoList? list)
     {
         tasks = list;
-        if (ReferenceEquals(displayed, list?.Tasks) && TaskList.ItemsSource is not null)
+        var day = ViewPicker.SelectedIndex == 0 ? DateOnly.FromDateTime(DateTime.Now) : (DateOnly?)null;
+        if (ReferenceEquals(displayed, list?.Tasks) && displayedDay == day && TaskList.ItemsSource is not null)
         {
             return;
         }
 
         var selected = (TaskList.SelectedItem as TodoTask)?.Id;
         displayed = list?.Tasks;
-        TaskList.ItemsSource = displayed ?? [];
-        TaskList.SelectedItem = displayed?.FirstOrDefault(task => task.Id == selected);
+        displayedDay = day;
+        var visible = list?.ForView(day) ?? [];
+        TaskList.ItemsSource = visible;
+        TaskList.SelectedItem = visible.FirstOrDefault(task => task.Id == selected);
         AddButton.IsEnabled = list is not null;
         StatusText.Text = list is null ? "Data tugas tidak dapat dibuka." :
-            displayed?.Count == 0 ? "Belum ada tugas." : "";
+            visible.Length == 0 ? (day is null ? "Belum ada tugas." : "Belum ada tugas hari ini.") : "";
         StatusText.Visibility = StatusText.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
         SetSelectionControls();
     }
@@ -40,6 +44,10 @@ public partial class TodoPanel : UserControl
         {
             if (selected is null) list.Add(title, date, time);
             else list.Edit(selected.Id, title, date, time);
+            if (ViewPicker.SelectedIndex == 0 && date != DateOnly.FromDateTime(DateTime.Now))
+            {
+                ViewPicker.SelectedIndex = 1;
+            }
         }) { Owner = Window.GetWindow(this) };
         if (editor.ShowDialog() == true) Update(list);
     }
@@ -81,6 +89,11 @@ public partial class TodoPanel : UserControl
             StatusText.Text = "Tugas gagal disimpan. Coba lagi.";
             StatusText.Visibility = Visibility.Visible;
         }
+    }
+
+    private void OnViewChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (TaskList is not null) Update(tasks);
     }
 
     private void OnSelectionChanged(object sender, SelectionChangedEventArgs e) => SetSelectionControls();
