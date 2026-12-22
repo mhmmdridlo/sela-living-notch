@@ -7,18 +7,30 @@ internal sealed record PrayerSnapshot(PrayerLocation Location, TimeZoneInfo Zone
 
 internal sealed class PrayerSchedule
 {
+    private CachedSchedule? cache;
+
     internal PrayerSnapshot? Read(PrayerSettings settings, DateTimeOffset now)
     {
         if (settings.Location is not { } location || PrayerCatalog.FindMethod(settings.MethodId) is not { } method ||
             !TimeZoneInfo.TryFindSystemTimeZoneById(location.TimeZoneId, out var zone))
         {
+            cache = null;
             return null;
         }
 
         var date = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(now, zone).DateTime);
-        var today = PrayerCalculator.Calculate(location, method, date);
-        var next = today.FirstOrDefault(time => time.Utc > now)
-            ?? PrayerCalculator.Calculate(location, method, date.AddDays(1))[0];
-        return new PrayerSnapshot(location, zone, date, today, next, next.Utc - now);
+        if (cache is not { } current || current.Location != location || current.Method != method || current.Day != date)
+        {
+            current = new CachedSchedule(location, method, date,
+                Array.AsReadOnly(PrayerCalculator.Calculate(location, method, date)),
+                PrayerCalculator.Calculate(location, method, date.AddDays(1))[0]);
+            cache = current;
+        }
+
+        var next = current.Today.FirstOrDefault(time => time.Utc > now) ?? current.TomorrowFirst;
+        return new PrayerSnapshot(location, zone, date, current.Today, next, next.Utc - now);
     }
+
+    private sealed record CachedSchedule(PrayerLocation Location, PrayerMethod Method, DateOnly Day,
+        IReadOnlyList<PrayerTime> Today, PrayerTime TomorrowFirst);
 }
