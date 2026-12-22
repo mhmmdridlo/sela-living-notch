@@ -130,7 +130,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 - [✅] **QA-04** Verifikasi data persisten pulih setelah restart dan riwayat performa mulai ulang sesuai rancangan.
 - [✅] **QA-05** Jalankan build dan uji manual pada Windows 10 dan 11 x64 sejauh lingkungan tersedia. Catat lingkungan yang belum tersedia.
 - [ ] 🚧 **QA-06** Periksa DPI campuran, perubahan area kerja, monitor dicabut, sleep/resume, dan shutdown dari tray.
-- [ ] **QA-07** Tinjau perubahan terhadap rancangan. Catat bukti tiap item selesai dan pekerjaan yang masih terbuka sebelum menandai MVP selesai.
+- [✅] **QA-07** Tinjau perubahan terhadap rancangan. Catat bukti tiap item selesai dan pekerjaan yang masih terbuka sebelum menandai MVP selesai.
 
 ## Log progres dan keputusan
 
@@ -208,3 +208,4 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-23 | QA-04 | Dua proses WPF terpisah memakai direktori data terisolasi. Proses baru memulihkan pengaturan overlay/Pomodoro/Prayer, tugas yang dicentang, serta referensi Shelf. Pomodoro mulai idle dan riwayat performa hanya memuat sampel baru. Build 0 warning/error. | Lanjut verifikasi build dan lingkungan Windows. |
 | 2026-12-23 | QA-05 | Windows 11 Professional 26H2 build 26300.10251, SDK 10.0.405. Build Debug dan Release lulus 0 warning/error. Header PE mengonfirmasi executable Release x64, jendela dibuka sebagai pengguna biasa dan keluar kode 0. Uji navigasi WPF lulus pada host ini. Lingkungan Windows 10 x64 tidak tersedia dan tetap perlu diuji sebelum penerimaan lintas versi. | Lanjut konfigurasi monitor dan sleep/resume. |
 | 2026-12-23 | QA-06 | Uji WPF aplikasi nyata lulus dengan notifikasi area kerja, DPI, dan resume disimulasikan. ID monitor yang hilang memicu fallback; preferensi tersimpan tetap utuh. Overlay yang disembunyikan tetap tersembunyi. Keluar dari tray menghentikan worker dan menghasilkan kode 0. Satu monitor aktif terdeteksi. | DPI campuran, cabut-pasang monitor, perubahan area kerja nyata dan sleep/resume fisik belum diverifikasi. |
+| 2026-12-23 | QA-07 | Audit mencocokkan implementasi enam modul, bukti selesai terverifikasi oleh generator laporan, dan mendokumentasikan celah tersisa. MVP belum diterima lintas lingkungan karena QA-06 fisik dan PERF-08 dua GPU masih terbuka. Windows 10 x64, Explorer sebagai target langsung, dan tampilan banner OS belum diuji. | Tuntaskan verifikasi hardware dan Windows 10 sebelum penerimaan lintas lingkungan. |

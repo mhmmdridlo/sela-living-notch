@@ -2,9 +2,11 @@
 
 Sela adalah aplikasi desktop Windows dalam bentuk panel notch untuk memantau performa PC dan mengakses tools yang dapat membantu produktivitas dan aktivitas harian. Panel menampilkan penggunaan CPU, GPU, dan RAM, lalu dapat mengembang untuk memperlihatkan grafik dan halaman fitur.
 
+Keenam modul MVP sudah tersedia. Pengujian integrasi lulus untuk skenario yang tersedia di Windows 11 x64. [Lihat verifikasi yang masih terbuka](sela-mvp.md#status-verifikasi-mvp).
+
 ## Lingkup MVP
 
-| Fitur | Rencana |
+| Fitur | Kemampuan |
 | --- | --- |
 | Performance | Penggunaan CPU, GPU terpilih, dan RAM, dengan grafik 60 detik. |
 | Media | Kontrol sesi media Windows dan pemilihan sumber aktif. |
