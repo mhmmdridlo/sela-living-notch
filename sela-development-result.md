@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **70** | Dikerjakan: **1** | Belum mulai: **2**
+Selesai: **70** | Dikerjakan: **2** | Belum mulai: **1**
 
 ## Dokumentasi
 
@@ -246,5 +246,7 @@ Selesai: **70** | Dikerjakan: **1** | Belum mulai: **2**
 - [✅] **QA-05** Jalankan build dan uji manual pada Windows 10 dan 11 x64 sejauh lingkungan tersedia. Catat lingkungan yang belum tersedia.
   - **2026-12-23** Windows 11 Professional 26H2 build 26300.10251, SDK 10.0.405. Build Debug dan Release lulus 0 warning/error. Header PE mengonfirmasi executable Release x64, jendela dibuka sebagai pengguna biasa dan keluar kode 0. Uji navigasi WPF lulus pada host ini. Lingkungan Windows 10 x64 tidak tersedia dan tetap perlu diuji sebelum penerimaan lintas versi.
   - Langkah berikutnya: Lanjut konfigurasi monitor dan sleep/resume.
-- [ ] **QA-06** Periksa DPI campuran, perubahan area kerja, monitor dicabut, sleep/resume, dan shutdown dari tray.
+- [ ] 🚧 **QA-06** Periksa DPI campuran, perubahan area kerja, monitor dicabut, sleep/resume, dan shutdown dari tray.
+  - **2026-12-23** Uji WPF aplikasi nyata lulus dengan notifikasi area kerja, DPI, dan resume disimulasikan. ID monitor yang hilang memicu fallback; preferensi tersimpan tetap utuh. Overlay yang disembunyikan tetap tersembunyi. Keluar dari tray menghentikan worker dan menghasilkan kode 0. Satu monitor aktif terdeteksi.
+  - Langkah berikutnya: DPI campuran, cabut-pasang monitor, perubahan area kerja nyata dan sleep/resume fisik belum diverifikasi.
 - [ ] **QA-07** Tinjau perubahan terhadap rancangan. Catat bukti tiap item selesai dan pekerjaan yang masih terbuka sebelum menandai MVP selesai.
