@@ -12,6 +12,7 @@ internal sealed class PomodoroTimer(PomodoroSettings settings, TimeProvider cloc
 
     internal PomodoroState State { get; private set; }
     internal PomodoroPhase Phase { get; private set; }
+    internal PomodoroPhase? CompletedPhase { get; private set; }
 
     internal TimeSpan Remaining => State switch
     {
@@ -33,6 +34,7 @@ internal sealed class PomodoroTimer(PomodoroSettings settings, TimeProvider cloc
         if (State == PomodoroState.Idle)
         {
             Phase = phase;
+            CompletedPhase = null;
         }
     }
 
@@ -41,6 +43,7 @@ internal sealed class PomodoroTimer(PomodoroSettings settings, TimeProvider cloc
         if (State != PomodoroState.Running)
         {
             deadline = clock.GetUtcNow() + Remaining;
+            CompletedPhase = null;
             State = PomodoroState.Running;
         }
     }
@@ -54,10 +57,25 @@ internal sealed class PomodoroTimer(PomodoroSettings settings, TimeProvider cloc
         }
     }
 
+    internal PomodoroPhase? CompleteIfDue()
+    {
+        if (State != PomodoroState.Running || clock.GetUtcNow() < deadline)
+        {
+            return null;
+        }
+
+        var completed = Phase;
+        Reset();
+        CompletedPhase = completed;
+        Phase = completed == PomodoroPhase.Focus ? PomodoroPhase.Break : PomodoroPhase.Focus;
+        return completed;
+    }
+
     internal void Reset()
     {
         deadline = default;
         pausedRemaining = default;
         State = PomodoroState.Idle;
+        CompletedPhase = null;
     }
 }

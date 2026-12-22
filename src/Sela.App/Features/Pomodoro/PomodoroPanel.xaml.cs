@@ -26,6 +26,13 @@ public partial class PomodoroPanel : UserControl
             _ => "Mulai"
         };
         ResetButton.IsEnabled = pomodoro.State != PomodoroState.Idle;
+        CompletionText.Text = pomodoro.CompletedPhase switch
+        {
+            PomodoroPhase.Focus => "Fokus selesai. Istirahat siap dimulai.",
+            PomodoroPhase.Break => "Istirahat selesai. Fokus siap dimulai.",
+            _ => ""
+        };
+        CompletionText.Visibility = pomodoro.CompletedPhase is null ? Visibility.Collapsed : Visibility.Visible;
     }
 
     private void OnPhaseChanged(object sender, SelectionChangedEventArgs e)

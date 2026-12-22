@@ -50,8 +50,12 @@ public partial class App : Application
         MainWindow = window;
         window.Closing += OnShellClosing;
         window.Show();
-        OwnService(new TrayIcon(
+        var tray = OwnService(new TrayIcon(
             () => window.IsVisible, window.ToggleOverlayVisibility, window.ShowSettings, RequestShutdownAsync));
+        OwnService(new PomodoroReminder(Pomodoro, phase =>
+            tray.ShowReminder("Pomodoro Sela", phase == PomodoroPhase.Focus
+                ? "Fokus selesai. Mulai istirahat saat siap."
+                : "Istirahat selesai. Mulai fokus saat siap.")));
     }
 
     internal Task SaveSettingsAsync(SelaSettings settings) =>

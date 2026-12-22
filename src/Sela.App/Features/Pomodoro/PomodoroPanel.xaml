@@ -11,6 +11,8 @@
         </DockPanel>
         <TextBlock x:Name="Countdown" FontSize="30" FontWeight="SemiBold" FontFamily="Consolas"
                    Margin="0,2" />
+        <TextBlock x:Name="CompletionText" Foreground="#135A53" Margin="0,0,0,3"
+                   AutomationProperties.LiveSetting="Polite" Visibility="Collapsed" />
         <StackPanel Orientation="Horizontal">
             <Button x:Name="PrimaryButton" Content="Mulai" Padding="10,3" Margin="0,0,6,0" Click="OnPrimary" />
             <Button x:Name="ResetButton" Content="Reset" Padding="10,3" Click="OnReset" IsEnabled="False" />
