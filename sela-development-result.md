@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **65** | Dikerjakan: **1** | Belum mulai: **7**
+Selesai: **71** | Dikerjakan: **2** | Belum mulai: **0**
 
 ## Dokumentasi
 
@@ -231,10 +231,24 @@ Selesai: **65** | Dikerjakan: **1** | Belum mulai: **7**
 
 ## Integrasi dan penerimaan MVP
 
-- [ ] **QA-01** Verifikasi keenam halaman dapat dibuka dari overlay dan Performance tetap menjadi halaman awal.
-- [ ] **QA-02** Uji Pomodoro, tugas, dan salat yang jatuh tempo berdekatan. Pastikan pengingat aktif di tray dan statusnya tidak saling menimpa.
-- [ ] **QA-03** Uji kegagalan satu integrasi Windows saat fitur lain sedang digunakan.
-- [ ] **QA-04** Verifikasi data persisten pulih setelah restart dan riwayat performa mulai ulang sesuai rancangan.
-- [ ] **QA-05** Jalankan build dan uji manual pada Windows 10 dan 11 x64 sejauh lingkungan tersedia. Catat lingkungan yang belum tersedia.
-- [ ] **QA-06** Periksa DPI campuran, perubahan area kerja, monitor dicabut, sleep/resume, dan shutdown dari tray.
-- [ ] **QA-07** Tinjau perubahan terhadap rancangan. Catat bukti tiap item selesai dan pekerjaan yang masih terbuka sebelum menandai MVP selesai.
+- [✅] **QA-01** Verifikasi keenam halaman dapat dibuka dari overlay dan Performance tetap menjadi halaman awal.
+  - **2026-12-23** Uji WPF membuka overlay dari ringkasan, memverifikasi Performance terpilih pertama, lalu menavigasi keenam tab dan memastikan konten masing-masing terlihat serta memiliki ukuran aktual. Build 0 warning/error dan shutdown normal.
+  - Langkah berikutnya: Lanjut uji pengingat bersamaan.
+- [✅] **QA-02** Uji Pomodoro, tugas, dan salat yang jatuh tempo berdekatan. Pastikan pengingat aktif di tray dan statusnya tidak saling menimpa.
+  - **2026-12-23** Ditemukan tiga pengingat memakai satu ikon yang sebelumnya menampilkan banner langsung. Antrean FIFO menunggu penutupan banner dengan fallback 30 detik. Uji ketiga layanan di dispatcher pada tenggat sama menghasilkan tiga status independen, satu pengiriman tray pada satu waktu, urutan terjaga, dan tanpa duplikat. Tampilan banner aktual tidak diamati.
+  - Langkah berikutnya: Lanjut isolasi kegagalan integrasi Windows.
+- [✅] **QA-03** Uji kegagalan satu integrasi Windows saat fitur lain sedang digunakan.
+  - **2026-12-23** Uji aplikasi nyata dengan pembatasan sandbox membuat integrasi sesi media Windows berstatus Unavailable. Tab Media menampilkan status tidak tersedia, sementara angka RAM tetap diperbarui dan Pomodoro tetap berjalan. Shutdown normal.
+  - Langkah berikutnya: Lanjut uji persistensi dan riwayat setelah restart.
+- [✅] **QA-04** Verifikasi data persisten pulih setelah restart dan riwayat performa mulai ulang sesuai rancangan.
+  - **2026-12-23** Dua proses WPF terpisah memakai direktori data terisolasi. Proses baru memulihkan pengaturan overlay/Pomodoro/Prayer, tugas yang dicentang, serta referensi Shelf. Pomodoro mulai idle dan riwayat performa hanya memuat sampel baru. Build 0 warning/error.
+  - Langkah berikutnya: Lanjut verifikasi build dan lingkungan Windows.
+- [✅] **QA-05** Jalankan build dan uji manual pada Windows 10 dan 11 x64 sejauh lingkungan tersedia. Catat lingkungan yang belum tersedia.
+  - **2026-12-23** Windows 11 Professional 26H2 build 26300.10251, SDK 10.0.405. Build Debug dan Release lulus 0 warning/error. Header PE mengonfirmasi executable Release x64, jendela dibuka sebagai pengguna biasa dan keluar kode 0. Uji navigasi WPF lulus pada host ini. Lingkungan Windows 10 x64 tidak tersedia dan tetap perlu diuji sebelum penerimaan lintas versi.
+  - Langkah berikutnya: Lanjut konfigurasi monitor dan sleep/resume.
+- [ ] 🚧 **QA-06** Periksa DPI campuran, perubahan area kerja, monitor dicabut, sleep/resume, dan shutdown dari tray.
+  - **2026-12-23** Uji WPF aplikasi nyata lulus dengan notifikasi area kerja, DPI, dan resume disimulasikan. ID monitor yang hilang memicu fallback; preferensi tersimpan tetap utuh. Overlay yang disembunyikan tetap tersembunyi. Keluar dari tray menghentikan worker dan menghasilkan kode 0. Satu monitor aktif terdeteksi.
+  - Langkah berikutnya: DPI campuran, cabut-pasang monitor, perubahan area kerja nyata dan sleep/resume fisik belum diverifikasi.
+- [✅] **QA-07** Tinjau perubahan terhadap rancangan. Catat bukti tiap item selesai dan pekerjaan yang masih terbuka sebelum menandai MVP selesai.
+  - **2026-12-23** Audit mencocokkan implementasi enam modul, bukti selesai terverifikasi oleh generator laporan, dan mendokumentasikan celah tersisa. MVP belum diterima lintas lingkungan karena QA-06 fisik dan PERF-08 dua GPU masih terbuka. Windows 10 x64, Explorer sebagai target langsung, dan tampilan banner OS belum diuji.
+  - Langkah berikutnya: Tuntaskan verifikasi hardware dan Windows 10 sebelum penerimaan lintas lingkungan.

@@ -19,6 +19,18 @@ public partial class App : Application
 {
     private readonly ApplicationLifetime lifetime = new();
     private Task? shutdownTask;
+    private readonly DirectoryInfo? dataDirectory;
+
+    public App()
+    {
+    }
+
+    internal App(DirectoryInfo dataDirectory)
+    {
+        this.dataDirectory = dataDirectory;
+    }
+
+    private DirectoryInfo GetDataDirectory() => dataDirectory ?? LocalDataDirectory.EnsureExists();
 
     internal SelaSettings Settings { get; private set; } = SelaSettings.Defaults;
     internal PerformanceSampler? Performance { get; private set; }
@@ -34,7 +46,7 @@ public partial class App : Application
 
         try
         {
-            var result = new SettingsStore().Load();
+            var result = new SettingsStore(GetDataDirectory()).Load();
             Settings = result.Settings;
             if (result.Status is not (SettingsLoadStatus.Loaded or SettingsLoadStatus.Missing))
             {
@@ -54,7 +66,7 @@ public partial class App : Application
         Pomodoro = new PomodoroTimer(Settings.Pomodoro, TimeProvider.System);
         try
         {
-            Todos = new TodoList(new TodoStore(LocalDataDirectory.EnsureExists()));
+            Todos = new TodoList(new TodoStore(GetDataDirectory()));
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {
@@ -63,7 +75,7 @@ public partial class App : Application
 
         try
         {
-            Shelf = new ShelfList(new ShelfStore(LocalDataDirectory.EnsureExists()));
+            Shelf = new ShelfList(new ShelfStore(GetDataDirectory()));
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {
@@ -97,7 +109,7 @@ public partial class App : Application
 
         try
         {
-            var ledger = new PrayerReminderLedger(LocalDataDirectory.EnsureExists());
+            var ledger = new PrayerReminderLedger(GetDataDirectory());
             OwnService(new PrayerReminder(Prayer, () => Settings.Prayer, ledger, occurrence =>
                 tray.ShowReminder("Jadwal salat", $"Waktu {occurrence.Name} telah masuk.")));
         }
@@ -108,7 +120,7 @@ public partial class App : Application
     }
 
     internal Task SaveSettingsAsync(SelaSettings settings) =>
-        new SettingsStore().SaveAsync(JsonSerializer.SerializeToElement(settings, JsonSerializerOptions.Web));
+        new SettingsStore(GetDataDirectory()).SaveAsync(JsonSerializer.SerializeToElement(settings, JsonSerializerOptions.Web));
 
     internal void ApplySettings(SelaSettings settings)
     {

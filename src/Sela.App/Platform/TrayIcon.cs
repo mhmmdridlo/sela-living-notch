@@ -7,6 +7,7 @@ internal sealed class TrayIcon : IDisposable
 {
     private readonly ContextMenuStrip menu = new();
     private readonly NotifyIcon icon;
+    private readonly TrayReminderQueue reminders;
 
     internal TrayIcon(Func<bool> isOverlayVisible, Action toggleOverlay, Action openSettings, Func<Task> exit)
     {
@@ -25,13 +26,19 @@ internal sealed class TrayIcon : IDisposable
             ContextMenuStrip = menu,
             Visible = true
         };
+        reminders = new TrayReminderQueue((title, message) => icon.ShowBalloonTip(4000, title, message, ToolTipIcon.Info));
+        icon.BalloonTipClosed += OnBalloonTipClosed;
     }
 
     internal void ShowReminder(string title, string message) =>
-        icon.ShowBalloonTip(4000, title, message, ToolTipIcon.Info);
+        reminders.Enqueue(title, message);
+
+    private void OnBalloonTipClosed(object? sender, EventArgs e) => reminders.CompleteCurrent();
 
     public void Dispose()
     {
+        icon.BalloonTipClosed -= OnBalloonTipClosed;
+        reminders.Dispose();
         icon.Visible = false;
         icon.Dispose();
         menu.Dispose();

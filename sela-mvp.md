@@ -1,14 +1,14 @@
 ﻿# Sela — Rancangan MVP
 
 
-Status: rancangan untuk pengembangan berikutnya. Belum ada implementasi.
+Status: enam modul MVP telah diimplementasikan. Pengujian pada Windows 11 lulus untuk skenario yang tersedia. Lihat verifikasi yang masih terbuka di bawah.
 Direktori pengembangan: `C:\Users\dodow\OneDrive\Laboratory\sela-living notch`.
 
 ## Tujuan dan batas lingkup
 
 Bangun aplikasi Windows 10/11 64-bit dengan C# dan WPF. Monitor CPU, GPU, dan RAM adalah tampilan utama. Media Player, Pomodoro, Shelf, To-do List, dan Prayer adalah lima modul tambahan dalam lingkup. Gunakan perilaku Nusa sebagai referensi dan desain visual sendiri.
 
-Urutan pembangunan: (1) overlay, tray, pengaturan dan metrik; (2) Media Player, Pomodoro dan To-do; (3) Shelf dan Prayer; (4) pengujian integrasi, DPI, sleep/resume, dan pemulihan data. Semua tahap tetap merupakan rancangan.
+Urutan pembangunan: (1) overlay, tray, pengaturan dan metrik; (2) Media Player, Pomodoro dan To-do; (3) Shelf dan Prayer; (4) pengujian integrasi, DPI, sleep/resume, dan pemulihan data.
 
 Lirik sinkron, riwayat clipboard, Google Calendar, lokasi otomatis, jeda musik otomatis saat salat, AI, OCR, cuaca, lisensi, pembacaan suhu/daya/kipas, dan distribusi Store ditunda. Perubahan lingkup dicatat di dokumen ini sebelum dikerjakan.
 
@@ -167,3 +167,10 @@ Pembandingan ini memakai metode bernama Kemenag dari AlAdhan. Jadwal publikasi r
 ## Definisi selesai
 
 Keenam halaman dapat dibuka dari overlay. Setiap fitur lulus skenario penerimaannya, pengaturan dan data persisten kembali setelah restart, serta fitur lain tetap dapat dipakai jika satu integrasi Windows gagal. Pengingat MVP berjalan selama aplikasi aktif di tray. Pengujian antarmodul mencakup Pomodoro, tugas, dan salat yang jatuh tempo berdekatan tanpa menimpa status masing-masing.
+
+### Status verifikasi MVP
+
+- Pada Windows 11 x64, overlay membuka keenam halaman, build Release berjalan sebagai pengguna biasa, data lokal pulih setelah restart, dan perubahan layar serta resume lulus simulasi. [Bukti per tahap](sela-development-result.md)
+- Windows 10 x64 belum diuji. Skenario DPI campuran, perubahan area kerja nyata, cabut-pasang monitor, dan sleep/resume fisik tetap terbuka di QA-06.
+- Pergantian riwayat pada sistem dengan iGPU dan GPU diskret masih terbuka di PERF-08. Uji langsung Explorer sebagai target Shelf dan tampilan banner pemberitahuan Windows juga belum tercatat.
+- Penerimaan MVP lintas lingkungan menunggu verifikasi tersebut.
