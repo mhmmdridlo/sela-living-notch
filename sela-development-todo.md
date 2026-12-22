@@ -96,31 +96,31 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 
 ## To-do List
 
-- [ ] **TODO-01** Buat model tugas lokal dengan identitas stabil, judul, status selesai, serta tanggal dan jam opsional.
-- [ ] **TODO-02** Implementasikan tambah, ubah, centang selesai, dan hapus. Verifikasi perubahan bertahan setelah restart.
-- [ ] **TODO-03** Tampilkan Hari Ini. Urutkan tugas terjadwal berdasarkan jam dan pertahankan visibilitas tugas tanpa jam pada tanggalnya.
-- [ ] **TODO-04** Jadwalkan pengingat satu kali untuk tugas aktif dengan tanggal dan jam. Batalkan atau sesuaikan saat tugas selesai, dihapus, atau dijadwalkan ulang.
-- [ ] **TODO-05** Simpan status pengingat. Uji restart dan sleep/resume tanpa pengingat ganda.
-- [ ] **TODO-06** Uji tugas tanpa jam, perubahan hari, dan beberapa tugas yang jatuh tempo berdekatan.
+- [✅] **TODO-01** Buat model tugas lokal dengan identitas stabil, judul, status selesai, serta tanggal dan jam opsional.
+- [✅] **TODO-02** Implementasikan tambah, ubah, centang selesai, dan hapus. Verifikasi perubahan bertahan setelah restart.
+- [✅] **TODO-03** Tampilkan Hari Ini. Urutkan tugas terjadwal berdasarkan jam dan pertahankan visibilitas tugas tanpa jam pada tanggalnya.
+- [✅] **TODO-04** Jadwalkan pengingat satu kali untuk tugas aktif dengan tanggal dan jam. Batalkan atau sesuaikan saat tugas selesai, dihapus, atau dijadwalkan ulang.
+- [✅] **TODO-05** Simpan status pengingat. Uji restart dan sleep/resume tanpa pengingat ganda.
+- [✅] **TODO-06** Uji tugas tanpa jam, perubahan hari, dan beberapa tugas yang jatuh tempo berdekatan.
 
 ## Shelf
 
-- [ ] **SHELF-01** Terima satu atau beberapa file dari Explorer melalui drag-and-drop dan tampilkan daftar referensi path.
-- [ ] **SHELF-02** Simpan referensi secara lokal dan pulihkan daftar setelah restart.
-- [ ] **SHELF-03** Tampilkan status saat path hilang atau dipindahkan. Pastikan item lain tetap bisa dipakai.
-- [ ] **SHELF-04** Implementasikan drag-out ke Explorer dengan menawarkan efek salin.
-- [ ] **SHELF-05** Implementasikan hapus entri dan verifikasi file asal tetap ada.
-- [ ] **SHELF-06** Uji drop beberapa file, drag-out, path hilang, serta pembatalan drag.
+- [✅] **SHELF-01** Terima satu atau beberapa file dari Explorer melalui drag-and-drop dan tampilkan daftar referensi path.
+- [✅] **SHELF-02** Simpan referensi secara lokal dan pulihkan daftar setelah restart.
+- [✅] **SHELF-03** Tampilkan status saat path hilang atau dipindahkan. Pastikan item lain tetap bisa dipakai.
+- [✅] **SHELF-04** Implementasikan drag-out ke Explorer dengan menawarkan efek salin.
+- [✅] **SHELF-05** Implementasikan hapus entri dan verifikasi file asal tetap ada.
+- [✅] **SHELF-06** Uji drop beberapa file, drag-out, path hilang, serta pembatalan drag.
 
 ## Prayer
 
-- [ ] **PRAYER-01** Pilih pustaka perhitungan lokal dan catat sumber metode serta data kota yang benar-benar digunakan.
-- [ ] **PRAYER-02** Siapkan daftar awal kota Indonesia. Simpan pilihan kota, koordinat, zona waktu kota, dan metode perhitungan.
-- [ ] **PRAYER-03** Tampilkan Subuh, Zuhur, Asar, Magrib, dan Isya, serta salat berikutnya dan hitung mundur.
-- [ ] **PRAYER-04** Hitung ulang saat tanggal di kota pilihan berubah atau ketika kota maupun metode diganti.
-- [ ] **PRAYER-05** Tambahkan pengaturan pengingat dan cegah pengingat yang sama muncul dua kali setelah sleep/resume.
-- [ ] **PRAYER-06** Uji pergantian Isya ke Subuh berikutnya dan zona waktu kota yang berbeda dari zona waktu PC.
-- [ ] **PRAYER-07** Bandingkan hasil dengan jadwal rujukan untuk kota, tanggal, zona waktu, dan metode yang sama. Catat sumber dan hasil sebelum rilis.
+- [✅] **PRAYER-01** Pilih pustaka perhitungan lokal dan catat sumber metode serta data kota yang benar-benar digunakan.
+- [✅] **PRAYER-02** Siapkan daftar awal kota Indonesia. Simpan pilihan kota, koordinat, zona waktu kota, dan metode perhitungan.
+- [✅] **PRAYER-03** Tampilkan Subuh, Zuhur, Asar, Magrib, dan Isya, serta salat berikutnya dan hitung mundur.
+- [✅] **PRAYER-04** Hitung ulang saat tanggal di kota pilihan berubah atau ketika kota maupun metode diganti.
+- [✅] **PRAYER-05** Tambahkan pengaturan pengingat dan cegah pengingat yang sama muncul dua kali setelah sleep/resume.
+- [✅] **PRAYER-06** Uji pergantian Isya ke Subuh berikutnya dan zona waktu kota yang berbeda dari zona waktu PC.
+- [✅] **PRAYER-07** Bandingkan hasil dengan jadwal rujukan untuk kota, tanggal, zona waktu, dan metode yang sama. Catat sumber dan hasil sebelum rilis.
 
 ## Integrasi dan penerimaan MVP
 
@@ -183,3 +183,22 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-22 | FOCUS-03 | Timer memakai tenggat, menerbitkan satu penyelesaian, dan menyiapkan fase berikutnya tanpa otomatis memulai. Panel Focus menampilkan penyelesaian, dan pengingat tray berjalan selama aplikasi aktif. Build 0 warning/error. Uji clock terkontrol memverifikasi sebelum tenggat, pada batas tenggat, satu penyelesaian, dan mulai manual. | Lanjut FOCUS-04 untuk uji keterlambatan dan resume. |
 | 2026-12-22 | FOCUS-04 | Uji dispatcher WPF terisolasi lulus. Dispatcher tertahan tidak memperpanjang tenggat, lompatan waktu saat dijeda tidak mengurangi sisa waktu, dan simulasi resume melewati tenggat menghasilkan satu pengingat per fase tanpa mulai otomatis. Mesin tidak ditidurkan secara fisik. | Lanjut FOCUS-05 untuk shutdown tray dan pemulihan durasi. |
 | 2026-12-22 | FOCUS-05 | Keluar dari tray menghentikan pengingat dispatcher dan mereset sesi timer. Build 0 warning/error. Uji integrasi panel memverifikasi Mulai, Jeda, Lanjut, Reset, serta shutdown dari tray saat timer aktif dan overlay tersembunyi. Proses baru membaca 42 dan 7 menit dari pengaturan terisolasi dengan timer mulai idle. README memuat cara memakai Pomodoro. | Lanjut tahap To-do List sesuai urutan checklist. |
+| 2026-12-22 | TODO-01 | Model tugas lokal memakai GUID, judul tervalidasi, status selesai, serta tanggal dan jam opsional. Jam memerlukan tanggal. Uji identitas stabil setelah edit, nilai awal, dan validasi lulus. Build 0 warning/error. | Lanjut CRUD dan penyimpanan lokal. |
+| 2026-12-22 | TODO-02 | Tab Tasks menyediakan tambah, ubah, centang, dan hapus dengan konfirmasi. tasks.json disimpan secara atomik dan perubahan antarproses dikunci. Uji store terisolasi lulus untuk CRUD, pembacaan ulang, perubahan dari instance lama, serta proteksi file rusak. Build 0 warning/error. | Lanjut tampilan Hari Ini. |
+| 2026-12-22 | TODO-03 | Tasks membuka tampilan Hari Ini dan menyediakan Semua. Urutan berdasarkan tanggal dan jam. Tugas tanpa jam tetap terlihat pada tanggalnya, dan tugas tanpa tanggal tersedia di Semua. Build 0 warning/error. Uji filter hari, urutan, dan tugas tanpa tanggal/jam lulus. | Lanjut pengingat jatuh tempo. |
+| 2026-12-22 | TODO-04 | Pengingat tray berjalan selama Sela aktif dan hanya memproses tugas belum selesai dengan tanggal serta jam. Tugas batal ketika diselesaikan atau dihapus, dan perubahan jadwal dihormati. Uji tenggat, pemindaian ulang, dan jadwal ulang lulus. Build 0 warning/error. Status terkirim pada tahap ini masih di memori. | Lanjut persistensi pengingat. |
+| 2026-12-22 | TODO-05 | Status pengingat diklaim secara atomik sebelum notifikasi agar restart dan instance kedua tidak mengulanginya. Ubah judul mempertahankan status, ubah jadwal membuat pengingat baru, dan v1 lama tetap terbaca. Uji lompatan waktu saat resume, pembukaan ulang store, dua instance, dan jadwal ulang lulus. Build 0 warning/error. Sleep fisik belum diuji. | Lanjut uji integrasi hari berganti dan beberapa jatuh tempo. |
+| 2026-12-22 | TODO-06 | Uji integrasi WPF terisolasi memverifikasi Hari Ini, Semua, dan tugas tanpa jam/tanggal. Simulasi lewat tengah malam memverifikasi tampilan hari berikutnya serta dua tugas berdekatan diproses dalam satu batch tanpa notifikasi ulang pada pemindaian dan store baru. Build 0 warning/error. Uji regresi Pomodoro lulus setelah ekstraksi penulis JSON. Tampilan banner Windows dan sleep fisik belum diuji. | Lanjut modul Shelf. |
+| 2026-12-22 | SHELF-01 | Tab Shelf menerima FileDrop satu atau beberapa file dan menampilkan path. Data lain, folder, dan file yang tidak dapat diakses ditolak. Referensi duplikat diabaikan tanpa menyalin atau memindahkan file. Uji model multi-file dan validasi lulus. Build 0 warning/error. | Lanjut persistensi referensi. |
+| 2026-12-22 | SHELF-02 | Shelf memuat dan menyimpan daftar path di shelf.json lokal melalui penyimpanan JSON atomik. Uji pemulihan lewat store baru, perubahan lintas instance, dan proteksi file rusak lulus. Build 0 warning/error. | Lanjut status path hilang. |
+| 2026-12-22 | SHELF-03 | Shelf memberi status Tidak ditemukan pada path yang tidak dapat diakses dan memeriksa ulang di latar belakang saat tab terlihat. Path dipertahankan dan item lain tetap tersedia. Uji file dipindah, file lain tidak terdampak, dan path asal dipulihkan lulus. Build 0 warning/error. | Lanjut drag-out dengan efek salin. |
+| 2026-12-22 | SHELF-04 | Shelf mengirim FileDrop ketika item diseret melewati ambang gerak Windows. Hanya efek Copy ditawarkan, dan path yang hilang tidak dapat diseret. Uji payload FileDrop, path hilang, dan file asal tidak berubah lulus. Build 0 warning/error. | Lanjut penghapusan referensi. |
+| 2026-12-22 | SHELF-05 | Tombol Hapus referensi menghapus entri terpilih dari shelf.json. Path tersedia dan path hilang dapat dihapus. Uji baca ulang daftar dan pemeriksaan isi file asal membuktikan file tidak berubah. Build 0 warning/error. | Lanjut uji integrasi drop, salin, dan pembatalan. |
+| 2026-12-22 | SHELF-06 | Uji integrasi WPF memakai drag-and-drop Windows antara dua jendela uji. Dua file diterima, drag-out hanya menawarkan Copy dan menghasilkan salinan dengan isi sama, Escape membatalkan tanpa salinan tambahan, status hilang berubah saat file dipindah, dan tombol hapus hanya menghilangkan referensi. File sumber tetap ada. Explorer tidak dipakai langsung sebagai jendela tujuan uji. README memuat cara menggunakan Shelf. | Lanjut modul Prayer. |
+| 2026-12-22 | PRAYER-01 | Adhan 0.9.0 menghitung waktu salat secara lokal. Katalog mendokumentasikan tiga kota GeoNames, metode Kemenag dan MWL, serta Asar Syafii. Uji tanggal 22 Desember memverifikasi lima waktu berurutan pada hari kota yang benar untuk semua kombinasi. Build 0 warning/error. | Lanjut pengaturan kota dan metode. |
+| 2026-12-22 | PRAYER-02 | Pengaturan menyediakan Jakarta, Makassar, dan Jayapura serta dua metode. Penyimpanan settings.json v1 menyertakan ID, koordinat, zona Windows, serta metode. Uji round-trip Makassar dan MWL dengan zona UTC+8 lulus. Build 0 warning/error. | Lanjut panel jadwal dan hitung mundur. |
+| 2026-12-22 | PRAYER-03 | Tab Prayer menampilkan kelima waktu berdasarkan zona kota, salat berikutnya, dan hitung mundur. Jika kota belum dipilih, panel memberikan petunjuk Pengaturan. Uji jadwal, waktu berikutnya, sisa waktu positif, dan kondisi kosong lulus. Build 0 warning/error. | Lanjut cache hari kota dan penghitungan ulang. |
+| 2026-12-22 | PRAYER-04 | Jadwal harian di-cache berdasarkan kota, metode, dan tanggal setempat. Hitung mundur diperbarui tanpa menghitung ulang jadwal setiap tick. Uji pemakaian cache serta invalidasi saat kota, metode, dan tanggal kota berubah lulus. Build 0 warning/error. | Lanjut pengingat salat opsional. |
+| 2026-12-22 | PRAYER-05 | Pengingat opsional di Pengaturan hanya aktif dengan kota dan metode valid. Waktu yang terlewat dapat diingatkan hingga 15 menit setelah jadwal. Klaim disimpan atomik per kota, tanggal, dan salat. Uji jendela pengingat, simulasi resume, pembukaan ulang ledger tanpa duplikat, dan hari berikutnya lulus. Build 0 warning/error. Sleep fisik belum diuji. | Lanjut uji Isya ke Subuh serta zona kota yang berbeda. |
+| 2026-12-22 | PRAYER-06 | Uji jadwal Jayapura melewati Isya dan tengah malam memastikan Subuh berikutnya tetap sama sambil hitung mundur berkurang. Zona kota WIT berganti hari ketika WIB masih tanggal sebelumnya. Panel WPF menampilkan lima baris, tanggal kota, dan Subuh berikutnya. Uji tanpa mengubah zona sistem. | Lanjut pembandingan dengan jadwal rujukan. |
+| 2026-12-22 | PRAYER-07 | Dibandingkan 60 waktu AlAdhan dengan koordinat, zona, metode, dan tanggal yang sama: tiga kota, dua tanggal, dua metode, dan lima salat. 55 waktu identik, lima lebih lambat satu menit, dan seluruhnya memenuhi toleransi dua menit. Selisih dirinci di rancangan. Startup dan shutdown Sela lulus. README memuat cara mencoba Prayer. | Lanjut pengujian integrasi MVP. |

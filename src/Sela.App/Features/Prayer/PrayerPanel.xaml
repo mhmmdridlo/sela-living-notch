@@ -1,0 +1,20 @@
+﻿<UserControl x:Class="Sela.App.Features.Prayer.PrayerPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="9,5">
+        <TextBlock x:Name="ScheduleHeading" DockPanel.Dock="Top" TextWrapping="Wrap"
+                   Text="Pilih kota dan metode di Pengaturan." />
+        <TextBlock x:Name="NextPrayer" DockPanel.Dock="Bottom" FontWeight="SemiBold"
+                   Foreground="#135A53" Margin="0,3,0,0" />
+        <ItemsControl x:Name="Times" Margin="0,3,0,0">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <DockPanel Margin="0,0,0,1">
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding LocalTime}" FontFamily="Consolas" />
+                        <TextBlock Text="{Binding Name}" />
+                    </DockPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </DockPanel>
+</UserControl>

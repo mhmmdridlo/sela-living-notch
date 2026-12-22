@@ -31,4 +31,4 @@ git config --local core.hooksPath .githooks
 
 Hook membuat ulang dan men-stage laporan saat checklist, laporan, atau generator disertakan dalam commit. Stage perubahan terkait sepenuhnya agar laporan mencerminkan isi commit. Gunakan argumen `-Check` setelah perintah generator untuk memeriksa sinkronisasi tanpa menulis file.
 
-Untuk modul Media dan Pomodoro, buat satu commit lokal per tahap checklist yang sudah diverifikasi. Sertakan ID tahap, ringkasan hasil, dan pengujian pada pesan atau isi commit. Pemilik repositori melakukan push lewat Sourcetree.
+Buat satu commit lokal per tahap checklist yang sudah diverifikasi. Sertakan ID tahap, ringkasan hasil, dan pengujian pada pesan atau isi commit. Pemilik repositori melakukan push lewat Sourcetree.

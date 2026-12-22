@@ -29,6 +29,24 @@ Buka tab **Focus**, pilih Fokus atau Istirahat, lalu klik **Mulai**. Gunakan **J
 
 Ubah durasi di **Pengaturan → Pomodoro**. Durasi tersimpan setelah aplikasi ditutup. Timer aktif berhenti saat memilih **Keluar** dari tray.
 
+## Mencoba To-do List
+
+Buka **Tasks** untuk melihat **Hari Ini**, lalu pilih **Semua** untuk melihat tugas di tanggal lain dan tugas tanpa tanggal. Pilih **Tambah** atau **Ubah** untuk mengatur judul, tanggal opsional (YYYY-MM-DD), dan jam opsional (HH:mm). Centang tugas untuk menandainya selesai.
+
+Tugas aktif dengan tanggal dan jam dapat memicu pengingat melalui system tray saat Sela berjalan. Tugas yang jatuh tempo pada pemeriksaan yang sama dirangkum dalam satu notifikasi. Data disimpan lokal di folder data Sela sebagai tasks.json.
+
+## Mencoba Shelf
+
+Buka tab **Shelf** dan klik **Sematkan** agar panel tetap terbuka saat bekerja di Explorer. Seret satu atau beberapa file ke daftar. Untuk menyalin file ke folder lain, seret entri Shelf ke folder tujuan. Tekan **Esc** saat menyeret untuk membatalkan.
+
+**Hapus referensi** hanya menghapus entri dari Shelf. Jika file pindah atau hilang, Shelf menandai path lamanya sebagai **Tidak ditemukan**.
+
+## Mencoba Prayer
+
+Buka **Pengaturan → Prayer**, pilih Jakarta, Makassar, atau Jayapura, lalu pilih metode dan simpan. Tab **Prayer** menampilkan lima waktu salat dalam zona kota, salat berikutnya, dan hitung mundur. Jadwal dihitung di PC tanpa koneksi internet saat aplikasi berjalan.
+
+Centang **Ingatkan saat waktu salat** jika ingin notifikasi selama Sela aktif. Jika Windows kembali aktif setelah waktu salat, Sela masih dapat mengingatkan selama 15 menit setelah jadwal. [Rancangan dan hasil pembandingan jadwal](sela-mvp.md#pembandingan-jadwal-prayer)
+
 ## Dokumentasi
 
 - [Rancangan MVP](sela-mvp.md) memuat arsitektur, struktur folder, dan batas lingkup.

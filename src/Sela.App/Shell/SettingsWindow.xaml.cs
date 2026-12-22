@@ -2,6 +2,7 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using Sela.App.Features.Prayer;
 using Sela.App.Platform;
 using Sela.App.Storage;
 
@@ -28,6 +29,14 @@ public partial class SettingsWindow : Window
         PositionSlider.Value = settings.Overlay.HorizontalPosition;
         FocusMinutesInput.Text = settings.Pomodoro.FocusMinutes.ToString();
         BreakMinutesInput.Text = settings.Pomodoro.BreakMinutes.ToString();
+        Populate(PrayerCityPicker, "Belum dipilih",
+            PrayerCatalog.Cities.Select(city => new Choice(city.Id, city.Label)), settings.Prayer.Location?.CityId);
+        Populate(PrayerMethodPicker, "Belum dipilih",
+            PrayerCatalog.Methods.Select(method => new Choice(method.Id, method.Label)), settings.Prayer.MethodId ?? "kemenag");
+        PrayerReminderInput.IsChecked = settings.Prayer.RemindersEnabled;
+        PrayerCityPicker.SelectionChanged += (_, _) => UpdatePrayerReminder();
+        PrayerMethodPicker.SelectionChanged += (_, _) => UpdatePrayerReminder();
+        UpdatePrayerReminder();
     }
 
     internal SelaSettings? SavedSettings { get; private set; }
@@ -46,11 +55,28 @@ public partial class SettingsWindow : Window
             return;
         }
 
+        var cityId = ((Choice)PrayerCityPicker.SelectedItem).Id;
+        var location = PrayerCatalog.Cities.FirstOrDefault(city => city.Id == cityId)?.Location;
+        if (location is null && cityId == current.Prayer.Location?.CityId)
+        {
+            location = current.Prayer.Location;
+        }
+
+        var methodId = ((Choice)PrayerMethodPicker.SelectedItem).Id;
+        if (location is not null && PrayerCatalog.FindMethod(methodId) is null)
+        {
+            SaveStatus.Text = "Pilih metode perhitungan untuk kota Prayer.";
+            SaveStatus.Visibility = Visibility.Visible;
+            PrayerMethodPicker.Focus();
+            return;
+        }
+
         var updated = current with
         {
             Overlay = new OverlaySettings(((Choice)MonitorPicker.SelectedItem).Id, PositionSlider.Value),
             Performance = new PerformanceSettings(((Choice)GpuPicker.SelectedItem).Id),
-            Pomodoro = new PomodoroSettings(focusMinutes, breakMinutes)
+            Pomodoro = new PomodoroSettings(focusMinutes, breakMinutes),
+            Prayer = new PrayerSettings(location, methodId, PrayerReminderInput.IsChecked == true && location is not null)
         };
 
         SetSaving(true);
@@ -76,6 +102,17 @@ public partial class SettingsWindow : Window
         }
     }
 
+    private void UpdatePrayerReminder()
+    {
+        var canRemind = PrayerCityPicker.SelectedItem is Choice { Id: not null } &&
+            PrayerMethodPicker.SelectedItem is Choice method && PrayerCatalog.FindMethod(method.Id) is not null;
+        PrayerReminderInput.IsEnabled = canRemind;
+        if (!canRemind)
+        {
+            PrayerReminderInput.IsChecked = false;
+        }
+    }
+
     private bool TryReadDuration(TextBox input, out int value)
     {
         if (int.TryParse(input.Text, out value) && PomodoroSettings.IsValidDuration(value))
@@ -94,7 +131,7 @@ public partial class SettingsWindow : Window
     {
         saving = value;
         SaveButton.IsEnabled = CancelButton.IsEnabled = !value;
-        MonitorPicker.IsEnabled = GpuPicker.IsEnabled = PositionSlider.IsEnabled = PomodoroFields.IsEnabled = !value;
+        MonitorPicker.IsEnabled = GpuPicker.IsEnabled = PositionSlider.IsEnabled = PomodoroFields.IsEnabled = PrayerFields.IsEnabled = !value;
     }
 
     private static void Populate(ComboBox picker, string defaultLabel, IEnumerable<Choice> choices, string? selectedId)

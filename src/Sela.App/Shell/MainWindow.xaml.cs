@@ -63,6 +63,12 @@ public partial class MainWindow : Window
     {
         var app = (App)Application.Current;
         MediaDetails.Update(app.Media);
+        TodoDetails.Update(app.Todos);
+        ShelfDetails.Update(app.Shelf);
+        if (PrayerDetails.IsVisible)
+        {
+            PrayerDetails.Update(app.Prayer.Read(app.Settings.Prayer, DateTimeOffset.UtcNow));
+        }
         if (app.Pomodoro is { } pomodoro)
         {
             FocusDetails.Update(pomodoro);

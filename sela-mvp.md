@@ -150,6 +150,20 @@ Nusa menghitung jadwal pada perangkat, menawarkan pilihan kota, serta menampilka
 
 MVP menampilkan Subuh, Zuhur, Asar, Magrib, dan Isya, dengan salat berikutnya, hitung mundur, dan pengingat yang dapat dimatikan. Pengguna memilih kota dari daftar awal Indonesia. Simpan koordinat, zona waktu kota, dan metode perhitungan yang dipilih. Gunakan pustaka perhitungan lokal yang dipilih saat implementasi. Validasi hasil dengan jadwal rujukan untuk kota dan metode yang sama sebelum rilis. Hitung ulang saat tanggal setempat, kota, atau metode berubah. Uji perpindahan setelah Isya ke Subuh hari berikutnya serta pencegahan pengingat ganda setelah sleep/resume.
 
+Sela menghitung secara lokal memakai [Adhan 0.9.0](https://www.nuget.org/packages/Adhan), [fork C# berlisensi MIT](https://github.com/stankovski/adhan-csharp). Katalog awal menggunakan koordinat pusat kota [Jakarta](https://www.geonames.org/1642911/jakarta.html), [Makassar](https://www.geonames.org/1622786/makassar.html), dan [Jayapura](https://www.geonames.org/2082600/jayapura.html) dari GeoNames. Metode awal memakai sudut Subuh/Isya 20°/18° (Kemenag) dan 18°/17° (Muslim World League), Asar Syafi'i, serta tanpa penyesuaian menit tambahan. Nama metode merujuk parameter perhitungan. Jadwal setempat dapat memakai koreksi tambahan. [Metode rujukan AlAdhan](https://aladhan.com/calculation-methods)
+
+### Pembandingan jadwal Prayer
+
+Uji membandingkan 60 waktu salat dari Jakarta, Makassar, dan Jayapura pada 22 Juni dan 22 Desember 2026. Setiap permintaan AlAdhan menggunakan koordinat katalog, zona waktu kota yang ekuivalen, metode 20 untuk Kemenag atau 3 untuk MWL, serta Asar Syafi'i (school=0). Batas verifikasi adalah selisih absolut dua menit. Hasilnya 55 waktu identik hingga menit dan lima waktu Sela satu menit lebih lambat.
+
+| Kota | Tanggal | Metode | Waktu dengan selisih +1 menit |
+| --- | --- | --- | --- |
+| Jakarta | 22 Juni 2026 | Kemenag dan MWL | Asar |
+| Jakarta | 22 Desember 2026 | MWL | Isya |
+| Jayapura | 22 Juni 2026 | Kemenag dan MWL | Asar |
+
+Pembandingan ini memakai metode bernama Kemenag dari AlAdhan. Jadwal publikasi resmi tiap kota dapat memakai koreksi tambahan. [Dokumentasi API](https://aladhan.com/prayer-times-api) · [Contoh rujukan Jakarta](https://api.aladhan.com/v1/timings/22-12-2026?latitude=-6.21462&longitude=106.84513&timezonestring=Asia%2FJakarta&method=3&school=0) · [Contoh rujukan Jayapura](https://api.aladhan.com/v1/timings/22-06-2026?latitude=-2.53371&longitude=140.71813&timezonestring=Asia%2FJayapura&method=20&school=0)
+
 ## Definisi selesai
 
 Keenam halaman dapat dibuka dari overlay. Setiap fitur lulus skenario penerimaannya, pengaturan dan data persisten kembali setelah restart, serta fitur lain tetap dapat dipakai jika satu integrasi Windows gagal. Pengingat MVP berjalan selama aplikasi aktif di tray. Pengujian antarmodul mencakup Pomodoro, tugas, dan salat yang jatuh tempo berdekatan tanpa menimpa status masing-masing.
