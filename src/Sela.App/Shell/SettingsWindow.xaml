@@ -42,6 +42,7 @@
                 <ComboBox x:Name="PrayerCityPicker" DisplayMemberPath="Label" />
                 <Label Content="Me_tode" Target="{Binding ElementName=PrayerMethodPicker}" />
                 <ComboBox x:Name="PrayerMethodPicker" DisplayMemberPath="Label" />
+                <CheckBox x:Name="PrayerReminderInput" Content="Ingatkan saat waktu salat" Margin="0,8,0,0" />
             </StackPanel>
         </GroupBox>
 

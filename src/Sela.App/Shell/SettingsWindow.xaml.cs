@@ -33,6 +33,10 @@ public partial class SettingsWindow : Window
             PrayerCatalog.Cities.Select(city => new Choice(city.Id, city.Label)), settings.Prayer.Location?.CityId);
         Populate(PrayerMethodPicker, "Belum dipilih",
             PrayerCatalog.Methods.Select(method => new Choice(method.Id, method.Label)), settings.Prayer.MethodId ?? "kemenag");
+        PrayerReminderInput.IsChecked = settings.Prayer.RemindersEnabled;
+        PrayerCityPicker.SelectionChanged += (_, _) => UpdatePrayerReminder();
+        PrayerMethodPicker.SelectionChanged += (_, _) => UpdatePrayerReminder();
+        UpdatePrayerReminder();
     }
 
     internal SelaSettings? SavedSettings { get; private set; }
@@ -72,7 +76,7 @@ public partial class SettingsWindow : Window
             Overlay = new OverlaySettings(((Choice)MonitorPicker.SelectedItem).Id, PositionSlider.Value),
             Performance = new PerformanceSettings(((Choice)GpuPicker.SelectedItem).Id),
             Pomodoro = new PomodoroSettings(focusMinutes, breakMinutes),
-            Prayer = new PrayerSettings(location, methodId, current.Prayer.RemindersEnabled && location is not null)
+            Prayer = new PrayerSettings(location, methodId, PrayerReminderInput.IsChecked == true && location is not null)
         };
 
         SetSaving(true);
@@ -95,6 +99,17 @@ public partial class SettingsWindow : Window
         if (SavedSettings is not null)
         {
             DialogResult = true;
+        }
+    }
+
+    private void UpdatePrayerReminder()
+    {
+        var canRemind = PrayerCityPicker.SelectedItem is Choice { Id: not null } &&
+            PrayerMethodPicker.SelectedItem is Choice method && PrayerCatalog.FindMethod(method.Id) is not null;
+        PrayerReminderInput.IsEnabled = canRemind;
+        if (!canRemind)
+        {
+            PrayerReminderInput.IsChecked = false;
         }
     }
 

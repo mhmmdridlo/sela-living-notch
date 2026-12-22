@@ -94,6 +94,17 @@ public partial class App : Application
                 tray.ShowReminder(due.Count == 1 ? "Tugas jatuh tempo" : $"{due.Count} tugas jatuh tempo", titles);
             }));
         }
+
+        try
+        {
+            var ledger = new PrayerReminderLedger(LocalDataDirectory.EnsureExists());
+            OwnService(new PrayerReminder(Prayer, () => Settings.Prayer, ledger, occurrence =>
+                tray.ShowReminder("Jadwal salat", $"Waktu {occurrence.Name} telah masuk.")));
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            Trace.TraceWarning("Could not initialize Sela prayer reminders: {0}", error.Message);
+        }
     }
 
     internal Task SaveSettingsAsync(SelaSettings settings) =>
