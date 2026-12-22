@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **71** | Dikerjakan: **2** | Belum mulai: **0**
+Selesai: **72** | Dikerjakan: **2** | Belum mulai: **1**
 
 ## Dokumentasi
 
@@ -81,6 +81,10 @@ Selesai: **71** | Dikerjakan: **2** | Belum mulai: **0**
 - [✅] **UI-14** Pulihkan overlay ke monitor utama jika monitor terpilih dilepas. Uji posisi dan visibilitas setelah dipasang kembali.
   - **2026-12-21** Reposisi membaca daftar monitor aktif langsung dari EnumDisplayMonitors dan GetMonitorInfoW. Monitor yang hilang memakai monitor utama tanpa menimpa pilihan, sehingga monitor asal dipilih kembali jika muncul. Build 0 warning/error. Uji inventaris simulasi melepas dan memasang kembali monitor. Uji jendela dengan ID monitor palsu memverifikasi fallback dan posisi kiri di monitor utama, pengaturan utuh, serta overlay tersembunyi tetap tersembunyi. Cabut-pasang monitor fisik tetap masuk pengujian integrasi.
   - Langkah berikutnya: Lanjut PERF-01 untuk model snapshot metrik.
+- [✅] **UI-15** Implementasikan notch hitam dan navigasi enam halaman sesuai `sela-ui-implementation.md`. Verifikasi posisi, indikator, keterbacaan, dan fokus pada skala 100%.
+  - **2026-12-23** Notch 120 × 16 DIP di tepi atas area kerja dan panel 440 × 250 DIP memakai satu jangkar. Urutan halaman mengikuti panduan, indikator mempunyai nama aksesibel, dan teks status terbaca pada panel gelap. Build 0 warning/error. WPF pada Windows 11 26H2 build 26300, 100% memverifikasi jangkar di tengah dan dekat tepi kiri, navigasi panah dan indikator, fokus saat buka dan Escape, perilaku Escape saat disematkan, target Shelf kosong, jadwal Prayer, serta kontrol mulai/reset Pomodoro. Tangkapan layar notch dan enam halaman ditinjau.
+  - Langkah berikutnya: UI-16 masih terbuka. Lingkungan pengujian tidak dapat memindahkan pointer OS. Uji desktop interaktif dan konfigurasi fisik masih diperlukan.
+- [ ] **UI-16** Verifikasi interaksi UI baru di desktop interaktif dan perangkat fisik. Uji hover saat aplikasi lain aktif, klik/Space, Tab/Shift+Tab, tray dan Pengaturan, kondisi tepi tiap fitur, serta 150%, area sempit, dan perubahan monitor dengan DPI campuran.
 
 ## Performance — CPU, GPU, RAM
 

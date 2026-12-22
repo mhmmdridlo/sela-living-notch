@@ -1,6 +1,7 @@
-﻿<UserControl x:Class="Sela.App.Features.Todo.TodoPanel"
+<UserControl x:Class="Sela.App.Features.Todo.TodoPanel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Foreground="{StaticResource SelaOverlayForeground}">
     <DockPanel Margin="8,5">
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,5,0,0">
             <Button x:Name="AddButton" Content="Tambah" Click="OnAdd" Padding="7,2" />
@@ -21,7 +22,7 @@
                                   IsChecked="{Binding IsCompleted, Mode=OneWay}"
                                   AutomationProperties.Name="{Binding Title}" Click="OnCompleted" />
                         <TextBlock DockPanel.Dock="Right" Margin="7,0,0,0" Foreground="{StaticResource SelaOverlayLabel}" Text="{Binding ScheduleLabel}" />
-                        <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis">
+                        <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Title}">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock">
                                     <Style.Triggers>

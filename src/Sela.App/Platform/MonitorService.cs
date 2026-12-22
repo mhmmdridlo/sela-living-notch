@@ -1,4 +1,4 @@
-﻿using System.Drawing;
+using System.Drawing;
 using System.Runtime.InteropServices;
 
 namespace Sela.App.Platform;
@@ -47,12 +47,12 @@ internal static class MonitorService
         return monitors.FirstOrDefault(monitor => monitor.IsPrimary) ?? monitors.FirstOrDefault();
     }
 
-    internal static void Position(nint window, string? monitorId, double horizontalPosition, double widthDip)
+    internal static (double Width, double Height)? Position(nint window, string? monitorId, double horizontalPosition, double expandedWidthDip, double widthDip)
     {
         var target = SelectMonitor(Enumerate(), monitorId);
         if (target is null)
         {
-            return;
+            return null;
         }
 
         var work = target.WorkArea;
@@ -64,10 +64,12 @@ internal static class MonitorService
 
         var dpi = GetDpiForWindow(window);
         var scale = (dpi == 0 ? 96 : dpi) / 96.0;
-        var availableWidth = Math.Max(0, work.Width - widthDip * scale);
-        var left = work.Left + (int)Math.Round(availableWidth * horizontalPosition);
-        var top = work.Top + (int)Math.Round(8 * scale);
-        SetWindowPos(window, 0, left, top, 0, 0, MoveWithoutActivation);
+        var expandedWidth = Math.Min(work.Width, expandedWidthDip * scale);
+        var width = Math.Min(work.Width, widthDip * scale);
+        var center = expandedWidth / 2 + (work.Width - expandedWidth) * horizontalPosition;
+        var left = work.Left + (int)Math.Round(Math.Clamp(center - width / 2, 0, work.Width - width));
+        SetWindowPos(window, 0, left, work.Top, 0, 0, MoveWithoutActivation);
+        return (work.Width / scale, work.Height / scale);
     }
 
     private static MonitorChoice Describe(nint handle, MonitorInfo info)
