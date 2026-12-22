@@ -126,7 +126,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 
 - [✅] **QA-01** Verifikasi keenam halaman dapat dibuka dari overlay dan Performance tetap menjadi halaman awal.
 - [✅] **QA-02** Uji Pomodoro, tugas, dan salat yang jatuh tempo berdekatan. Pastikan pengingat aktif di tray dan statusnya tidak saling menimpa.
-- [ ] **QA-03** Uji kegagalan satu integrasi Windows saat fitur lain sedang digunakan.
+- [✅] **QA-03** Uji kegagalan satu integrasi Windows saat fitur lain sedang digunakan.
 - [ ] **QA-04** Verifikasi data persisten pulih setelah restart dan riwayat performa mulai ulang sesuai rancangan.
 - [ ] **QA-05** Jalankan build dan uji manual pada Windows 10 dan 11 x64 sejauh lingkungan tersedia. Catat lingkungan yang belum tersedia.
 - [ ] **QA-06** Periksa DPI campuran, perubahan area kerja, monitor dicabut, sleep/resume, dan shutdown dari tray.
@@ -204,3 +204,4 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-22 | PRAYER-07 | Dibandingkan 60 waktu AlAdhan dengan koordinat, zona, metode, dan tanggal yang sama: tiga kota, dua tanggal, dua metode, dan lima salat. 55 waktu identik, lima lebih lambat satu menit, dan seluruhnya memenuhi toleransi dua menit. Selisih dirinci di rancangan. Startup dan shutdown Sela lulus. README memuat cara mencoba Prayer. | Lanjut pengujian integrasi MVP. |
 | 2026-12-23 | QA-01 | Uji WPF membuka overlay dari ringkasan, memverifikasi Performance terpilih pertama, lalu menavigasi keenam tab dan memastikan konten masing-masing terlihat serta memiliki ukuran aktual. Build 0 warning/error dan shutdown normal. | Lanjut uji pengingat bersamaan. |
 | 2026-12-23 | QA-02 | Ditemukan tiga pengingat memakai satu ikon yang sebelumnya menampilkan banner langsung. Antrean FIFO menunggu penutupan banner dengan fallback 30 detik. Uji ketiga layanan di dispatcher pada tenggat sama menghasilkan tiga status independen, satu pengiriman tray pada satu waktu, urutan terjaga, dan tanpa duplikat. Tampilan banner aktual tidak diamati. | Lanjut isolasi kegagalan integrasi Windows. |
+| 2026-12-23 | QA-03 | Uji aplikasi nyata dengan pembatasan sandbox membuat integrasi sesi media Windows berstatus Unavailable. Tab Media menampilkan status tidak tersedia, sementara angka RAM tetap diperbarui dan Pomodoro tetap berjalan. Shutdown normal. | Lanjut uji persistensi dan riwayat setelah restart. |
