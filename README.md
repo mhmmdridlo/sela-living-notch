@@ -29,6 +29,12 @@ Buka tab **Focus**, pilih Fokus atau Istirahat, lalu klik **Mulai**. Gunakan **J
 
 Ubah durasi di **Pengaturan → Pomodoro**. Durasi tersimpan setelah aplikasi ditutup. Timer aktif berhenti saat memilih **Keluar** dari tray.
 
+## Mencoba To-do List
+
+Buka **Tasks** untuk melihat **Hari Ini**, lalu pilih **Semua** untuk melihat tugas di tanggal lain dan tugas tanpa tanggal. Pilih **Tambah** atau **Ubah** untuk mengatur judul, tanggal opsional (YYYY-MM-DD), dan jam opsional (HH:mm). Centang tugas untuk menandainya selesai.
+
+Tugas aktif dengan tanggal dan jam dapat memicu pengingat melalui system tray saat Sela berjalan. Tugas yang jatuh tempo pada pemeriksaan yang sama dirangkum dalam satu notifikasi. Data disimpan lokal di folder data Sela sebagai tasks.json.
+
 ## Dokumentasi
 
 - [Rancangan MVP](sela-mvp.md) memuat arsitektur, struktur folder, dan batas lingkup.

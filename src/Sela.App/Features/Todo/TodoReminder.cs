@@ -7,16 +7,18 @@ namespace Sela.App.Features.Todo;
 internal sealed class TodoReminder : IDisposable
 {
     private readonly TodoList tasks;
+    private readonly TimeProvider clock;
     private readonly Action<IReadOnlyList<TodoTask>> notify;
     private readonly DispatcherTimer ticker = new(DispatcherPriority.Background)
     {
         Interval = TimeSpan.FromSeconds(1)
     };
 
-    internal TodoReminder(TodoList tasks, Action<IReadOnlyList<TodoTask>> notify)
+    internal TodoReminder(TodoList tasks, Action<IReadOnlyList<TodoTask>> notify, TimeProvider? clock = null)
     {
         this.tasks = tasks;
         this.notify = notify;
+        this.clock = clock ?? TimeProvider.System;
         ticker.Tick += OnTick;
         ticker.Start();
     }
@@ -26,7 +28,7 @@ internal sealed class TodoReminder : IDisposable
         TodoTask[] due;
         try
         {
-            due = tasks.TakeDue(DateTime.Now);
+            due = tasks.TakeDue(clock.GetLocalNow().DateTime);
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {

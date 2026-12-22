@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **51** | Dikerjakan: **1** | Belum mulai: **21**
+Selesai: **52** | Dikerjakan: **1** | Belum mulai: **20**
 
 ## Dokumentasi
 
@@ -180,7 +180,9 @@ Selesai: **51** | Dikerjakan: **1** | Belum mulai: **21**
 - [✅] **TODO-05** Simpan status pengingat. Uji restart dan sleep/resume tanpa pengingat ganda.
   - **2026-12-22** Status pengingat diklaim secara atomik sebelum notifikasi agar restart dan instance kedua tidak mengulanginya. Ubah judul mempertahankan status, ubah jadwal membuat pengingat baru, dan v1 lama tetap terbaca. Uji lompatan waktu saat resume, pembukaan ulang store, dua instance, dan jadwal ulang lulus. Build 0 warning/error. Sleep fisik belum diuji.
   - Langkah berikutnya: Lanjut uji integrasi hari berganti dan beberapa jatuh tempo.
-- [ ] **TODO-06** Uji tugas tanpa jam, perubahan hari, dan beberapa tugas yang jatuh tempo berdekatan.
+- [✅] **TODO-06** Uji tugas tanpa jam, perubahan hari, dan beberapa tugas yang jatuh tempo berdekatan.
+  - **2026-12-22** Uji integrasi WPF terisolasi memverifikasi Hari Ini, Semua, dan tugas tanpa jam/tanggal. Simulasi lewat tengah malam memverifikasi tampilan hari berikutnya serta dua tugas berdekatan diproses dalam satu batch tanpa notifikasi ulang pada pemindaian dan store baru. Build 0 warning/error. Uji regresi Pomodoro lulus setelah ekstraksi penulis JSON. Tampilan banner Windows dan sleep fisik belum diuji.
+  - Langkah berikutnya: Lanjut modul Shelf.
 
 ## Shelf
 
