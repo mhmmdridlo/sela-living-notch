@@ -115,7 +115,7 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 ## Prayer
 
 - [✅] **PRAYER-01** Pilih pustaka perhitungan lokal dan catat sumber metode serta data kota yang benar-benar digunakan.
-- [ ] **PRAYER-02** Siapkan daftar awal kota Indonesia. Simpan pilihan kota, koordinat, zona waktu kota, dan metode perhitungan.
+- [✅] **PRAYER-02** Siapkan daftar awal kota Indonesia. Simpan pilihan kota, koordinat, zona waktu kota, dan metode perhitungan.
 - [ ] **PRAYER-03** Tampilkan Subuh, Zuhur, Asar, Magrib, dan Isya, serta salat berikutnya dan hitung mundur.
 - [ ] **PRAYER-04** Hitung ulang saat tanggal di kota pilihan berubah atau ketika kota maupun metode diganti.
 - [ ] **PRAYER-05** Tambahkan pengaturan pengingat dan cegah pengingat yang sama muncul dua kali setelah sleep/resume.
@@ -196,3 +196,4 @@ Urutan kerja mengikuti bagian di bawah. Fondasi, overlay, dan Performance dikerj
 | 2026-12-22 | SHELF-05 | Tombol Hapus referensi menghapus entri terpilih dari shelf.json. Path tersedia dan path hilang dapat dihapus. Uji baca ulang daftar dan pemeriksaan isi file asal membuktikan file tidak berubah. Build 0 warning/error. | Lanjut uji integrasi drop, salin, dan pembatalan. |
 | 2026-12-22 | SHELF-06 | Uji integrasi WPF memakai drag-and-drop Windows antara dua jendela uji. Dua file diterima, drag-out hanya menawarkan Copy dan menghasilkan salinan dengan isi sama, Escape membatalkan tanpa salinan tambahan, status hilang berubah saat file dipindah, dan tombol hapus hanya menghilangkan referensi. File sumber tetap ada. Explorer tidak dipakai langsung sebagai jendela tujuan uji. README memuat cara menggunakan Shelf. | Lanjut modul Prayer. |
 | 2026-12-22 | PRAYER-01 | Adhan 0.9.0 menghitung waktu salat secara lokal. Katalog mendokumentasikan tiga kota GeoNames, metode Kemenag dan MWL, serta Asar Syafii. Uji tanggal 22 Desember memverifikasi lima waktu berurutan pada hari kota yang benar untuk semua kombinasi. Build 0 warning/error. | Lanjut pengaturan kota dan metode. |
+| 2026-12-22 | PRAYER-02 | Pengaturan menyediakan Jakarta, Makassar, dan Jayapura serta dua metode. Penyimpanan settings.json v1 menyertakan ID, koordinat, zona Windows, serta metode. Uji round-trip Makassar dan MWL dengan zona UTC+8 lulus. Build 0 warning/error. | Lanjut panel jadwal dan hitung mundur. |

@@ -36,6 +36,15 @@
             </Grid>
         </GroupBox>
 
+        <GroupBox Header="Prayer" Margin="0,2,0,8" Padding="8">
+            <StackPanel x:Name="PrayerFields">
+                <Label Content="_Kota" Target="{Binding ElementName=PrayerCityPicker}" />
+                <ComboBox x:Name="PrayerCityPicker" DisplayMemberPath="Label" />
+                <Label Content="Me_tode" Target="{Binding ElementName=PrayerMethodPicker}" />
+                <ComboBox x:Name="PrayerMethodPicker" DisplayMemberPath="Label" />
+            </StackPanel>
+        </GroupBox>
+
         <TextBlock x:Name="SaveStatus" TextWrapping="Wrap" Foreground="#9C1E20" Margin="0,0,0,8"
                    AutomationProperties.LiveSetting="Polite" Visibility="Collapsed" />
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
