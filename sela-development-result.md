@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh scripts/Sync-DevelopmentResult.ps1 dari [checklist dan log progres](sela-development-todo.md). Perbarui sumber untuk mengubah laporan.
 
-Selesai: **47** | Dikerjakan: **1** | Belum mulai: **25**
+Selesai: **48** | Dikerjakan: **1** | Belum mulai: **24**
 
 ## Dokumentasi
 
@@ -168,7 +168,9 @@ Selesai: **47** | Dikerjakan: **1** | Belum mulai: **25**
 - [✅] **TODO-01** Buat model tugas lokal dengan identitas stabil, judul, status selesai, serta tanggal dan jam opsional.
   - **2026-12-22** Model tugas lokal memakai GUID, judul tervalidasi, status selesai, serta tanggal dan jam opsional. Jam memerlukan tanggal. Uji identitas stabil setelah edit, nilai awal, dan validasi lulus. Build 0 warning/error.
   - Langkah berikutnya: Lanjut CRUD dan penyimpanan lokal.
-- [ ] **TODO-02** Implementasikan tambah, ubah, centang selesai, dan hapus. Verifikasi perubahan bertahan setelah restart.
+- [✅] **TODO-02** Implementasikan tambah, ubah, centang selesai, dan hapus. Verifikasi perubahan bertahan setelah restart.
+  - **2026-12-22** Tab Tasks menyediakan tambah, ubah, centang, dan hapus dengan konfirmasi. tasks.json disimpan secara atomik dan perubahan antarproses dikunci. Uji store terisolasi lulus untuk CRUD, pembacaan ulang, perubahan dari instance lama, serta proteksi file rusak. Build 0 warning/error.
+  - Langkah berikutnya: Lanjut tampilan Hari Ini.
 - [ ] **TODO-03** Tampilkan Hari Ini. Urutkan tugas terjadwal berdasarkan jam dan pertahankan visibilitas tugas tanpa jam pada tanggalnya.
 - [ ] **TODO-04** Jadwalkan pengingat satu kali untuk tugas aktif dengan tanggal dan jam. Batalkan atau sesuaikan saat tugas selesai, dihapus, atau dijadwalkan ulang.
 - [ ] **TODO-05** Simpan status pengingat. Uji restart dan sleep/resume tanpa pengingat ganda.

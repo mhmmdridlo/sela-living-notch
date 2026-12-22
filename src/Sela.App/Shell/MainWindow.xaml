@@ -1,6 +1,7 @@
 ﻿<Window x:Class="Sela.App.Shell.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:todo="clr-namespace:Sela.App.Features.Todo"
         xmlns:focus="clr-namespace:Sela.App.Features.Pomodoro"
         xmlns:media="clr-namespace:Sela.App.Features.Media"
         xmlns:performance="clr-namespace:Sela.App.Features.Performance"
@@ -84,7 +85,7 @@
                         <focus:PomodoroPanel x:Name="FocusDetails" />
                     </TabItem>
                     <TabItem Header="Shelf" Style="{StaticResource UnavailableFeatureTab}" />
-                    <TabItem Header="Tasks" Style="{StaticResource UnavailableFeatureTab}" />
+                    <TabItem Header="Tasks"><todo:TodoPanel x:Name="TodoDetails" /></TabItem>
                     <TabItem Header="Prayer" Style="{StaticResource UnavailableFeatureTab}" />
                 </TabControl>
             </DockPanel>
