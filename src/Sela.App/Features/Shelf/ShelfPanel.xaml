@@ -1,0 +1,17 @@
+﻿<UserControl x:Class="Sela.App.Features.Shelf.ShelfPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             AllowDrop="True" DragOver="OnFileDragOver" Drop="OnFileDrop">
+    <DockPanel Margin="8,5" Background="Transparent">
+        <TextBlock x:Name="StatusText" DockPanel.Dock="Top" Margin="0,0,0,4" TextWrapping="Wrap"
+                   Text="Seret file dari Explorer ke Shelf." />
+        <ListBox x:Name="FileList" HorizontalContentAlignment="Stretch"
+                 AutomationProperties.Name="File di Shelf">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" ToolTip="{Binding}" TextTrimming="CharacterEllipsis" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</UserControl>
